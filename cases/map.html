@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Карта работ и рейтинг бригад · Екатерина Метельская</title>
+  <meta name="description" content="Как я объединила графики служб на карте и вынесла рейтинг безопасности в список бригад. Руководитель видит, где пересекаются работы.">
+  <link rel="canonical" href="https://metelskaya.design/cases/map.html">
+  <link rel="alternate" hreflang="ru" href="https://metelskaya.design/cases/map.html">
+  <link rel="alternate" hreflang="en" href="https://metelskaya.design/en/cases/map.html">
+  <link rel="alternate" hreflang="x-default" href="https://metelskaya.design/cases/map.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Екатерина Метельская">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="Карта работ и рейтинг бригад · Екатерина Метельская">
+  <meta property="og:description" content="Как я объединила графики служб на карте и вынесла рейтинг безопасности в список бригад. Руководитель видит, где пересекаются работы.">
+  <meta property="og:url" content="https://metelskaya.design/cases/map.html">
+  <meta property="og:image" content="https://metelskaya.design/assets/og/ru/map.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Участки работ и список бригад на карте производственного объекта.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Карта работ и рейтинг бригад · Екатерина Метельская">
+  <meta name="twitter:description" content="Как я объединила графики служб на карте и вынесла рейтинг безопасности в список бригад. Руководитель видит, где пересекаются работы.">
+  <meta name="twitter:image" content="https://metelskaya.design/assets/og/ru/map.png">
+  <meta name="twitter:image:alt" content="Участки работ и список бригад на карте производственного объекта.">
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../styles/base.css">
+  <link rel="stylesheet" href="../styles/case.css">
+  <link rel="stylesheet" href="../styles/viewer.css">
+  <script defer src="../scripts/analytics.js"></script>
+  <script defer src="../scripts/consent.js"></script>
+  <script defer src="../scripts/site.js"></script>
+  <script defer src="../scripts/viewer.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">К содержанию</a>
+  <header class="header wrap">
+    <div class="identity">
+      <a class="brand" href="../index.html" aria-label="Е.М. — Екатерина Метельская, на главную">Е.М.</a>
+      <span class="availability">Открыта к предложениям</span>
+    </div>
+    <nav aria-label="Основная навигация">
+      <a href="../projects.html" aria-current="page">Проекты</a>
+      <a href="../about.html">Обо мне</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <div class="langs"><b aria-current="true">RU</b><a lang="en" hreflang="en" href="../en/cases/map.html" aria-label="View in English">EN</a></div>
+    <a class="cv cv-pdf" href="../assets/cv.pdf" target="_blank" rel="noopener">Резюме <svg class="direction" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></svg></a>
+    <a class="cv cv-hh" href="https://novosibirsk.hh.ru/resume/f022f4cfff10b37b790039ed1f5a3039745752" target="_blank" rel="noopener">Резюме <svg class="direction" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></svg></a>
+  </header>
+  <main id="main"><article class="case-map"><section class="band night cover"><div class="story"><a class="back text-link" href="../projects.html"><svg class="direction" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M2 12h20m-9-9 9 9-9 9"/></svg> Все проекты</a>
+      <div class="cover-grid">
+        <div class="cover-text">
+          <div class="cover-name">
+            <p>Продуктовый дизайнер</p><h1>Карта работ
+и рейтинг бригад</h1><ul class="tags" aria-label="Фильтры проектов"><li><a href="../projects.html?tag=%D0%9F%D1%80%D0%BE%D0%B8%D0%B7%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D0%B0%D1%8F%20%D0%B1%D0%B5%D0%B7%D0%BE%D0%BF%D0%B0%D1%81%D0%BD%D0%BE%D1%81%D1%82%D1%8C" aria-label="Показать проекты с тегом #Производственная безопасность" data-alt-tag="Workplace%20safety">#Производственная безопасность</a></li><li><a href="../projects.html?tag=Mobile" aria-label="Показать проекты с тегом #Mobile">#Mobile</a></li><li><a href="../projects.html?tag=Web" aria-label="Показать проекты с тегом #Web">#Web</a></li><li><a href="../projects.html?tag=B2E" aria-label="Показать проекты с тегом #B2E">#B2E</a></li></ul>
+          </div>
+          <div class="cover-copy"><p>Как руководителю узнать, где и когда пересекутся работы двух бригад?</p><p>Я собрала графики служб на карте, а рейтинг безопасности вынесла в список бригад.</p></div>
+          <p class="result">На 89 % сократилось
+число бригад с низким
+рейтингом безопасности.</p>
+        </div>
+        <div class="cover-images map count-2"><a class="screen  " href="../assets/media/1adab5.png" data-caption="Рядом с метками бригад я показала график. Видно, когда обе службы будут на одной площадке." aria-label="Увеличить — График работ на карте" aria-haspopup="dialog">
+      <img src="../assets/media/1adab5.png" alt="График работ на карте" width="1400" height="888" srcset="../assets/previews/media-1adab5-480.webp 480w, ../assets/previews/media-1adab5-800.webp 800w, ../assets/previews/media-1adab5-1400.webp 1400w" sizes="(max-width: 735px) 70vw, min(43vw, 612px)" fetchpriority="high" decoding="async">
+    </a><a class="screen phone " href="../assets/media/d623de.png" data-caption="На телефоне руководитель видит, кто ещё работает на той же площадке и в какое время." aria-label="Увеличить — Бригады на площадке А‑01" aria-haspopup="dialog">
+      <img src="../assets/media/d623de.png" alt="Бригады на площадке А‑01" width="796" height="1704" srcset="../assets/previews/media-d623de-192.webp 192w, ../assets/previews/media-d623de-384.webp 384w, ../assets/previews/media-d623de-640.webp 640w, ../assets/previews/media-d623de-796.webp 796w" sizes="(max-width: 735px) 22vw, min(14vw, 180px)" fetchpriority="high" decoding="async">
+    </a></div>
+      </div></div></section><section class="band brief"><div class="story"><div class="columns context"><div class="stack"><h2>Кто ещё работает
+на этом участке?</h2><div class="paragraphs"><p>По отчёту было понятно, чем занята каждая служба. Гораздо сложнее было заметить, что две службы планируют работы в одном и том же месте.</p><p>Допустим, на участке собираются копать, а там проходит газопровод. Кто ещё работает поблизости? С кем согласовать сроки?</p></div></div><div class="stack"><h2 class="medium">Почему я предложила карту вместо ещё одного отчёта</h2><p>Заказчики планировали ещё один экран с показателями. Я собрала интерактивный прототип карты и на примере одного участка показала, где и когда пересекаются работы двух служб.</p></div></div><div class="constraint"><div class="stack"><h3>Что убедило заказчиков</h3><p>На прототипе заказчики сразу увидели, какие бригады окажутся рядом. Дальше мы обсуждали уже детали. Например, какие контакты добавить в карточку бригады и как показать сводку по месяцам.</p></div></div></div></section>
+<section class="band compare muted"><div class="story"><div class="stack"><p class="label">Web</p><h2>Что я оставила на карте</h2></div><div class="columns"><div class="stack"><p class="label">Общий план</p><a class="screen  crop crop-overview" href="../assets/media/e82b58.png" data-caption="На общем плане я объединила метки. В подсказке по участку видны три бригады из разных служб." aria-label="Увеличить — Общий план территории" aria-haspopup="dialog">
+      <img src="../assets/media/e82b58.png" alt="Общий план территории" width="2880" height="1920" srcset="../assets/previews/media-e82b58-480.webp 480w, ../assets/previews/media-e82b58-800.webp 800w, ../assets/previews/media-e82b58-1280.webp 1280w, ../assets/previews/media-e82b58-2160.webp 2160w, ../assets/previews/media-e82b58-2880.webp 2880w" sizes="auto, min(92vw, 1360px)" loading="lazy" decoding="async">
+    </a><p class="small">На общем плане я сгруппировала метки, чтобы они не перекрывали друг друга. В подсказке по участку видно, что на нём три бригады из разных служб.</p></div><div class="stack"><p class="label">Работы на участке</p><a class="screen  crop crop-worksite" href="../assets/media/ac31a9.png" data-caption="По метке бригады № 3 видно, что подъём оборудования продлится до 14:00." aria-label="Увеличить — Работы на участке" aria-haspopup="dialog">
+      <img src="../assets/media/ac31a9.png" alt="Работы на участке" width="2880" height="1920" srcset="../assets/previews/media-ac31a9-480.webp 480w, ../assets/previews/media-ac31a9-800.webp 800w, ../assets/previews/media-ac31a9-1280.webp 1280w, ../assets/previews/media-ac31a9-2160.webp 2160w, ../assets/previews/media-ac31a9-2880.webp 2880w" sizes="auto, min(92vw, 1360px)" loading="lazy" decoding="async">
+    </a><p class="small">У каждой бригады своя метка. По ней можно узнать вид работ, статус и время окончания. Например, бригада № 3 поднимает оборудование до 14:00.</p></div></div></div></section>
+<section class="band flow muted"><div class="story"><div class="stack"><p class="label">Android</p><h2>Какие бригады работают на одной площадке</h2></div><div class="steps"><div class="stack"><a class="screen phone " href="../assets/media/346fce.png" data-caption="На участке три бригады. Как понять, какие из них встретятся на одной площадке?" aria-label="Увеличить — Все работы на участке" aria-haspopup="dialog">
+      <img src="../assets/media/346fce.png" alt="Все работы на участке" width="796" height="1704" srcset="../assets/previews/media-346fce-192.webp 192w, ../assets/previews/media-346fce-384.webp 384w, ../assets/previews/media-346fce-640.webp 640w, ../assets/previews/media-346fce-796.webp 796w" sizes="auto, min(92vw, 1360px)" loading="lazy" decoding="async">
+    </a><h3>Все работы на участке</h3><p class="small">Бригады № 3 и № 12 уже работают. Бригада № 18 начнёт позже и на другой площадке того же участка.</p></div><div class="stack"><a class="screen phone " href="../assets/media/a9c04b.png" data-caption="В списке кустов я показала число бригад на каждом. Выбираю А‑01." aria-label="Увеличить — Фильтр по площадкам" aria-haspopup="dialog">
+      <img src="../assets/media/a9c04b.png" alt="Фильтр по площадкам" width="796" height="1704" srcset="../assets/previews/media-a9c04b-192.webp 192w, ../assets/previews/media-a9c04b-384.webp 384w, ../assets/previews/media-a9c04b-640.webp 640w, ../assets/previews/media-a9c04b-796.webp 796w" sizes="auto, min(92vw, 1360px)" loading="lazy" decoding="async">
+    </a><h3>Фильтр по площадкам</h3><p class="small">В фильтре «Кусты» рядом с каждой площадкой я показала число бригад. На А‑01 их две.</p></div><div class="stack"><a class="screen phone " href="../assets/media/d623de.png" data-caption="На карте остались бригады № 3 и № 12. С 09:00 до 12:00 они работают вместе." aria-label="Увеличить — Работы на А‑01 после фильтрации" aria-haspopup="dialog">
+      <img src="../assets/media/d623de.png" alt="Работы на А‑01 после фильтрации" width="796" height="1704" srcset="../assets/previews/media-d623de-192.webp 192w, ../assets/previews/media-d623de-384.webp 384w, ../assets/previews/media-d623de-640.webp 640w, ../assets/previews/media-d623de-796.webp 796w" sizes="auto, min(92vw, 1360px)" loading="lazy" decoding="async">
+    </a><h3>Работы на А‑01</h3><p class="small">На карте и в списке остались бригады № 3 и № 12. С 09:00 до 12:00 они работают на одной площадке.</p></div></div></div></section>
+<section class="band detail"><div class="story"><div class="split"><div class="stack"><p class="label">Карточка бригады</p><h2>Что важно знать о бригаде</h2><p>На интервью я выяснила, как руководители сверяют планы. На карте им важно видеть, что делает каждая бригада и в какое время.</p><p class="small">При выборе исполнителя важны результаты последних проверок и незакрытые замечания. Я вынесла их в карточку бригады.</p></div><div class="stack"><a class="screen  crop crop-checks" href="../assets/media/db7202.png" data-caption="Замечание по ограждению закрыли, а газоанализатору всё ещё нужна поверка." aria-label="Увеличить — Результаты проверок бригады" aria-haspopup="dialog">
+      <img src="../assets/media/db7202.png" alt="Результаты проверок бригады" width="2880" height="1920" srcset="../assets/previews/media-db7202-480.webp 480w, ../assets/previews/media-db7202-800.webp 800w, ../assets/previews/media-db7202-1280.webp 1280w, ../assets/previews/media-db7202-2160.webp 2160w, ../assets/previews/media-db7202-2880.webp 2880w" sizes="auto, min(92vw, 1360px)" loading="lazy" decoding="async">
+    </a><p class="small">У газоанализатора истёк срок поверки. Это нарушение ещё предстоит устранить. Замечание по ограждению уже закрыли.</p></div></div></div></section>
+<section class="band ranking muted"><div class="story"><h2>Почему я вынесла рейтинг в список</h2><div class="columns"><p>Пользователи предложили добавить рейтинг в карточку бригады. Мне понравилась идея, пока я не попробовала сравнить несколько бригад.</p><p>Открываешь карточку, запоминаешь рейтинг, закрываешь. Открываешь следующую. Сколько баллов было у первой бригады? Я вынесла рейтинг в список, рядом с названием каждой бригады.</p></div><div class="stack"><a class="screen  " href="../assets/media/440175.png" data-caption="Я вынесла баллы в список, чтобы сравнивать бригады без перехода в каждую карточку." aria-label="Увеличить — Рейтинг безопасности" aria-haspopup="dialog">
+      <img src="../assets/media/440175.png" alt="Рейтинг безопасности" width="2880" height="1920" srcset="../assets/previews/media-440175-480.webp 480w, ../assets/previews/media-440175-800.webp 800w, ../assets/previews/media-440175-1280.webp 1280w, ../assets/previews/media-440175-2160.webp 2160w, ../assets/previews/media-440175-2880.webp 2880w" sizes="auto, min(92vw, 1360px)" loading="lazy" decoding="async">
+    </a><p class="small">В списке выбрана бригада № 3. Её метка подсвечена на карте, а подсказка рядом с оценкой объясняет шкалу рейтинга.</p></div><div class="ratings"><div class="screens"><a class="screen  " href="../assets/score-92.png" data-caption="У бригады высокий рейтинг. Красная метка предупреждает о критической неисправности." aria-label="Увеличить — Бригада № 3 · 92 балла" aria-haspopup="dialog">
+      <img src="../assets/score-92.png" alt="Бригада № 3 · 92 балла" width="808" height="448" srcset="../assets/previews/score-92-480.webp 480w, ../assets/previews/score-92-808.webp 808w" sizes="auto, min(92vw, 1360px)" loading="lazy" decoding="async">
+    </a><a class="screen  " href="../assets/score-87.png" data-caption="У второй бригады рейтинг ниже, а предупреждение о неисправности такое же." aria-label="Увеличить — Бригада № 5 · 87 баллов" aria-haspopup="dialog">
+      <img src="../assets/score-87.png" alt="Бригада № 5 · 87 баллов" width="808" height="448" srcset="../assets/previews/score-87-480.webp 480w, ../assets/previews/score-87-808.webp 808w" sizes="auto, min(92vw, 1360px)" loading="lazy" decoding="async">
+    </a></div><div class="stack"><h3>У бригады 92 балла.
+Почему метка красная?</h3><p>У обеих бригад выявили критическую неисправность, поэтому метки красные. В круге я показала рейтинг безопасности. У бригады № 3 — 92 балла, у бригады № 5 — 87 баллов.</p></div></div></div></section>
+<section class="band metric night"><div class="story"><h2>Как рейтинг влияет на выбор бригады</h2><div class="columns"><div class="stack"><strong class="number">На 89 %</strong><p>сократилось число бригад
+с низким рейтингом безопасности</p></div><p>Руководители стали учитывать рейтинг при выборе исполнителей для сложных работ. По их отзывам, сравнивать бригады в списке стало проще. Сами бригады тоже следят за своими оценками.</p></div></div></section>
+<section class="band lesson"><div class="story"><div class="split lesson"><p class="label">Что бы я сделала иначе</p><div class="stack"><h2 class="medium">Я бы начала с разговора
+с командой геосервиса</h2><div class="paragraphs"><p class="small">Я успела спроектировать карту и показать её заказчикам, прежде чем узнала, что доступа к API у нас не будет. Коллеги предложили встроить показатели в существующую карту.</p><p class="small">Фильтры мы настроили под задачи руководителей. А вот показать общий объём работ по всем бригадам сразу при открытии карты не получилось.</p></div></div></div></div></section></article><button class="back-to-top" type="button" aria-label="Вернуться наверх" hidden><svg class="direction" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 23V2M3 11l9-9 9 9"/></svg></button><nav class="story case-nav" aria-label="Навигация по проектам">
+      <div><ul class="tags" aria-label="Фильтры проектов"><li><a href="../projects.html?tag=%D0%9F%D1%80%D0%BE%D0%B8%D0%B7%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D0%B0%D1%8F%20%D0%B1%D0%B5%D0%B7%D0%BE%D0%BF%D0%B0%D1%81%D0%BD%D0%BE%D1%81%D1%82%D1%8C" aria-label="Показать проекты с тегом #Производственная безопасность" data-alt-tag="Workplace%20safety">#Производственная безопасность</a></li><li><a href="../projects.html?tag=Mobile" aria-label="Показать проекты с тегом #Mobile">#Mobile</a></li><li><a href="../projects.html?tag=Web" aria-label="Показать проекты с тегом #Web">#Web</a></li><li><a href="../projects.html?tag=B2E" aria-label="Показать проекты с тегом #B2E">#B2E</a></li></ul><a class="back text-link" href="../projects.html"><svg class="direction" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M2 12h20m-9-9 9 9-9 9"/></svg> Все проекты</a></div>
+      <a class="next text-link" href="../cases/sweet-tv.html"><span>Следующий кейс</span>
+        <strong>Эфир и программа
+на одном экране</strong><svg class="direction" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M2 12h20m-9-9 9 9-9 9"/></svg>
+      </a>
+    </nav></main>
+  <footer class="footer night" id="contacts">
+    <div class="wrap">
+      <div class="contact">
+        <div class="signoff">
+          <h2>Обсудим?</h2>
+          <a class="mail" href="mailto:metelskaya.ek@gmail.com"><span>metelskaya.ek<wbr>@gmail.com</span><svg class="direction" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></svg></a>
+        </div>
+        <ul class="social"><li><a href="https://t.me/ekaterina_metelskaya" target="_blank" rel="noopener">Telegram <svg class="direction" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></svg></a></li><li><a href="https://www.linkedin.com/in/ekaterina-metelskaya" target="_blank" rel="noopener">LinkedIn <svg class="direction" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></svg></a></li><li><a href="https://novosibirsk.hh.ru/resume/f022f4cfff10b37b790039ed1f5a3039745752" target="_blank" rel="noopener">hh.ru <svg class="direction" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></svg></a></li></ul>
+      </div>
+      <div class="colophon">
+        <span>© 2026 Екатерина Метельская</span>
+        <div class="privacy-links">
+          <a href="../privacy.html">Политика конфиденциальности</a>
+          <button type="button" data-consent-open hidden>Настройки аналитики</button>
+        </div>
+        <noscript><a class="top-link" href="#top" aria-label="Вернуться наверх"><svg class="direction" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 23V2M3 11l9-9 9 9"/></svg></a></noscript>
+      </div>
+    </div>
+  </footer>
+  <section class="consent" data-consent hidden aria-labelledby="consent-title">
+    <div class="wrap">
+      <div>
+        <h2 id="consent-title" data-on="Аналитика включена" data-off="Аналитика отключена">Разрешить аналитику?</h2>
+        <p>Google Analytics и Яндекс Метрика используют cookie, чтобы я видела, какие проекты вам интересны. Вебвизор записывает клики, движения курсора и прокрутку. <a href="../privacy.html">Как обрабатываются данные</a></p>
+      </div>
+      <div class="consent-actions">
+        <button type="button" data-consent-choice="denied" data-revoke="Отозвать согласие">Отклонить</button>
+        <button type="button" data-consent-choice="granted" data-keep="Оставить как есть">Разрешить</button>
+      </div>
+    </div>
+  </section>
+  <dialog class="viewer" aria-labelledby="screen-name" aria-describedby="screen-description">
+    <div class="viewer-head">
+      <div class="viewer-heading" aria-live="polite" aria-atomic="true">
+        <span class="screen-count"></span>
+        <button type="button" class="caption-toggle" aria-controls="screen-description" aria-expanded="false" hidden>Описание</button>
+        <div class="screen-caption">
+          <h2 id="screen-name"></h2>
+          <p id="screen-description"></p>
+        </div>
+      </div>
+      <form method="dialog"><button class="viewer-close" aria-label="Закрыть" autofocus><span>Закрыть</span><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 5l14 14M19 5L5 19"/></svg></button></form>
+      <div class="viewer-scale" role="group" aria-label="Масштаб">
+        <button type="button" class="zoom-out" aria-label="Уменьшить масштаб" title="Уменьшить масштаб"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h16"/></svg></button>
+        <output aria-label="Масштаб относительно размера в окне">1×</output>
+        <button type="button" class="zoom" aria-label="Увеличить масштаб" title="Увеличить масштаб"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h16M12 4v16"/></svg></button>
+        <button type="button" class="fit" aria-label="Показать макет целиком" title="Показать макет целиком"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button>
+      </div>
+    </div>
+    <button type="button" class="prev-screen" aria-label="Предыдущий экран" title="Предыдущий экран"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12h18M11 4l-8 8 8 8"/></svg></button>
+    <div class="viewport" role="region" aria-label="Область просмотра">
+      <div class="viewer-frame"></div>
+      <div class="screen-error" hidden>
+        <p role="status">Не удалось загрузить макет.</p>
+        <button type="button" class="retry-screen">Загрузить ещё раз</button>
+      </div>
+    </div>
+    <p class="viewer-loading" role="status" aria-atomic="true"></p>
+    <button type="button" class="next-screen" aria-label="Следующий экран" title="Следующий экран"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12h18M13 4l8 8-8 8"/></svg></button>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,167 @@
+/* Shared by case screens and photographs. Controls never cover the image. */
+html:has(:is(.viewer,.lightbox)[open]) { overflow: hidden }
+:is(.viewer,.lightbox) {
+  --rail: clamp(56px,6vw,96px);
+  --edge: clamp(16px,2.5vw,44px);
+  inset: 0; width: 100%; height: 100dvh; max-width: none; max-height: none;
+  margin: 0; border: 0; border-radius: 0; overflow: hidden;
+  background: #17161e; color: white;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) max(28px,env(safe-area-inset-bottom)) env(safe-area-inset-left);
+  align-items: center;
+  grid-template: "head head head" auto "prev picture next" minmax(0,1fr) / var(--rail) minmax(0,1fr) var(--rail);
+}
+:is(.viewer,.lightbox)::backdrop { background: #17161e }
+:is(.viewer,.lightbox)[open] { display: grid }
+.viewer-head {
+  grid-area: head; display: flex; align-items: center; gap: 20px;
+  padding: 12px var(--edge); min-width: 0;
+}
+.viewer-heading {
+  grid-area: title; display: flex; align-items: center; gap: 20px; min-width: 0; margin-right: auto;
+  max-height: 42dvh; overflow: auto; overscroll-behavior: contain;
+}
+.screen-count, .position { font: .875rem/1.4 var(--mono); color: var(--pale); white-space: nowrap }
+@container page (width < 11rem) {
+  /* Leave room for «Описание» beside a two-digit counter at large text sizes. */
+  .screen-count { word-spacing: -.25em }
+}
+.viewer-heading[tabindex="0"] .position { align-self: flex-start }
+.screen-caption { border-left: 1px solid #ffffff3d; padding-left: 20px; min-width: 0; align-self: safe center }
+:is(.viewer,.lightbox) h2 { font: 500 1.0625rem/1.32 var(--heading) }
+#screen-description { color: #d0ceda; font-size: 1rem; line-height: var(--caption-leading); margin-top: 6px; max-width: 66ch; text-wrap: pretty }
+/* Short and long captions share the same image origin as the reader pages through a case. */
+@media (pointer: fine) and (min-width: 1024px) and (min-height: 501px) {
+  #screen-description { min-height: 3em; text-wrap: balance }
+  .viewer-head { padding-block: 8px }
+  :is(.viewer,.lightbox) { padding-bottom: max(16px,env(safe-area-inset-bottom)) }
+}
+@media (pointer: fine) and (min-width: 1600px) and (min-height: 900px) {
+  .viewer-head { padding-block: 16px }
+  :is(.viewer,.lightbox) { padding-bottom: max(32px,env(safe-area-inset-bottom)) }
+}
+:is(.viewer,.lightbox) form { grid-area: close; order: 1 }
+.viewer-scale { grid-area: scale; display: flex; align-items: center; justify-content: center }
+:is(.viewer,.lightbox) output { font: .9375rem/1 var(--mono); min-width: 40px; text-align: center }
+:is(.viewer,.lightbox) button {
+  display: flex; align-items: center; justify-content: center; gap: 10px; color: inherit;
+  min-width: 44px; min-height: 44px; border-radius: 0; touch-action: manipulation;
+}
+:is(.viewer,.lightbox) button[hidden] { display: none }
+.viewer .caption-toggle {
+  justify-self: end; gap: 6px; color: var(--pale); font-size: max(.75rem,14px); overflow-wrap: anywhere;
+}
+.caption-toggle::after { content: "+"; font-size: 1.15em }
+.caption-toggle[aria-expanded="true"]::after { content: "−" }
+.viewer-heading:has(.caption-toggle:not([hidden])) {
+  display: grid; grid-template-columns: auto minmax(0,1fr); align-items: center;
+  align-content: start; gap: 8px; max-height: calc(100dvh - 190px);
+}
+.viewer-heading:has(.caption-toggle:not([hidden])) .screen-caption { display: contents }
+.viewer-heading:has(.caption-toggle:not([hidden])) h2 { grid-column: 1/-1; padding: 0; border: 0 }
+.caption-toggle:not([hidden])[aria-expanded="false"] + .screen-caption #screen-description { display: none }
+.viewer-heading #screen-description { grid-column: 1/-1 }
+:is(.viewer,.lightbox) button:disabled { color: #797781; cursor: default }
+:is(.viewer,.lightbox) :focus-visible { outline-color: var(--pale); outline-offset: -3px }
+.viewer-close { padding-inline: 12px; margin-right: -12px }
+.viewer-scale::after { content: ""; width: 1px; height: 20px; background: #ffffff3d; margin-left: 16px }
+button:is(.prev-screen,.next-screen,.previous,.following) { width: 100%; height: 64px; color: var(--pale) }
+.prev-screen, .previous { grid-area: prev }
+.next-screen, .following { grid-area: next }
+:is(.prev-screen,.next-screen,.previous,.following) svg { width: 30px; height: 30px }
+@media (hover:hover) {
+  :is(.viewer,.lightbox) button:enabled:hover { background: #ffffff10; color: var(--pale) }
+}
+:is(.viewer,.lightbox) button:enabled:active { background: #ffffff24; color: white }
+.viewport {
+  grid-area: picture; align-self: stretch; min-width: 0; min-height: 0;
+  display: flex; overflow: clip; overscroll-behavior: contain;
+  scrollbar-width: thin; scrollbar-color: #9c99af transparent; touch-action: pan-y pinch-zoom;
+}
+/* Keep the live status outside the busy region and out of the caption's layout. */
+.viewer-loading {
+  grid-area: picture; place-self: center; z-index: 1; pointer-events: none;
+  min-width: 0; max-width: 100%; text-align: center; text-wrap: balance;
+  font-size: .9375rem; line-height: 1.4; font-variant-numeric: tabular-nums;
+}
+.viewer-loading:not(:empty) { padding: 8px 14px; color: white; background: #17161ef2 }
+.viewport[aria-busy]:has(.viewer-frame:not([hidden])) + .viewer-loading { align-self: start; margin-top: 8px }
+.screen-error, .photo-error { margin: auto; padding: 8px; max-width: 32em; max-height: 100%; text-align: center; overflow: auto }
+.screen-error .retry-screen, .photo-error .retry-photo { margin: 4px auto 0; min-height: 48px; padding-inline: 8px; color: var(--pale); text-decoration: underline; overflow-wrap: anywhere }
+.viewer-frame {
+  margin: auto; flex: none; position: relative; overflow: hidden; transform-origin: top left;
+  background-position: center; background-size: 103% 103%;
+}
+.viewer-frame img {
+  position: absolute; width: 100%; max-width: none; height: 100%; border-radius: 0;
+  cursor: zoom-in; user-select: none;
+}
+.zoomed .viewport { overflow: auto; touch-action: auto }
+.zoomed .viewer-frame img { cursor: grab }
+.zoomed .viewer-frame img:active { cursor: grabbing }
+@media (max-width:799px), (orientation: portrait) and (max-width:1100px) {
+  :is(.viewer,.lightbox) {
+    padding-bottom: env(safe-area-inset-bottom);
+    grid-template: "title title close" auto "picture picture picture" minmax(0,1fr) "prev scale next" 68px / 56px minmax(0,1fr) 56px;
+  }
+  .viewer-head { display: contents }
+  .viewer-heading {
+    display: flex; flex-wrap: wrap; align-items: baseline; align-content: start;
+    padding: 14px 4px 16px 16px; gap: 6px 12px; margin: 0; max-height: min(42dvh, 100dvh - 168px);
+  }
+  .screen-caption { display: contents }
+  :is(.viewer,.lightbox) h2 { flex: 1 1 10em; min-width: 0; font-size: .9375rem; border-left: 1px solid #ffffff3d; padding-left: 12px }
+  #screen-description { flex: 1 0 100%; min-width: 0; margin: 0; font-size: .9375rem; text-wrap: balance }
+  :is(.viewer,.lightbox) form { align-self: start; margin-top: 2px }
+  .screen-count, .position, :is(.viewer,.lightbox) output { font-size: .8125rem }
+  .viewer-scale::after, .viewer-close span { display: none }
+  .viewer-close { margin: auto; padding: 0 }
+  .viewer .viewport { margin-inline: 8px }
+  /* A long title must start within the scrollable area, even at large text sizes. */
+  .lightbox .viewer-heading { align-items: safe center; align-content: safe center; min-height: 68px; padding-block: 12px }
+  .lightbox form { align-self: center; margin: 0 }
+}
+@media (320px <= width < 800px), (orientation: portrait) and (800px <= width <= 1100px) {
+  :is(.viewer,.lightbox) button { min-width: 48px; min-height: 48px }
+}
+@media (320px <= width < 800px) and (height > 500px), (orientation: portrait) and (800px <= width <= 1100px) {
+  /* Reserve the close button's column only on the title line. */
+  .viewer-heading:has(.caption-toggle[hidden]) {
+    grid-column: 1/-1; padding-inline: var(--margin); padding-top: 16px; row-gap: 8px;
+  }
+  .viewer-heading:has(.caption-toggle[hidden]) h2 {
+    margin-right: calc(60px - var(--margin)); min-height: 26px;
+  }
+}
+@media (600px <= width <= 1100px) and (orientation: portrait) {
+  /* Keep the image wide and give both navigation arrows the same inset as the heading. */
+  :is(.viewer,.lightbox) { grid-template-columns: calc(2 * var(--margin) + 16px) minmax(0,1fr) calc(2 * var(--margin) + 16px) }
+  .viewer-heading { padding-left: var(--margin) }
+  .viewer-heading:has(.caption-toggle[hidden]) h2 { margin-right: calc(var(--margin) + 16px) }
+  :is(.viewer,.lightbox) h2 { font-size: 1.0625rem }
+  #screen-description { font-size: 1rem; max-width: 100% }
+  .screen-count, .position, :is(.viewer,.lightbox) output { font-size: .9375rem }
+  .viewer .viewport { margin-inline: 16px }
+}
+@media (800px <= width < 1200px) and (orientation: landscape) {
+  .viewer-head, .viewer-heading { gap: 16px }
+  .screen-caption { padding-left: 16px }
+  #screen-description { text-wrap: balance }
+}
+@media (max-width:319px) {
+  :is(.viewer,.lightbox) { grid-template: "title close" auto "picture picture" minmax(0,1fr) "scale scale" 48px "prev next" 48px / minmax(0,1fr) 48px }
+  .viewer-heading { display: grid; grid-template-columns: minmax(0,1fr); padding: 8px 4px 8px 8px }
+  :is(.viewer,.lightbox) h2 { padding: 0; border: 0 }
+  :is(.prev-screen,.next-screen,.previous,.following) { height: 44px }
+  .viewer-heading:has(.caption-toggle:not([hidden])) { grid-template-columns: minmax(0,1fr); gap: 4px }
+  .viewer .caption-toggle { justify-self: start }
+}
+@media (max-height:500px) {
+  :is(.viewer,.lightbox) { padding-bottom: env(safe-area-inset-bottom); --rail: 48px }
+  .viewer-head { padding: 4px 16px; gap: 8px }
+  .viewer-heading, .lightbox .viewer-heading { gap: 10px; min-height: 48px; padding-block: 4px }
+  .screen-caption { padding-left: 10px }
+  :is(.viewer,.lightbox) h2 { font-size: .875rem }
+  #screen-description { font-size: .875rem; line-height: 1.4; margin-top: 2px }
+  .viewer-scale::after, .viewer-close span { display: none }
+  .viewer-close { padding: 0; margin-right: 0 }
+}

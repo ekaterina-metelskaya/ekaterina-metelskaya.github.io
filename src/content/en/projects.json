@@ -1,0 +1,92 @@
+{
+  "inspection": {
+    "title": "Simplifying site inspections",
+    "tags": [
+      "#Workplace safety",
+      "#Mobile",
+      "#Web",
+      "#B2E"
+    ],
+    "description": "Inspectors can go straight back to the question they were working on",
+    "next": "ride"
+  },
+  "resolution": {
+    "title": "Why is this finding\nstill open?",
+    "tags": [
+      "#Workplace safety",
+      "#Mobile",
+      "#Web",
+      "#B2E"
+    ],
+    "description": "Supervisors can see when a report reaches the inspector and when the work is approved",
+    "next": "map"
+  },
+  "map": {
+    "title": "Worksite map and crew ratings",
+    "tags": [
+      "#Workplace safety",
+      "#Mobile",
+      "#Web",
+      "#B2E"
+    ],
+    "description": "A gas pipeline crosses the site. Who needs to sign off before we dig?",
+    "next": "sweet-tv"
+  },
+  "dispatch": {
+    "title": "One crane,\ntwo crews",
+    "tags": [
+      "#Transport",
+      "#Mobile",
+      "#Web",
+      "#B2E"
+    ],
+    "description": "The unloading site has changed. Can the crane still make it to the next job on time?",
+    "next": "inspection"
+  },
+  "ride": {
+    "title": "Scheduling a ride\nto work",
+    "tags": [
+      "#Transport",
+      "#Mobile",
+      "#B2E",
+      "#Concept"
+    ],
+    "description": "Is 8:00 my pickup time or the start of my shift?",
+    "next": "resolution"
+  },
+  "in-vino": {
+    "title": "In Vino design system",
+    "tags": [
+      "#In Vino",
+      "#Design system",
+      "#Figma",
+      "#Personal project"
+    ],
+    "description": "How I built four table columns from a single cell component",
+    "next": "dispatch"
+  },
+  "sweet-tv": {
+    "title": "Live TV and the guide\non one screen",
+    "tags": [
+      "#SWEET.TV",
+      "#Mobile",
+      "#Web",
+      "#Smart TV",
+      "#B2C"
+    ],
+    "description": "How do you check what’s on next without missing the end of the movie?",
+    "next": "re-instance"
+  },
+  "re-instance": {
+    "title": "Reconnecting detached\ninstances in Figma",
+    "pluginUrl": "https://www.figma.com/community/plugin/1692874724505786423/re-instance",
+    "tags": [
+      "#Re:Instance",
+      "#Plugin",
+      "#Figma",
+      "#Personal project"
+    ],
+    "description": "A Figma plugin that shows which edits will carry over",
+    "next": "in-vino"
+  }
+}

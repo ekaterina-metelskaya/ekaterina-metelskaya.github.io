@@ -1,0 +1,30 @@
+{
+  "name": "Ekaterina Metelskaya",
+  "title": "Hi, I’m Ekaterina.\nYou can call me Katya.",
+  "intro": "My first product design job was at a streaming service. These days, I design enterprise software.",
+  "strengths": "I’m good at untangling workflows with lots of rules and exceptions. I especially enjoy figuring out how to make one person’s job easier without creating extra work for someone else.",
+  "timezone": "Working across time zones · UTC+3–UTC+7",
+  "experience": [
+    [
+      "DECEMBER 2023 – PRESENT",
+      "Gazpromneft-Noyabrskneftegaz",
+      "I’m the only designer on several products that teams use to plan work, run safety inspections, and manage documents. I work with stakeholders and developers to decide what belongs in the first release and what can wait."
+    ],
+    [
+      "JANUARY 2016 – MAY 2021",
+      "SWEET.TV",
+      "I was SWEET.TV’s first designer. I designed interfaces for six platforms and built a shared component library. As the team grew, I helped new designers get up to speed and led design reviews."
+    ]
+  ],
+  "process": [
+    "I ask people in different roles to walk me through the same task. I pay close attention to the handoff. When one person finishes their part, does the next person have everything they need to get started?",
+    "In interviews, I ask where people lose time and why mistakes happen. Then I check the data to see how often those problems come up. When we decide what to fix first, we also weigh the cost of those mistakes to the business.",
+    "To compare two designs, I watch people try the same task with each prototype. If they do equally well with both, the developers and I go with the design that’s easier to build and maintain.",
+    "You can cut three steps out of a process without saving anyone a minute. So after launch, I check how long the whole task takes."
+  ],
+  "personal": [
+    "My first Figma plugin shows what designers change after they detach an instance. That helps me spot missing component properties. I designed the interface and wrote the code with help from Codex and Claude.",
+    "I use my own design system to experiment with component properties. I want designers to be able to customize a layout and still get updates from the library."
+  ],
+  "photo": "Sometimes I get a whole mountain range in the frame. Other times, just a cat’s nose."
+}

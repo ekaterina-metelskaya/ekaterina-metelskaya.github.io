@@ -1,5 +1,6 @@
-# Несжатые словари «Сработаемся?» — только для обновления: сборка упаковывает их в content/<язык>/match-texts.json.gz
-content/*/match-texts.json
-
-# Готовые страницы не-русских языков: их собирает GitHub Actions при публикации (tools/build.js), в git они не нужны
-/en/
+# Local source photographs. Only publish the generated WebP and AVIF files.
+/photos/
+/node_modules/
+/.unslop-anything/
+/_site/
+*.log

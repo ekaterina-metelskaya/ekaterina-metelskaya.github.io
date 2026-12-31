@@ -1,0 +1,70 @@
+@font-face {
+  font-family: Onest;
+  src: url("assets/fonts/Onest.ttf") format("truetype");
+  font-weight: 100 900;
+}
+* { margin: 0; box-sizing: border-box }
+body {
+  --inset: 60px;
+  --accent: #6145be;
+  width: 1200px; height: 630px; position: relative; overflow: hidden;
+  background: white; color: #12121a; font: 500 32px/1.2 "IBM Plex Sans",sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.case { color: white; background: #22212b; --accent: #dad0ff }
+.art, img, .byline, .title, .info { position: absolute }
+.art { inset: 0; overflow: hidden }
+.byline, .title, .info { left: var(--inset) }
+.byline { top: 55px; font-size: 32px; letter-spacing: -.02em }
+.title { width: 540px; top: 50%; transform: translateY(-50%) }
+.title p { margin-bottom: 20px; color: var(--accent); font-size: 34px }
+h1 {
+  font: 600 66px/1.055 Onest,sans-serif; letter-spacing: -.045em;
+  margin-left: -.04em; text-wrap: balance;
+}
+.info { bottom: 56px; display: flex; gap: 24px; color: var(--accent); font-size: 28px; letter-spacing: -.015em }
+.info::before { content: ""; position: absolute; top: -22px; width: 58px; height: 2px; background: currentColor }
+.index h1, .projects h1 { font: 700 100px/1.025 "IBM Plex Sans",sans-serif; letter-spacing: -.055em; text-transform: uppercase }
+.index .title { top: 34px; transform: none; width: 750px }
+.index h1 { font-size: 94px; line-height: 1.14 }
+.index:lang(en) h1 { font-size: 117px; line-height: .96 }
+.index .byline { left: 800px; top: 51px; width: 335px; font: 550 46px/1.07 Onest; letter-spacing: -.04em }
+.index .art img { width: 912px; left: 226px; bottom: 32px }
+.index .info { display: grid; gap: 3px; color: #17161e; font-size: 26px; bottom: 40px }
+.index .info::before { width: 38px; top: -14px }
+.index::after, .privacy::after {
+  content: "+"; position: absolute; right: 58px; bottom: 64px;
+  font: 400 54px/1 "IBM Plex Sans";
+}
+.privacy .art img { width: 880px; left: 496px; bottom: 25px }
+.privacy .title { top: 240px; width: 700px }
+.privacy:lang(ru) h1 { font-size: 57px }
+.privacy::after { top: 44px; bottom: auto }
+.about .art img { height: 630px; right: 60px }
+.about h1 { font-size: 82px }
+.about .title { width: 590px }
+.photos { color: white; background: #191820; --accent: #dad0ff }
+.photos h1 { font-size: 76px }
+.photos .art img { object-fit: cover }
+.photos img:first-child { width: 470px; height: 353px; left: 642px; top: 0 }
+.photos img + img { width: 570px; height: 315px; left: 722px; bottom: 0 }
+.projects h1 { font-size: 102px }
+.projects:lang(en) h1 { font-size: 91px }
+.projects img:first-child { width: 558px; top: 43px; left: 582px }
+.projects img + img { width: 268px; top: 379px; left: 582px }
+.projects img:last-child { width: 271px; top: 378px; left: 870px }
+:is(.inspection, .ride) img { width: 246px; left: 624px; top: 74px }
+:is(.inspection, .ride) img + img { left: 894px; top: 28px }
+:is(.dispatch, .resolution, .map) img:first-child { width: 792px; left: 720px; top: 48px }
+:is(.dispatch, .resolution, .map) img + img {
+  width: 246px; left: 612px; top: 154px;
+  filter: drop-shadow(0 12px 25px rgb(0 0 0 / .16));
+}
+.map img:first-child { left: 495px; clip-path: inset(0 0 0 225px) }
+.sweet-tv { background: #15151c }
+.sweet-tv img { width: 560px; top: 50%; left: 610px; transform: translateY(-50%) }
+.in-vino { background: #50041c; --accent: #ffd6e4 }
+.in-vino img { width: 556px; top: 151px; left: 596px }
+.re-instance img:first-child { width: 386px; top: 56px; left: 635px }
+.re-instance img + img { width: 338px; top: 134px; left: 811px; box-shadow: -14px 18px 52px rgb(0 0 0 / .2) }
+.re-instance:lang(en) h1 { font-size: 56px }

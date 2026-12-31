@@ -2,79 +2,54 @@ name: Publish portfolio to GitHub Pages
 
 on:
   push:
-    branches: [main]
+    branches: [main, portfolio-v3]
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: github-pages
-  cancel-in-progress: true
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
         with:
           node-version: '22'
-
-      - name: Build HTML and prepare public files
-        shell: bash
+      - name: Build and test both languages
         env:
           SITE_URL: ${{ vars.SITE_URL }}
+        run: npm test
+      - name: Prepare public files
+        shell: bash
         run: |
           set -euo pipefail
-          # Works when site/ is nested or when its contents are at repository root.
-          if [[ -f "site/tools/build.js" ]]; then
-            SITE_DIR="site"
-          elif [[ -f "tools/build.js" ]]; then
-            SITE_DIR="."
-          else
-            echo "Cannot find tools/build.js in repository root or site/" >&2
-            exit 1
-          fi
-
-          # Default: the custom domain. Set the SITE_URL repository variable to publish under another address.
-          SITE_URL="${SITE_URL:-https://metelskaya.design}"
-          SITE_URL="$SITE_URL" node "$SITE_DIR/tools/build.js"
-
-          mkdir -p _site
-          # All pages in the root (index, projects, privacy, re-instance-playground…): a new page must not need an edit here
-          cp "$SITE_DIR"/*.html "$SITE_DIR"/og-image-*.png "$SITE_DIR/.nojekyll" _site/
-          cp -R "$SITE_DIR/assets" "$SITE_DIR/cases" "$SITE_DIR/css" "$SITE_DIR/js" _site/
-          # Готовые не-русские языки (сейчас en): build.js собирает их в /<язык>/ только без `draft: true` в content/<язык>/home.md
-          for LANG_DIR in en; do
-            if [[ -d "$SITE_DIR/$LANG_DIR" ]]; then
-              cp -R "$SITE_DIR/$LANG_DIR" _site/
-            fi
-          done
-          if [[ -f "$SITE_DIR/CNAME" ]]; then
-            cp "$SITE_DIR/CNAME" _site/
-          fi
-
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
-
-      - name: Upload site artifact
-        uses: actions/upload-pages-artifact@v4
+          mkdir _site
+          cp .nojekyll index.html projects.html about.html photos.html privacy.html 404.html sitemap.xml robots.txt _site/
+          cp -R assets cases en scripts styles _site/
+          if [[ -f CNAME ]]; then cp CNAME _site/; fi
+      - uses: actions/upload-pages-artifact@v4
         with:
           path: _site
 
   deploy:
+    if: github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - uses: actions/configure-pages@v5
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4

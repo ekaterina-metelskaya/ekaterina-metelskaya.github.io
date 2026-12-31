@@ -1,0 +1,440 @@
+@import url("grid.css");
+@font-face {
+  font-family: Onest;
+  src: url("../assets/fonts/Onest.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  --ink: #22212b;
+  --link: #6145be;
+  --tint: #eeedf2;
+  --pale: #dad0ff;
+  --page-edge: max(var(--margin), (100vw - var(--content)) / 2);
+  --top-size: 48px;
+  --top-icon: 20px;
+  --top-edge: clamp(16px, 2.25vw, 40px);
+  --top-right: max(var(--top-edge), env(safe-area-inset-right));
+  --top-bottom: calc(var(--top-edge) + env(safe-area-inset-bottom));
+  --consent-height: 0px;
+  scroll-padding-bottom: var(--consent-height);
+  --line: #f3f4f6;
+  --heading: Onest, "IBM Plex Sans", sans-serif;
+  --mono: "IBM Plex Mono", monospace;
+  /* Follow the violet panel edge while both columns can fit the long project tags. */
+  --dune-edge: 59.32%;
+  --wide-size: clamp((100% - var(--gutter)) / 2, 100% - 21.5rem - var(--gutter), var(--dune-edge));
+  --wide-column: minmax(0, var(--wide-size));
+  --split-columns: var(--wide-column) minmax(0, 1fr);
+  --split-reversed: minmax(0, 1fr) var(--wide-column);
+  --reading-width: 62ch;
+  --body-leading: 1.55;
+  --caption-leading: 1.5;
+  --shadow: 0 1px 3px #0d0f170d, 0 7px 16px #0d0f1717;
+  /* Give the floating arrow a solid backdrop to invert over empty space. */
+  background: white;
+  color: var(--ink);
+  font: 400 100%/1.5 "IBM Plex Sans", Arial, sans-serif;
+  -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+* { box-sizing: border-box }
+body {
+  container: page / inline-size; display: flex; flex-direction: column;
+  min-height: 100vh; min-height: 100dvh;
+}
+main { width: 100% }
+body, h1, h2, h3, p, figure, ul, dl, dd, button, dialog { margin: 0; padding: 0 }
+h1, h2, h3, p, li, a, dd, dt { overflow-wrap: anywhere }
+h1, h2, h3 { font: 600 1em/1.2 var(--heading); text-wrap: balance }
+p, dd, figcaption { text-wrap: pretty }
+ul { list-style: none }
+img { display: block; max-width: 100%; height: auto }
+a { color: inherit; text-decoration: none; text-underline-offset: .18em }
+.direction { flex: none; width: 1em; height: 1em; overflow: visible }
+button { font: inherit; cursor: pointer; color: inherit; background: transparent; border: 0 }
+:focus-visible { outline: 3px solid #7653ee; outline-offset: 4px }
+.night { color: white; background: var(--ink) }
+.night :focus-visible { outline-color: var(--pale) }
+.skip { position: absolute; z-index: 3; top: 0; left: 12px; transform: translateY(-150%); padding: .6rem; background: white }
+.skip:focus { transform: none }
+.wrap, .hero, .story { width: min(100% - 2 * var(--margin), var(--content)); margin-inline: auto }
+.header {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  grid-template-areas: "brand nav lang cv";
+  align-items: center;
+  min-height: 68px;
+  color: #0b0b0b;
+  font-size: 1rem;
+  line-height: 1.2;
+}
+.identity, .brand, .availability, .header nav, .langs, .cv { display: flex; align-items: center }
+.identity { grid-area: brand; gap: 14px; max-width: min(32vw, 340px) }
+.brand { flex: none; min-height: 44px; min-width: 44px; margin-left: -.04em; font: 700 1.375rem/1 var(--heading); letter-spacing: -.04em; white-space: nowrap }
+.availability { gap: 7px; font-size: .875rem; font-weight: 500; color: var(--link); overflow-wrap: anywhere; text-wrap: balance }
+.availability::before { content: ""; flex: none; width: 6px; aspect-ratio: 1; border-radius: 50%; background: #7c3aed }
+.header nav { grid-area: nav; justify-self: center; flex-wrap: wrap; gap: 0 clamp(24px, 2.7vw, 36px); padding-inline: 14px }
+.header nav a { display: grid; align-items: center; min-height: 44px }
+.header a[aria-current] { text-decoration: underline }
+.langs { grid-area: lang; gap: 4px; margin-right: clamp(24px, 2.7vw, 36px) }
+.langs b { text-decoration: underline 2px; text-underline-offset: .37em }
+.langs a { display: grid; align-items: center; justify-items: end; min-width: 40px; min-height: 44px }
+/* In English the touch target is on the left of the active language. */
+.langs:lang(en) a { justify-items: start }
+.cv { grid-area: cv; justify-content: center; gap: 8px; min-width: 110px; padding: 6px 10px 6px 12px; min-height: 44px; border: 1px solid }
+.cv .direction, .social .direction { width: .875em; height: .875em }
+.cv-hh { display: none }
+.tags { --tag-gap: 12px; color: #1f2937; font-size: .875rem; line-height: max(28px, 1.5em); text-wrap: balance }
+.tags li { display: inline-block; max-width: 100%; vertical-align: top }
+.tags li:not(:last-child) { margin-inline-end: var(--tag-gap); max-width: calc(100% - var(--tag-gap)) }
+.tags a { display: inline-block; max-width: 100%; min-height: 24px }
+.night .tags { color: var(--pale) }
+/* The bar stays in the document flow so the last footer link can scroll clear of it. */
+.consent {
+  position: sticky; bottom: 0; z-index: 3; flex: none;
+  background: white; border-top: 1px solid #cbc9d3;
+  max-height: 55dvh; overflow: auto; overscroll-behavior: contain;
+  padding: 18px 0 calc(18px + env(safe-area-inset-bottom));
+}
+.consent .wrap { display: flex; gap: 16px var(--gutter); align-items: center; justify-content: space-between }
+.consent h2 { font-size: 1.125rem; letter-spacing: -.02em }
+.consent p { font-size: .9375rem; line-height: 1.45; margin-top: 4px; max-width: 84ch }
+.consent a { color: var(--link); text-decoration: underline }
+.consent-actions { display: flex; gap: 10px; flex: none }
+.consent-actions button {
+  min-height: 44px; padding: 8px 16px; border: 1px solid;
+  font: 500 .9375rem/1.25 "IBM Plex Sans", sans-serif;
+}
+.consent-actions button:active { background: var(--pale) }
+@media (hover: hover) {
+  .consent-actions button:hover { background: var(--tint); color: var(--link) }
+  .consent a:hover { color: var(--ink) }
+}
+@container page (width < 56rem) {
+  .consent { padding: 14px 0 calc(14px + env(safe-area-inset-bottom)) }
+  .consent .wrap { flex-direction: column; align-items: stretch; gap: 12px }
+  .consent p { font-size: .875rem }
+  .consent-actions { justify-content: flex-end }
+}
+@container page (width < 32rem) {
+  .consent-actions { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .consent-actions button { padding-inline: 6px; overflow-wrap: anywhere }
+}
+@media (height < 30rem) and (width >= 32rem) {
+  .consent .wrap { flex-direction: row; align-items: center }
+  .consent-actions { flex-direction: column; max-width: 35% }
+}
+.plugin-link {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  width: fit-content; max-width: 100%; min-height: 48px; font-size: 1rem;
+  font-weight: 500; line-height: 1.35; color: var(--link); text-decoration: underline;
+  text-wrap: balance;
+}
+.plugin-link span { flex: none }
+.back-to-top, .top-link {
+  width: var(--top-size); height: var(--top-size); place-items: center;
+  flex: none; color: white; outline-color: var(--pale); outline-offset: -4px;
+  /* Align the icon with the profile links while keeping the target centered. */
+  margin-right: calc((var(--top-icon) - var(--top-size)) / 2);
+}
+.back-to-top.floating {
+  --top-icon: clamp(20px, 1.667vw, 24px);
+  position: fixed; z-index: 2; right: var(--top-right); bottom: calc(var(--top-bottom) + var(--consent-height));
+  margin-right: 0; outline-color: currentColor;
+}
+@media (forced-colors: none) {
+  .back-to-top.floating { mix-blend-mode: difference }
+  .back-to-top.floating .direction { opacity: .88 }
+  .back-to-top.floating:is(:hover,:focus-visible) .direction { opacity: 1 }
+  .back-to-top.floating:active .direction { opacity: .7 }
+}
+.back-to-top:not([hidden]), .top-link { display: grid }
+:is(.back-to-top,.top-link) .direction { position: relative; width: var(--top-icon); height: auto }
+body:has(dialog[open]) .back-to-top { visibility: hidden }
+@media (width >= 600px) {
+  .back-to-top.floating {
+    /* Center in the margin, staying near the content on large monitors. */
+    --rail: max(var(--margin), (100% - var(--content)) / 2);
+    right: max(2px, env(safe-area-inset-right), (var(--rail) - var(--top-size)) / 2,
+      var(--rail) - var(--top-size) - 2 * var(--gutter));
+  }
+}
+@media (600px <= width < 1024px) {
+  /* Keep the glyph in the gutter while the full touch target extends inward. */
+  .back-to-top.floating {
+    --top-icon: 18px;
+    padding-left: calc(var(--top-size) + 4px - var(--rail));
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .back-to-top {
+    transition: opacity 160ms, transform 160ms var(--ease-out), color 160ms,
+      display 160ms allow-discrete;
+  }
+  .back-to-top[hidden] { opacity: 0; transform: translateY(6px); pointer-events: none }
+  @starting-style {
+    .back-to-top:not([hidden]) { opacity: 0; transform: translateY(6px) }
+  }
+  .back-to-top.floating:active .direction { transform: scale(.92) }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .back-to-top:hover .direction { transform: translateY(-2px) }
+}
+.footer { margin-top: auto; background: #191820; color: white; padding: var(--section) 0 var(--top-bottom) }
+.footer .wrap {
+  position: relative; container: foot / inline-size;
+  --talk-size: min(13cqw, 4rem);
+  --space: 0px;
+  padding-right: var(--space);
+}
+.back-to-top.by-heading {
+  position: absolute; right: 0;
+  top: max(0px, (var(--talk-size) * 1.04 - var(--top-size)) / 2);
+}
+@media (width >= 46rem) and (pointer: fine) {
+  /* Keep the contact links clear of the floating button until it joins the last row. */
+  .footer.has-floating-button .wrap {
+    --space: max(0px, var(--top-right) + var(--top-size) + 16px - var(--page-edge));
+  }
+}
+.footer.short .back-to-top.floating { right: max(2px, env(safe-area-inset-right)) }
+.footer.short .wrap {
+  --space: max(0px, max(2px, env(safe-area-inset-right)) + var(--top-size) + 8px - var(--page-edge));
+}
+@media (width >= 46rem) and (pointer: coarse) {
+  .footer.has-floating-button .wrap {
+    --space: max(0px, max(2px, env(safe-area-inset-right)) + var(--top-size) + 8px - var(--page-edge));
+  }
+}
+.contact {
+  display: grid; grid-template-columns: minmax(0,1fr); gap: 16px; align-items: center;
+  padding-bottom: clamp(32px, 4.4cqw, 48px);
+}
+.signoff { width: fit-content; max-width: 100%; min-width: 0 }
+.contact h2 {
+  margin-left: -.037em; text-transform: uppercase; letter-spacing: -.05em;
+  font: 700 var(--talk-size)/1.04 "IBM Plex Sans", sans-serif;
+}
+.mail {
+  display: flex; align-items: center; gap: .4em; width: fit-content; max-width: 100%; min-height: 44px;
+  margin-top: 12px; font: 500 min(7.48cqw, 2.25rem)/1.2 "IBM Plex Sans", sans-serif;
+  letter-spacing: -.033em; color: var(--pale);
+}
+.mail span { min-width: 0 }
+.mail .direction { width: .8em; height: .8em }
+.social { display: grid; grid-template-columns: minmax(0,1fr); font-size: 1.1875rem }
+.social li + li { border-top: 1px solid #ffffff35 }
+.social a { display: flex; align-items: center; justify-content: space-between; gap: .45em; min-height: max(48px, 5cqw) }
+.colophon {
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 0 var(--gutter);
+  border-top: 1px solid #ffffff35; margin-right: calc(-1 * var(--space)); padding-right: var(--space);
+  color: #c9c6cf; padding-top: 16px; font: 500 .8125rem/1.385 var(--mono); overflow-wrap: anywhere;
+}
+.colophon > span { display: flex; align-items: center; min-height: var(--top-size) }
+.privacy-links { display: flex; justify-content: center; gap: 0 var(--gutter); flex-wrap: wrap }
+.privacy-links :is(a,button):not([hidden]) {
+  display: flex; align-items: center; min-height: 44px; font: 400 .875rem/1.35 "IBM Plex Sans", sans-serif;
+  text-align: left; text-underline-offset: .18em;
+}
+.privacy-links button:hover { color: white; text-decoration: underline }
+.colophon > :is(.back-to-top,noscript) { justify-self: end }
+@container foot (width < 48rem) {
+  .colophon { grid-template-columns: 1fr auto }
+  .privacy-links { grid-column: 1/-1; grid-row: 2; justify-content: start }
+}
+@media (width < 46rem), (pointer: coarse) {
+  :root {
+    --top-size: 44px;
+    --top-icon: 16px;
+    --top-right: max(var(--page-edge) + 4px, env(safe-area-inset-right));
+  }
+  .colophon:has(.floating, .by-heading) > span { padding-right: var(--top-size) }
+}
+@media (hover:hover) {
+  .plugin-link:hover { color: var(--ink) }
+  .header a:hover, .tags a:hover, .text-link:hover { color: var(--link); text-decoration: underline }
+  .header .cv:hover { color: white; background: var(--ink); text-decoration: none; border-color: var(--ink) }
+  .night .tags a:hover, .footer a:hover, .night .text-link:hover { color: white; text-decoration: underline }
+  .footer .social a:hover, .colophon :is(.back-to-top,.top-link):not(.floating):hover { color: var(--pale) }
+}
+.colophon :is(.back-to-top,.top-link):not(.floating):active { color: var(--pale) }
+:is(.plugin-link,.text-link,.tags a,.header a,.footer a):active { text-decoration: underline; text-decoration-thickness: 2px }
+.header .cv:active { background: var(--ink); color: white }
+@media (max-width: 999px) {
+  .header { font-size: .9375rem }
+  .identity { gap: 8px }
+  .availability { font-size: .8125rem }
+  .header nav { column-gap: 18px }
+  .langs { margin-right: 18px }
+}
+@media (max-width: 799px) {
+  .cv-pdf { display: none }
+  .cv-hh { display: flex }
+}
+@media (max-width: 767px) {
+  .colophon { font-size: .75rem; line-height: 1.5 }
+}
+@media (min-width: 1440px) and (height > 800px) {
+  :root { font-size: clamp(100%, 100% + min(.2vw - 3px, .4svh - 3.2px), 112.5%) }
+}
+@media (pointer: fine) and (min-width: 1024px) and (max-height: 800px) {
+  .header { min-height: 60px }
+  .contact { padding-bottom: 32px }
+  .colophon { padding-top: 8px }
+  .tags { --tag-gap: 8px; font-size: .8125rem; letter-spacing: -.02em }
+}
+@media (pointer: coarse) {
+  .langs a { min-width: 44px }
+}
+/* Use the space left by the reader's font size to decide when the header wraps. */
+@container page (width >= 56rem) {
+  /* The shorter résumé label should not pull the navigation off the page centre. */
+  .header nav { grid-area: 1/1/2/-1 }
+}
+@container page (46rem <= width < 53rem) {
+  .header { font-size: .875rem }
+  .brand { font-size: 1.1875rem }
+  .identity { gap: 6px }
+  .header nav { column-gap: 16px; padding-inline: 8px }
+  .cv { gap: 6px; padding-inline: 10px 8px }
+}
+@container page (46rem <= width < 75rem) {
+  .langs { gap: 4px; margin-right: 8px }
+  .langs a { justify-items: center }
+}
+@container page (width < 46rem) {
+  .header { grid-template-areas: "brand cv cv" "nav nav lang"; grid-template-columns: minmax(0,1fr) auto 3.5rem; row-gap: 2px; padding: 10px 0 6px; font-size: .875rem }
+  .header nav { justify-self: start; column-gap: 15px; padding-inline: 0 8px }
+  .brand { font-size: 1.1875rem }
+  .identity { padding-right: 8px; max-width: none; gap: 6px }
+  .langs { justify-self: end; font-size: .875rem; margin: 0 }
+  .cv { padding-block: 5px; gap: 6px; min-width: 0 }
+}
+@container page (width >= 46rem) {
+  @container foot (width >= 39rem) {
+    .contact { grid-template-columns: var(--split-columns); gap: var(--gutter) }
+    .contact h2 { font-size: min(6.8cqw, 4.625rem) }
+    .mail { font-size: min(3.65cqw, 2.5rem); margin-top: 1.5cqw }
+  }
+}
+@container page (width < 46rem) {
+  .social { font-size: 1.0625rem }
+}
+@container page (width < 70rem) {
+  .tags { --tag-gap: 8px; font-size: .8125rem; letter-spacing: -.02em }
+  .tags a {
+    display: inline-flex; align-items: center; vertical-align: top; line-height: 1.4;
+    position: relative;
+  }
+  .tags a::after { content: ""; position: absolute; inset: 0 -4px }
+}
+@container page (20rem <= width < 46rem) {
+  .header nav { column-gap: clamp(12px,4vw,20px) }
+  /* Keep the EN touch target, aligning its last letter with the résumé button. */
+  .langs { gap: 0 }
+  .langs:lang(ru) a { margin-right: -9px; padding-right: 9px }
+  .langs:lang(en) a { margin-left: -9px; padding-left: 9px }
+}
+@container page (37.5rem <= width < 46rem) {
+  .header { font-size: .9375rem }
+  .header nav { column-gap: 24px }
+}
+@container foot (width < 42rem) {
+  .colophon { font-size: .75rem; padding-top: 12px }
+}
+@container foot (width < 17rem) {
+  .mail { font-size: max(1rem, 7.45cqw) }
+  .contact h2 { font-size: min(15cqw, 2.5rem) }
+}
+@container foot (17rem <= width < 30rem) {
+  .signoff, .mail { width: 100% }
+  .mail { justify-content: space-between; font-size: 7.62cqw }
+}
+@media (max-width: 365px) {
+  .cv { font-size: .8125rem }
+  .identity { gap: 2px }
+  .availability { gap: 5px; font-size: .75rem }
+}
+@container page (width < 24rem) {
+  .cv { padding-inline: 7px 5px }
+  .identity { padding-right: 5px }
+}
+@container page (width < 21rem) {
+  .availability { gap: 4px }
+  .langs { gap: 0 }
+}
+@container page (width < 20rem) {
+  .header { grid-template-areas: "brand brand" "nav nav" "lang cv"; grid-template-columns: auto minmax(0,1fr); gap: 4px 12px }
+  .identity { gap: 10px }
+  .header nav { padding: 0; gap: 0 14px }
+  .langs { justify-self: start }
+  .cv { justify-self: end }
+}
+@container page (width < 14rem) {
+  .header { grid-template-areas: "brand" "nav" "lang" "cv"; grid-template-columns: minmax(0,1fr) }
+  .identity { flex-wrap: wrap; gap: 2px 10px; min-width: 0 }
+  .availability, .cv, .header nav { max-width: 100% }
+  .cv { justify-self: start }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    --ease-out: cubic-bezier(.2,.72,.24,1);
+  }
+  a { transition: color .16s, background-color .16s }
+  :root:has(#contacts:target, #top:target) { scroll-behavior: smooth }
+  .direction { transition: transform 180ms var(--ease-out) }
+
+  /* Native navigation keeps ordinary links, browser history and scroll restoration. */
+  @view-transition { navigation: auto }
+  :root { view-transition-name: none }
+  ::view-transition { pointer-events: none }
+  ::view-transition-group(root), ::view-transition-group(project) { animation: none }
+  ::view-transition-old(root) { animation: leave-page 320ms linear both }
+  ::view-transition-old(project) { animation: lift-preview 175ms ease-in-out both }
+
+  /* Keep the transition active for the live page's entrance after the snapshot fades. */
+  @keyframes leave-page {
+    0% { opacity: 1 }
+    36%, 100% { opacity: 0 }
+  }
+  @keyframes lift-preview {
+    0% { opacity: 1; transform: scale(1) }
+    18% { opacity: 1 }
+    100% { opacity: 0; transform: scale(1.04) }
+  }
+  @keyframes settle {
+    from { opacity: 0; transform: translateY(var(--rise, 10px)) }
+    to { opacity: 1; transform: none }
+  }
+  :root:active-view-transition-type(return) { --rise: -6px }
+  :root:active-view-transition-type(enter) main:not(:has(.cover)),
+  :root:active-view-transition-type(return) main {
+    animation: settle 250ms var(--ease-out) 70ms backwards;
+  }
+
+  /* Keep the dialog in the top layer through its short exit. */
+  dialog {
+    opacity: 0;
+    transition: opacity 140ms, transform 140ms ease-in,
+      display 140ms allow-discrete, overlay 140ms allow-discrete;
+  }
+  dialog[open] { opacity: 1; transform: none; transition-duration: 200ms; transition-timing-function: var(--ease-out) }
+  dialog:not([open]) { pointer-events: none }
+  dialog::backdrop {
+    opacity: 0;
+    transition: opacity 140ms, display 140ms allow-discrete, overlay 140ms allow-discrete;
+  }
+  dialog[open]::backdrop { opacity: 1; transition-duration: 200ms }
+  @starting-style {
+    dialog[open], dialog[open]::backdrop { opacity: 0 }
+  }
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .text-link span, .plugin-link span {
+    transition: transform 200ms var(--ease-out);
+  }
+  :is(.mail,.social a,.cv):hover .direction, .plugin-link:hover span { transform: translate(2px,-2px) }
+  .top-link:hover .direction { transform: translateY(-3px) }
+}

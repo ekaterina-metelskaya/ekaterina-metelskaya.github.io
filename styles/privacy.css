@@ -1,0 +1,20 @@
+.policy {
+  padding-block: var(--section) calc(var(--section) * 1.5);
+  font-size: clamp(1rem, 1.4vw, 1.1875rem);
+  line-height: 1.6;
+}
+.policy h1 {
+  font-size: clamp(1.5rem, min(7cqw, 4.25rem), 4.25rem);
+  letter-spacing: -.04em; line-height: 1.08;
+}
+.policy .updated { margin-block: 16px 32px; font: .875rem/1.5 var(--mono); color: #575362 }
+.policy section { margin-top: clamp(32px, 5vw, 56px) }
+.policy h2 { font-size: 1.5em; letter-spacing: -.025em }
+.policy p, .policy h2 { max-width: min(100%, 44rem) }
+.policy p + p, .policy h2 + p { margin-top: 12px }
+.policy a, .policy-settings { color: var(--link); text-decoration: underline; text-underline-offset: .17em }
+.policy-settings { min-height: 44px; margin-top: 8px; font-weight: 500 }
+.policy code { font: .9em var(--mono) }
+@media (hover:hover) {
+  .policy a:hover, .policy-settings:hover { color: var(--ink) }
+}

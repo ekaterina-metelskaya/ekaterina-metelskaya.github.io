@@ -1,0 +1,130 @@
+{
+  "cover": {
+    "breakAfter": 1,
+    "role": "Design system creator",
+    "intro": [
+      "All I wanted was an avatar next to a name. To add one, I had to detach the table cell from its component.",
+      "I gave In Vino’s table cell a slot. Now I can drop in an avatar without losing the link to the library."
+    ],
+    "images": [
+      {
+        "src": "21e07b",
+        "alt": "The In Vino library",
+        "caption": "I built the table row at the bottom using the components above it."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "wide",
+      "content": [
+        "One component, four columns",
+        "A single row needs to show the task name, status, progress, and the assignee’s name and avatar. How many different cell components would I need?\n\nJust one, as it turned out. I set the padding and alignment and added a slot for text, a status, or another component.",
+        {
+          "src": "1e4720",
+          "alt": "Four table columns",
+          "caption": "All four columns use the same cell component, from the task name to the assignee’s name and avatar."
+        }
+      ]
+    },
+    {
+      "layout": "compare",
+      "theme": "muted",
+      "content": [
+        "Components",
+        "What can I change in an instance?",
+        "A slot inside the cell",
+        {
+          "src": "c705eb",
+          "alt": "A slot inside the cell",
+          "caption": "I swapped the text for two tags. The cell kept its padding and stayed connected to the library."
+        },
+        "If I need tags later, I can drop them into the same slot. The table stays connected to the library.",
+        "Avatar group",
+        {
+          "src": "bbbccc",
+          "alt": "Avatar group",
+          "caption": "The group comes in three sizes. A counter shows how many people don’t fit."
+        },
+        "I made the avatar group available in three sizes. I can add people right in the layout. If I run out of space, a counter shows how many more there are."
+      ]
+    },
+    {
+      "layout": "state",
+      "theme": "dark",
+      "content": [
+        "What if the card is already selected?",
+        "States",
+        {
+          "src": "445db8",
+          "alt": "Hovering over a selected card",
+          "caption": "The third variant gives the card a hover state without hiding the selection border."
+        },
+        "Selected card",
+        "I started with two card states, Active and Hover. Then I tried building a screen and realized I’d missed a case. What happens when you hover over a card you’ve already selected?\n\nSwitch to Hover and the selection disappears. Leave it on Active and you get no hover feedback. So I added a third variant, Active + Hover."
+      ]
+    },
+    {
+      "layout": "detail",
+      "content": [
+        "Variables",
+        "Changing the card without changing the menu",
+        "Say I want a slightly lighter background on my cards. I change one color in the palette, and the menu gets lighter, too. The menu was fine.",
+        {
+          "src": "eaacf1",
+          "alt": "Card background",
+          "caption": "The card has its own background token. Now I can lighten the card and leave the menu alone."
+        },
+        "I organized the variables into three levels. The palette stores the color value. A semantic token assigns that color a purpose, such as a surface background. Then there’s a token just for the card background. I can change it without affecting the menu."
+      ]
+    },
+    {
+      "layout": "compare",
+      "theme": "muted",
+      "content": [
+        "Library settings",
+        "Theme and density",
+        "Light theme",
+        {
+          "src": "de5257",
+          "alt": "Table in the light theme",
+          "caption": "Theme and density are separate settings. Density controls the space between rows."
+        },
+        "I made theme and density independent so I could adjust the spacing between elements in either theme.",
+        "Dark theme",
+        {
+          "src": "b69af5",
+          "alt": "The same table in the dark theme",
+          "caption": "I switched to the dark theme. The colors changed, but the spacing between rows stayed the same."
+        },
+        "When I switch to the dark theme, the table rows stay the same distance apart."
+      ]
+    },
+    {
+      "layout": "figure",
+      "theme": "muted",
+      "content": [
+        "In use",
+        "Loan calculator",
+        {
+          "src": "79279e",
+          "alt": "Loan calculator",
+          "caption": "On desktop, the monthly payment appears to the right of the loan details. On a phone, it appears above them."
+        },
+        "On desktop, I put the monthly payment to the right of the loan details. On a phone, I moved it above the fields."
+      ]
+    },
+    {
+      "layout": "wide",
+      "content": [
+        "Why I put the cards side by side",
+        "I made two instances of the Media Card component in Figma and filled them with cover images, tags, and descriptions from SWEET.TV and In Vino.\n\nAn extra line of text is easy to miss when you’re looking at one card. Put two side by side and you can see right away whether the links still line up.",
+        {
+          "src": "e427fc",
+          "alt": "Two instances of Media Card",
+          "caption": "The first description takes up an extra line. Do the links still line up?"
+        }
+      ]
+    }
+  ]
+}
