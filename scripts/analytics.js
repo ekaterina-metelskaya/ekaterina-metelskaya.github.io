@@ -94,9 +94,18 @@
   function revoke() {
     if (!enabled) return
     enabled = false
+    // ga-disable prevents new events, but a previously batched request can
+    // still flush on a timer or on pagehide. Block it before either tag stops.
+    const csp = document.createElement('meta')
+    csp.httpEquiv = 'Content-Security-Policy'
+    csp.content = "connect-src 'self'; img-src 'self' data: blob:; frame-src 'self'; script-src 'self'"
+    document.head.append(csp)
     observer?.disconnect()
-    google.stop()
-    yandex.stop()
+    try {
+      google.stop()
+    } finally {
+      yandex.stop()
+    }
   }
 
   const pageType = document.querySelector('.cover') ? 'case' :
