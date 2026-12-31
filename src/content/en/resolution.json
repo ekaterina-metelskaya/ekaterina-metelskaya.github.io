@@ -1,0 +1,129 @@
+{
+  "cover": {
+    "role": "Product designer",
+    "intro": [
+      "The supervisor sent a photo, but the finding is still open. Did the inspector even get the report?",
+      "I added two separate updates to each finding. Supervisors can see when the inspector gets the report and when they sign off on the work."
+    ],
+    "result": "Teams fix 92% of issues within 10 days.",
+    "images": [
+      {
+        "src": "c1109f",
+        "alt": "Finding details",
+        "caption": "The inspector checks the new photo against the original request. This time, the whole path to the cabinet is in view."
+      },
+      {
+        "src": "f14512",
+        "alt": "Resubmitting a report",
+        "caption": "The inspector has the new photo. Why is the finding still open?"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "brief",
+      "content": [
+        "Where assignments\ngot lost",
+        "An assignment could go through several managers and still never reach the supervisor. Some managers passed it along by phone. Others followed up by email.\n\nEven when the supervisor said the work was done, the inspector still needed a photo or a document to verify it.",
+        "My role",
+        "I led design from the first interviews through launch. I worked with stakeholders to pin down who assigned the work and who could sign off on it. I designed the list of findings and the detail view, then checked how both worked in the app.",
+        "When inspectors\nswitch roles",
+        "In interviews, I learned that someone who assigns work after one inspection might be responsible for fixing an issue after another. Managers can sign off on work from any inspection in their department, even if someone else conducted it."
+      ]
+    },
+    {
+      "layout": "registry",
+      "theme": "muted",
+      "content": [
+        "Which findings am I responsible for?",
+        "We thought search and filters would be enough. But several departments work at the same site. If a finding says “Containers blocking access to the cabinet,” how do you know whose job it is to move them?\n\nI proposed a “My findings” tab. In a test environment, we asked staff to find their inspection twice, once in the full list and once in their personal list.",
+        {
+          "src": "d21eb4",
+          "alt": "My findings",
+          "caption": "Supervisors can find all their assignments in one place, even if they don’t remember the inspection number or date."
+        },
+        "What the test revealed",
+        "People started by searching the full list, but they didn’t always remember the inspection number or date. Even after filtering by date, they had trouble spotting their department’s assignments.",
+        "Why we kept both lists",
+        "The stakeholders and I decided to keep both views. Supervisors use “My findings” to see their assignments across inspections. Inspectors use the full list to see every finding from a particular inspection and who’s responsible for each one.",
+        {
+          "src": "40a2c2",
+          "alt": "Two tasks from inspection 7010",
+          "caption": "One person needs to clear the path and another needs to update the diagram. The inspector can see both assignments."
+        },
+        "Inspection 7010 turned up two issues. One employee had to clear the path. Another had to update the diagram on the bulletin board."
+      ]
+    },
+    {
+      "layout": "wide",
+      "content": [
+        "I can see the cabinet. Is the path clear?",
+        "The inspector asked the supervisor to move the containers blocking the cabinet. The supervisor sent a photo of the cabinet, but the path was out of frame. How could the inspector tell whether it was clear?\n\nI put the original request and the report side by side. If the photo doesn’t show enough, the inspector can send the report back and explain what they need to see.",
+        {
+          "src": "5e3bf8",
+          "alt": "Sending a report back",
+          "caption": "The inspector can see the cabinet but needs a photo of the entire path leading up to it."
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "theme": "dark",
+      "content": [
+        "Android",
+        "How the supervisor updates the report",
+        {
+          "src": "f41cef",
+          "alt": "Why the inspector sent the report back",
+          "caption": "The inspector asks for a new photo showing the entire path between the yellow lines."
+        },
+        "Inspector’s comment",
+        "The inspector wants to see the whole path between the yellow lines. The supervisor taps “Edit result.”",
+        {
+          "src": "c930da",
+          "alt": "Replacing the photo",
+          "caption": "The supervisor has attached a new photo without losing the original completion date or comment."
+        },
+        "Replacing the photo",
+        "The new photo shows the whole path. The supervisor doesn’t have to reenter the completion date or comment.",
+        {
+          "src": "f14512",
+          "alt": "Ready for another review",
+          "caption": "The supervisor has replaced the photo and resubmitted the report. It’s now up to the inspector to sign off."
+        },
+        "Back with the inspector",
+        "The status changes back to “In review.” The inspector can now use the new photo to verify the work."
+      ]
+    },
+    {
+      "layout": "strip",
+      "content": [
+        {
+          "src": "677d1a",
+          "alt": "Findings after sign-off",
+          "caption": "The finding about the path is closed. The second employee still has a diagram to update."
+        },
+        "The inspector checked the new photo and closed the finding about the blocked path. The other finding from inspection 7010 is still open. It’s up to the second employee to update the diagram on the bulletin board."
+      ]
+    },
+    {
+      "layout": "metric",
+      "theme": "dark",
+      "content": [
+        "When does an issue\ncount as fixed?",
+        "92%",
+        "of issues are fixed within 10 days",
+        "A supervisor might clear the path on time and get sign-off later. I put the actual completion date next to the deadline so it’s clear whether the supervisor met it.",
+        "The supervisor cleared the path a day early. The completion date stayed the same when they replaced the photo."
+      ]
+    },
+    {
+      "layout": "lesson",
+      "content": [
+        "After launch",
+        "How we refined the list",
+        "Based on feedback from staff, we added filters and rearranged the columns. The list shows who’s responsible, when the work is due, and where it stands. Open a finding to see the comment and photo."
+      ]
+    }
+  ]
+}

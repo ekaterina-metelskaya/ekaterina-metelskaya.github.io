@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>One crane, two crews · Ekaterina Metelskaya</title>
+  <meta name="description" content="How I designed a shift planner that helps a dispatcher decide whether a crane can still reach its next job after a change of route.">
+  <link rel="canonical" href="https://metelskaya.design/en/cases/dispatch.html">
+  <link rel="alternate" hreflang="ru" href="https://metelskaya.design/cases/dispatch.html">
+  <link rel="alternate" hreflang="en" href="https://metelskaya.design/en/cases/dispatch.html">
+  <link rel="alternate" hreflang="x-default" href="https://metelskaya.design/cases/dispatch.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Ekaterina Metelskaya">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <meta property="og:title" content="One crane, two crews · Ekaterina Metelskaya">
+  <meta property="og:description" content="How I designed a shift planner that helps a dispatcher decide whether a crane can still reach its next job after a change of route.">
+  <meta property="og:url" content="https://metelskaya.design/en/cases/dispatch.html">
+  <meta property="og:image" content="https://metelskaya.design/assets/og/en/dispatch.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A dispatcher’s shift plan and the crane driver’s route on a phone.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="One crane, two crews · Ekaterina Metelskaya">
+  <meta name="twitter:description" content="How I designed a shift planner that helps a dispatcher decide whether a crane can still reach its next job after a change of route.">
+  <meta name="twitter:image" content="https://metelskaya.design/assets/og/en/dispatch.png">
+  <meta name="twitter:image:alt" content="A dispatcher’s shift plan and the crane driver’s route on a phone.">
+  <link rel="stylesheet" href="../../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../../styles/base.css">
+  <link rel="stylesheet" href="../../styles/case.css">
+  <link rel="stylesheet" href="../../styles/viewer.css">
+  <script defer src="../../scripts/analytics.js"></script>
+  <script defer src="../../scripts/consent.js"></script>
+  <script defer src="../../scripts/site.js"></script>
+  <script defer src="../../scripts/viewer.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="header wrap">
+    <div class="identity">
+      <a class="brand" href="../index.html" aria-label="E.M. — Ekaterina Metelskaya, home">E.M.</a>
+      <span class="availability">Open to work</span>
+    </div>
+    <nav aria-label="Main navigation">
+      <a href="../projects.html" aria-current="page">Projects</a>
+      <a href="../about.html">About Me</a>
+      <a href="#contacts">Contact</a>
+    </nav>
+    <div class="langs"><a lang="ru" hreflang="ru" href="../../cases/dispatch.html" aria-label="На русском">RU</a><b aria-current="true">EN</b></div>
+    <a class="cv" href="../../assets/cv-en.pdf" target="_blank" rel="noopener">CV <svg class="direction" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></svg></a>
+  </header>
+  <main id="main"><article class="case-dispatch"><section class="band night cover"><div class="story"><a class="back text-link" href="../projects.html"><svg class="direction" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M2 12h20m-9-9 9 9-9 9"/></svg> All Projects</a>
+      <div class="cover-grid">
+        <div class="cover-text">
+          <div class="cover-name">
+            <p>Product designer</p><h1>One crane,
+two crews</h1><ul class="tags" aria-label="Project filters"><li><a href="../projects.html?tag=Transport" aria-label="Show projects tagged #Transport" data-alt-tag="%D0%97%D0%B0%D0%BA%D0%B0%D0%B7%20%D1%82%D1%80%D0%B0%D0%BD%D1%81%D0%BF%D0%BE%D1%80%D1%82%D0%B0">#Transport</a></li><li><a href="../projects.html?tag=Mobile" aria-label="Show projects tagged #Mobile">#Mobile</a></li><li><a href="../projects.html?tag=Web" aria-label="Show projects tagged #Web">#Web</a></li><li><a href="../projects.html?tag=B2E" aria-label="Show projects tagged #B2E">#B2E</a></li></ul>
+          </div>
+          <div class="cover-copy"><p>A crew needs a crane to unload equipment at 07:30. The crane is due at the warehouse at 10:00. If the unloading site changes, can it still get there on time?</p><p>I added the new drive time to the dispatcher’s shift plan, along with the latest time the driver could leave for the warehouse.</p></div>
+          
+        </div>
+        <div class="cover-images dispatch count-1"><a class="screen web " href="../../assets/media/73489b.png" data-caption="The first job has moved to the East site. Can the crane still reach the warehouse by 10:00?" aria-label="Enlarge — Two jobs for one crane" aria-haspopup="dialog">
+      <img src="../../assets/media/73489b.png" alt="Two jobs for one crane" width="2880" height="1872" srcset="../../assets/previews/media-73489b-480.webp 480w, ../../assets/previews/media-73489b-800.webp 800w, ../../assets/previews/media-73489b-1280.webp 1280w, ../../assets/previews/media-73489b-2880.webp 2880w" sizes="(max-width: 735px) 92vw, min(56vw, 808px)" fetchpriority="high" decoding="async">
+    </a></div>
+      </div></div></section><section class="band brief"><div class="story"><div class="columns context"><div class="stack"><h2>The driver’s
+already on the way</h2><div class="paragraphs"><p>Teams tracked vehicle requests in spreadsheets, emailed them around, and confirmed the details by phone. That worked as long as everything went according to plan.</p><p>Now imagine the first job moves to a different site. The spreadsheet has the new address, but the driver is already on the way to the old one.</p></div></div><div class="stack"><h2 class="medium">Where I started</h2><p>I talked to the people who collect requests, assign equipment, and meet drivers on site. I wanted to know who heard about a change and when. I mapped the process, wrote the requirements, and drew up the first designs.</p></div></div><div class="constraint"><div class="stack"><h3>When is an address change more than a quick edit?</h3><p>While the dispatcher is looking for a crane, the person who put in the request can just update the address. Once the driver has the assignment, someone needs to check whether the crane can still make the next job and alert everyone waiting for it.</p></div></div></div></section>
+<section class="band assignment muted"><div class="story"><div class="columns"><h2>Which crane can
+get to both jobs on time?</h2><p>Only two of the five cranes can reach the North site by 07:30. One would be 15 minutes late for the next job. The other would have 35 minutes to spare. I put the estimates side by side so the dispatcher could compare them before choosing a crane.</p></div><a class="screen web " href="../../assets/media/cd981e.png" data-caption="Both cranes can make the first job. Only one can get to the second with 35 minutes to spare." aria-label="Enlarge — Choosing a crane for request 124" aria-haspopup="dialog">
+      <img src="../../assets/media/cd981e.png" alt="Choosing a crane for request 124" width="2880" height="1872" srcset="../../assets/previews/media-cd981e-480.webp 480w, ../../assets/previews/media-cd981e-800.webp 800w, ../../assets/previews/media-cd981e-1280.webp 1280w, ../../assets/previews/media-cd981e-2880.webp 2880w" sizes="auto, min(92vw, 1360px)" loading="lazy" decoding="async">
+    </a><h3 class="medium">Who can change the unloading site?</h3><div class="columns"><div class="stack"><p class="label">Before assignment</p><a class="screen web " href="../../assets/media/3d3d33.png" data-caption="Until the dispatcher assigns a crane, the person who made the request can change the unloading site." aria-label="Enlarge — Request before a crane is assigned" aria-haspopup="dialog">
+      <img src="../../assets/media/3d3d33.png" alt="Request before a crane is assigned" width="2880" height="1872" srcset="../../assets/previews/media-3d3d33-480.webp 480w, ../../assets/previews/media-3d3d33-800.webp 800w, ../../assets/previews/media-3d3d33-1280.webp 1280w, ../../assets/previews/media-3d3d33-2160.webp 2160w, ../../assets/previews/media-3d3d33-2880.webp 2880w" sizes="auto, min(92vw, 1360px)" loading="lazy" decoding="async">
+    </a><p class="small">The person who requested the crane can edit the address.</p></div><div class="stack"><p class="label">After assignment</p><a class="screen web " href="../../assets/media/92dba6.png" data-caption="A crane has been assigned. Before changing the address, the dispatcher checks its other bookings." aria-label="Enlarge — The dispatcher’s view" aria-haspopup="dialog">
+      <img src="../../assets/media/92dba6.png" alt="The dispatcher’s view" width="2880" height="1872" srcset="../../assets/previews/media-92dba6-480.webp 480w, ../../assets/previews/media-92dba6-800.webp 800w, ../../assets/previews/media-92dba6-1280.webp 1280w, ../../assets/previews/media-92dba6-2880.webp 2880w" sizes="auto, min(92vw, 1360px)" loading="lazy" decoding="async">
+    </a><p class="small">The dispatcher or an administrator can change the address. The shift plan shows the crane’s other jobs for the day.</p></div></div></div></section>
+<section class="band accept"><div class="story"><div class="phones"><div class="scenario"><h2>Has the driver accepted the job?</h2><div class="prose"><p>The driver opens the message and puts the phone down. I can see they’ve read it. Can I count on that crane yet?</p></div></div><div class="screens"><a class="screen phone " href="../../assets/media/ba0fe1.png" data-caption="The driver can see the address and arrival time but hasn’t accepted the job yet." aria-label="Enlarge — The driver opens the request" aria-haspopup="dialog">
+      <img src="../../assets/media/ba0fe1.png" alt="The driver opens the request" width="780" height="1688" srcset="../../assets/previews/media-ba0fe1-192.webp 192w, ../../assets/previews/media-ba0fe1-384.webp 384w, ../../assets/previews/media-ba0fe1-640.webp 640w, ../../assets/previews/media-ba0fe1-780.webp 780w" sizes="auto, min(92vw, 1360px)" loading="lazy" decoding="async">
+    </a><a class="screen phone " href="../../assets/media/ef0436.png" data-caption="The job is confirmed. The driver can now get directions to the gate at the North site." aria-label="Enlarge — The driver accepts the request" aria-haspopup="dialog">
+      <img src="../../assets/media/ef0436.png" alt="The driver accepts the request" width="780" height="1688" srcset="../../assets/previews/media-ef0436-192.webp 192w, ../../assets/previews/media-ef0436-384.webp 384w, ../../assets/previews/media-ef0436-640.webp 640w, ../../assets/previews/media-ef0436-780.webp 780w" sizes="auto, min(92vw, 1360px)" loading="lazy" decoding="async">
+    </a></div><p class="small">I gave each action its own status. Opening the message marks it as read. The dispatcher only sees “Accepted by driver” once the driver takes the job.</p></div><div class="split response"><h3>What the dispatcher sees</h3><div class="columns"><a class="screen  " href="../../assets/media/9815a3.png" data-caption="The driver opened the request at 06:32. The dispatcher still doesn’t know if the driver will take the job." aria-label="Enlarge — Waiting for confirmation" aria-haspopup="dialog">
+      <img src="../../assets/media/9815a3.png" alt="Waiting for confirmation" width="780" height="184" srcset="../../assets/previews/media-9815a3-320.webp 320w, ../../assets/previews/media-9815a3-780.webp 780w" sizes="auto, min(92vw, 1360px)" loading="lazy" decoding="async">
+    </a><a class="screen  " href="../../assets/media/089228.png" data-caption="The driver accepted the job at 06:35. The dispatcher can now count on the crane." aria-label="Enlarge — Accepted by driver" aria-haspopup="dialog">
+      <img src="../../assets/media/089228.png" alt="Accepted by driver" width="780" height="184" srcset="../../assets/previews/media-089228-320.webp 320w, ../../assets/previews/media-089228-780.webp 780w" sizes="auto, min(92vw, 1360px)" loading="lazy" decoding="async">
+    </a></div></div></div></section>
+<section class="band plan muted"><div class="story"><div class="columns"><h2>Moving the first job</h2><p>The driver had already accepted the job when the unloading site changed from North to East. Next to the new address, I showed how long it would take to get to the warehouse from each site.</p></div><a class="screen web " href="../../assets/media/ba2df7.png" data-caption="The drive to the warehouse now takes 45 minutes instead of 25. That leaves 15 minutes to spare." aria-label="Enlarge — Changing the unloading site" aria-haspopup="dialog">
+      <img src="../../assets/media/ba2df7.png" alt="Changing the unloading site" width="2880" height="1872" srcset="../../assets/previews/media-ba2df7-480.webp 480w, ../../assets/previews/media-ba2df7-800.webp 800w, ../../assets/previews/media-ba2df7-1280.webp 1280w, ../../assets/previews/media-ba2df7-2160.webp 2160w, ../../assets/previews/media-ba2df7-2880.webp 2880w" sizes="auto, min(92vw, 1360px)" loading="lazy" decoding="async">
+    </a><div class="columns"><h2 class="medium">15 minutes to spare</h2><div class="prose"><p>The drive to the warehouse takes 45 minutes from the East site, up from 25. If the driver leaves at 09:00, they’ll get there at 09:45. Before committing to the change, the dispatcher can see that 09:15 is the latest the driver can leave.</p></div></div><a class="screen web " href="../../assets/media/73489b.png" data-caption="Leaving at 09:00 gets the crane to the warehouse at 09:45, 15 minutes before the next job." aria-label="Enlarge — Revised shift plan" aria-haspopup="dialog">
+      <img src="../../assets/media/73489b.png" alt="Revised shift plan" width="2880" height="1872" srcset="../../assets/previews/media-73489b-480.webp 480w, ../../assets/previews/media-73489b-800.webp 800w, ../../assets/previews/media-73489b-1280.webp 1280w, ../../assets/previews/media-73489b-2880.webp 2880w" sizes="auto, min(92vw, 1360px)" loading="lazy" decoding="async">
+    </a></div></section>
+<section class="band flow night"><div class="story"><div class="stack"><p class="label">Request 124</p><h2>Where to go and which crane to look for</h2></div><div class="steps"><div class="stack"><a class="screen phone " href="../../assets/media/203450.png" data-caption="I included both addresses in the message to the driver. The location has changed, but the arrival time hasn’t." aria-label="Enlarge — Site change notification" aria-haspopup="dialog">
+      <img src="../../assets/media/203450.png" alt="Site change notification" width="780" height="1688" srcset="../../assets/previews/media-203450-192.webp 192w, ../../assets/previews/media-203450-384.webp 384w, ../../assets/previews/media-203450-780.webp 780w" sizes="auto, min(92vw, 1360px)" loading="lazy" decoding="async">
+    </a><h3>What changed</h3><p class="small">The message names both sites so the driver knows to head to the East site instead of the North site. The arrival time is still 07:30.</p></div><div class="stack"><a class="screen phone " href="../../assets/media/68bbfe.png" data-caption="The driver needs to reach Gate 2 by 07:30 and leave for the warehouse by 09:15." aria-label="Enlarge — The driver’s new route" aria-haspopup="dialog">
+      <img src="../../assets/media/68bbfe.png" alt="The driver’s new route" width="780" height="1688" srcset="../../assets/previews/media-68bbfe-192.webp 192w, ../../assets/previews/media-68bbfe-384.webp 384w, ../../assets/previews/media-68bbfe-640.webp 640w, ../../assets/previews/media-68bbfe-780.webp 780w" sizes="auto, min(92vw, 1360px)" loading="lazy" decoding="async">
+    </a><h3>Where to go</h3><p class="small">The driver gets directions to Gate 2 and sees that they need to leave for the warehouse by 09:15.</p></div><div class="stack"><a class="screen phone " href="../../assets/media/982a68.png" data-caption="The supervisor sees which gate to wait at and which license plate to look for." aria-label="Enlarge — The supervisor’s mobile view" aria-haspopup="dialog">
+      <img src="../../assets/media/982a68.png" alt="The supervisor’s mobile view" width="780" height="1688" srcset="../../assets/previews/media-982a68-192.webp 192w, ../../assets/previews/media-982a68-384.webp 384w, ../../assets/previews/media-982a68-640.webp 640w, ../../assets/previews/media-982a68-780.webp 780w" sizes="auto, min(92vw, 1360px)" loading="lazy" decoding="async">
+    </a><h3>Which crane to look for</h3><p class="small">The supervisor waits at the same gate at 07:30 and checks the license plate against the request.</p></div></div></div></section>
+<section class="band note night"><div class="story"><div class="split"><h2 class="minor">Who else needs to know?</h2><div class="stack"><p>At first, I thought we just needed to notify the driver and the supervisor. When I traced the change through the process, I realized the logistics coordinator, the person who requested the crane, and the site manager all needed the new address, too.</p></div></div></div></section>
+<section class="band device-pair"><div class="story"><div class="phones"><div class="scenario"><h2>Who was waiting
+at the gate?</h2><div class="prose"><p>If the supervisor records the arrival time, we know when they met the driver. But how long had the driver been waiting?</p></div></div><div class="screens"><a class="screen phone " href="../../assets/media/0a6a3e.png" data-caption="The driver checks in at 07:30. The supervisor hasn’t come out yet." aria-label="Enlarge — Arrival at the gate" aria-haspopup="dialog">
+      <img src="../../assets/media/0a6a3e.png" alt="Arrival at the gate" width="780" height="1688" srcset="../../assets/previews/media-0a6a3e-192.webp 192w, ../../assets/previews/media-0a6a3e-384.webp 384w, ../../assets/previews/media-0a6a3e-640.webp 640w, ../../assets/previews/media-0a6a3e-780.webp 780w" sizes="auto, min(92vw, 1360px)" loading="lazy" decoding="async">
+    </a><a class="screen phone " href="../../assets/media/181a82.png" data-caption="At 07:40, the supervisor checks the license plate and confirms they’ve met the driver." aria-label="Enlarge — Meeting the driver" aria-haspopup="dialog">
+      <img src="../../assets/media/181a82.png" alt="Meeting the driver" width="780" height="1688" srcset="../../assets/previews/media-181a82-192.webp 192w, ../../assets/previews/media-181a82-384.webp 384w, ../../assets/previews/media-181a82-640.webp 640w, ../../assets/previews/media-181a82-780.webp 780w" sizes="auto, min(92vw, 1360px)" loading="lazy" decoding="async">
+    </a></div><p class="small">I considered having the supervisor scan a QR code on the driver’s phone to open the request. We’d still only know when the two met. We dropped the idea.</p></div></div></section>
+<section class="band note"><div class="story"><div class="split"><h2 class="minor">Two buttons, two timestamps</h2><div class="stack"><div class="paragraphs"><p>I specified a separate button for each person. The driver checks in at the gate by tapping a button in the request. The supervisor checks the license plate and confirms they’ve met the driver.</p><p>Both steps made it into the first release. I later helped test the service and suggested changes to the interface.</p></div></div></div></div></section>
+<section class="band figure muted"><div class="story"><div class="stack"><p class="label">An idea to test</p><h2>A ten-minute gap</h2></div><a class="screen  " href="../../assets/media/b7879d.png" data-caption="I’d show both entries together so the dispatcher could see that the crane arrived on time and waited ten minutes for the supervisor." aria-label="Enlarge — Two entries in the trip history" aria-haspopup="dialog">
+      <img src="../../assets/media/b7879d.png" alt="Two entries in the trip history" width="2880" height="1760" srcset="../../assets/previews/media-b7879d-480.webp 480w, ../../assets/previews/media-b7879d-800.webp 800w, ../../assets/previews/media-b7879d-1280.webp 1280w, ../../assets/previews/media-b7879d-2880.webp 2880w" sizes="auto, min(92vw, 1360px)" loading="lazy" decoding="async">
+    </a><p class="small">I’d show both times alongside the scheduled arrival. The driver checked in at 07:30 and met the supervisor at 07:40. The supervisor’s timestamp alone would make the crane look late.</p></div></section>
+<section class="band lesson"><div class="story"><div class="split lesson"><p class="label">How I’d test the prototype</p><div class="stack"><h2 class="medium">Who still needs to make a call?</h2><div class="paragraphs"><p class="small">I’d ask a dispatcher to change the unloading site and decide whether to keep the crane on the second job. If they reached for the phone, I’d ask what they needed to check.</p><p class="small">Then I’d show the updated request to the driver and supervisor separately. Would they pick the same meeting point? What would each of them do if they lost the signal at the gate?</p></div></div></div></div></section></article><button class="back-to-top" type="button" aria-label="Back to top" hidden><svg class="direction" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 23V2M3 11l9-9 9 9"/></svg></button><nav class="story case-nav" aria-label="Project navigation">
+      <div><ul class="tags" aria-label="Project filters"><li><a href="../projects.html?tag=Transport" aria-label="Show projects tagged #Transport" data-alt-tag="%D0%97%D0%B0%D0%BA%D0%B0%D0%B7%20%D1%82%D1%80%D0%B0%D0%BD%D1%81%D0%BF%D0%BE%D1%80%D1%82%D0%B0">#Transport</a></li><li><a href="../projects.html?tag=Mobile" aria-label="Show projects tagged #Mobile">#Mobile</a></li><li><a href="../projects.html?tag=Web" aria-label="Show projects tagged #Web">#Web</a></li><li><a href="../projects.html?tag=B2E" aria-label="Show projects tagged #B2E">#B2E</a></li></ul><a class="back text-link" href="../projects.html"><svg class="direction" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M2 12h20m-9-9 9 9-9 9"/></svg> All Projects</a></div>
+      <a class="next text-link" href="../cases/inspection.html"><span>Next case study</span>
+        <strong>Simplifying site inspections</strong><svg class="direction" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M2 12h20m-9-9 9 9-9 9"/></svg>
+      </a>
+    </nav></main>
+  <footer class="footer night" id="contacts">
+    <div class="wrap">
+      <div class="contact">
+        <div class="signoff">
+          <h2>Let’s talk</h2>
+          <a class="mail" href="mailto:metelskaya.ek@gmail.com"><span>metelskaya.ek<wbr>@gmail.com</span><svg class="direction" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></svg></a>
+        </div>
+        <ul class="social"><li><a href="https://t.me/ekaterina_metelskaya" target="_blank" rel="noopener">Telegram <svg class="direction" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></svg></a></li><li><a href="https://www.linkedin.com/in/ekaterina-metelskaya" target="_blank" rel="noopener">LinkedIn <svg class="direction" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></svg></a></li><li><a href="https://novosibirsk.hh.ru/resume/f022f4cfff10b37b790039ed1f5a3039745752" target="_blank" rel="noopener">hh.ru <svg class="direction" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></svg></a></li></ul>
+      </div>
+      <div class="colophon">
+        <span>© 2026 Ekaterina Metelskaya</span>
+        <div class="privacy-links">
+          <a href="../privacy.html">Privacy Policy</a>
+          <button type="button" data-consent-open hidden>Analytics settings</button>
+        </div>
+        <noscript><a class="top-link" href="#top" aria-label="Back to top"><svg class="direction" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 23V2M3 11l9-9 9 9"/></svg></a></noscript>
+      </div>
+    </div>
+  </footer>
+  <section class="consent" data-consent hidden aria-labelledby="consent-title">
+    <div class="wrap">
+      <div>
+        <h2 id="consent-title" data-on="Analytics is on" data-off="Analytics is off">Allow analytics?</h2>
+        <p>Google Analytics and Yandex Metrica use cookies to show me which projects you’re interested in. Session Replay records clicks, pointer movements and scrolling. <a href="../privacy.html">How I use your data</a></p>
+      </div>
+      <div class="consent-actions">
+        <button type="button" data-consent-choice="denied" data-revoke="Withdraw consent">Decline</button>
+        <button type="button" data-consent-choice="granted" data-keep="Keep my settings">Allow</button>
+      </div>
+    </div>
+  </section>
+  <dialog class="viewer" aria-labelledby="screen-name" aria-describedby="screen-description">
+    <div class="viewer-head">
+      <div class="viewer-heading" aria-live="polite" aria-atomic="true">
+        <span class="screen-count"></span>
+        <button type="button" class="caption-toggle" aria-controls="screen-description" aria-expanded="false" hidden>Details</button>
+        <div class="screen-caption">
+          <h2 id="screen-name"></h2>
+          <p id="screen-description"></p>
+        </div>
+      </div>
+      <form method="dialog"><button class="viewer-close" aria-label="Close" autofocus><span>Close</span><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 5l14 14M19 5L5 19"/></svg></button></form>
+      <div class="viewer-scale" role="group" aria-label="Zoom">
+        <button type="button" class="zoom-out" aria-label="Zoom out" title="Zoom out"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h16"/></svg></button>
+        <output aria-label="Zoom level">1×</output>
+        <button type="button" class="zoom" aria-label="Zoom in" title="Zoom in"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h16M12 4v16"/></svg></button>
+        <button type="button" class="fit" aria-label="Fit design to window" title="Fit design to window"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button>
+      </div>
+    </div>
+    <button type="button" class="prev-screen" aria-label="Previous screen" title="Previous screen"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12h18M11 4l-8 8 8 8"/></svg></button>
+    <div class="viewport" role="region" aria-label="Image viewer">
+      <div class="viewer-frame"></div>
+      <div class="screen-error" hidden>
+        <p role="status">Couldn’t load this image.</p>
+        <button type="button" class="retry-screen">Try again</button>
+      </div>
+    </div>
+    <p class="viewer-loading" role="status" aria-atomic="true"></p>
+    <button type="button" class="next-screen" aria-label="Next screen" title="Next screen"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12h18M13 4l8 8-8 8"/></svg></button>
+  </dialog>
+</body>
+</html>

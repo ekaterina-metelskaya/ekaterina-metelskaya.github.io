@@ -1,0 +1,190 @@
+{
+  "cover": {
+    "role": "Product designer",
+    "intro": [
+      "A crew needs a crane to unload equipment at 07:30. The crane is due at the warehouse at 10:00. If the unloading site changes, can it still get there on time?",
+      "I added the new drive time to the dispatcher’s shift plan, along with the latest time the driver could leave for the warehouse."
+    ],
+    "images": [
+      {
+        "src": "73489b",
+        "alt": "Two jobs for one crane",
+        "caption": "The first job has moved to the East site. Can the crane still reach the warehouse by 10:00?"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "brief",
+      "content": [
+        "The driver’s\nalready on the way",
+        "Teams tracked vehicle requests in spreadsheets, emailed them around, and confirmed the details by phone. That worked as long as everything went according to plan.\n\nNow imagine the first job moves to a different site. The spreadsheet has the new address, but the driver is already on the way to the old one.",
+        "Where I started",
+        "I talked to the people who collect requests, assign equipment, and meet drivers on site. I wanted to know who heard about a change and when. I mapped the process, wrote the requirements, and drew up the first designs.",
+        "When is an address change more than a quick edit?",
+        "While the dispatcher is looking for a crane, the person who put in the request can just update the address. Once the driver has the assignment, someone needs to check whether the crane can still make the next job and alert everyone waiting for it."
+      ]
+    },
+    {
+      "layout": "assignment",
+      "theme": "muted",
+      "content": [
+        "Which crane can\nget to both jobs on time?",
+        "Only two of the five cranes can reach the North site by 07:30. One would be 15 minutes late for the next job. The other would have 35 minutes to spare. I put the estimates side by side so the dispatcher could compare them before choosing a crane.",
+        {
+          "src": "cd981e",
+          "alt": "Choosing a crane for request 124",
+          "caption": "Both cranes can make the first job. Only one can get to the second with 35 minutes to spare."
+        },
+        "Who can change the unloading site?",
+        "Before assignment",
+        {
+          "src": "3d3d33",
+          "alt": "Request before a crane is assigned",
+          "caption": "Until the dispatcher assigns a crane, the person who made the request can change the unloading site."
+        },
+        "The person who requested the crane can edit the address.",
+        "After assignment",
+        {
+          "src": "92dba6",
+          "alt": "The dispatcher’s view",
+          "caption": "A crane has been assigned. Before changing the address, the dispatcher checks its other bookings."
+        },
+        "The dispatcher or an administrator can change the address. The shift plan shows the crane’s other jobs for the day."
+      ]
+    },
+    {
+      "layout": "accept",
+      "content": [
+        "Has the driver accepted the job?",
+        "The driver opens the message and puts the phone down. I can see they’ve read it. Can I count on that crane yet?",
+        "I gave each action its own status. Opening the message marks it as read. The dispatcher only sees “Accepted by driver” once the driver takes the job.",
+        {
+          "src": "ba0fe1",
+          "alt": "The driver opens the request",
+          "caption": "The driver can see the address and arrival time but hasn’t accepted the job yet."
+        },
+        {
+          "src": "ef0436",
+          "alt": "The driver accepts the request",
+          "caption": "The job is confirmed. The driver can now get directions to the gate at the North site."
+        },
+        "What the dispatcher sees",
+        {
+          "src": "9815a3",
+          "alt": "Waiting for confirmation",
+          "caption": "The driver opened the request at 06:32. The dispatcher still doesn’t know if the driver will take the job."
+        },
+        {
+          "src": "089228",
+          "alt": "Accepted by driver",
+          "caption": "The driver accepted the job at 06:35. The dispatcher can now count on the crane."
+        }
+      ]
+    },
+    {
+      "layout": "plan",
+      "theme": "muted",
+      "content": [
+        "Moving the first job",
+        "The driver had already accepted the job when the unloading site changed from North to East. Next to the new address, I showed how long it would take to get to the warehouse from each site.",
+        {
+          "src": "ba2df7",
+          "alt": "Changing the unloading site",
+          "caption": "The drive to the warehouse now takes 45 minutes instead of 25. That leaves 15 minutes to spare."
+        },
+        "15 minutes to spare",
+        "The drive to the warehouse takes 45 minutes from the East site, up from 25. If the driver leaves at 09:00, they’ll get there at 09:45. Before committing to the change, the dispatcher can see that 09:15 is the latest the driver can leave.",
+        {
+          "src": "73489b",
+          "alt": "Revised shift plan",
+          "caption": "Leaving at 09:00 gets the crane to the warehouse at 09:45, 15 minutes before the next job."
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "theme": "dark",
+      "content": [
+        "Request 124",
+        "Where to go and which crane to look for",
+        {
+          "src": "203450",
+          "alt": "Site change notification",
+          "caption": "I included both addresses in the message to the driver. The location has changed, but the arrival time hasn’t."
+        },
+        "What changed",
+        "The message names both sites so the driver knows to head to the East site instead of the North site. The arrival time is still 07:30.",
+        {
+          "src": "68bbfe",
+          "alt": "The driver’s new route",
+          "caption": "The driver needs to reach Gate 2 by 07:30 and leave for the warehouse by 09:15."
+        },
+        "Where to go",
+        "The driver gets directions to Gate 2 and sees that they need to leave for the warehouse by 09:15.",
+        {
+          "src": "982a68",
+          "alt": "The supervisor’s mobile view",
+          "caption": "The supervisor sees which gate to wait at and which license plate to look for."
+        },
+        "Which crane to look for",
+        "The supervisor waits at the same gate at 07:30 and checks the license plate against the request."
+      ]
+    },
+    {
+      "layout": "note",
+      "theme": "dark",
+      "content": [
+        "Who else needs to know?",
+        "At first, I thought we just needed to notify the driver and the supervisor. When I traced the change through the process, I realized the logistics coordinator, the person who requested the crane, and the site manager all needed the new address, too."
+      ]
+    },
+    {
+      "layout": "phones",
+      "content": [
+        "Who was waiting\nat the gate?",
+        "If the supervisor records the arrival time, we know when they met the driver. But how long had the driver been waiting?",
+        "I considered having the supervisor scan a QR code on the driver’s phone to open the request. We’d still only know when the two met. We dropped the idea.",
+        {
+          "src": "0a6a3e",
+          "alt": "Arrival at the gate",
+          "caption": "The driver checks in at 07:30. The supervisor hasn’t come out yet."
+        },
+        {
+          "src": "181a82",
+          "alt": "Meeting the driver",
+          "caption": "At 07:40, the supervisor checks the license plate and confirms they’ve met the driver."
+        }
+      ]
+    },
+    {
+      "layout": "note",
+      "content": [
+        "Two buttons, two timestamps",
+        "I specified a separate button for each person. The driver checks in at the gate by tapping a button in the request. The supervisor checks the license plate and confirms they’ve met the driver.\n\nBoth steps made it into the first release. I later helped test the service and suggested changes to the interface."
+      ]
+    },
+    {
+      "layout": "figure",
+      "theme": "muted",
+      "content": [
+        "An idea to test",
+        "A ten-minute gap",
+        {
+          "src": "b7879d",
+          "alt": "Two entries in the trip history",
+          "caption": "I’d show both entries together so the dispatcher could see that the crane arrived on time and waited ten minutes for the supervisor."
+        },
+        "I’d show both times alongside the scheduled arrival. The driver checked in at 07:30 and met the supervisor at 07:40. The supervisor’s timestamp alone would make the crane look late."
+      ]
+    },
+    {
+      "layout": "lesson",
+      "content": [
+        "How I’d test the prototype",
+        "Who still needs to make a call?",
+        "I’d ask a dispatcher to change the unloading site and decide whether to keep the crane on the second job. If they reached for the phone, I’d ask what they needed to check.\n\nThen I’d show the updated request to the driver and supervisor separately. Would they pick the same meeting point? What would each of them do if they lost the signal at the gate?"
+      ]
+    }
+  ]
+}

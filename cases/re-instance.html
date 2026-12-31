@@ -1,444 +1,157 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<!-- Google Analytics 4 и Яндекс Метрика загружаются только после согласия.
-     em-analytics-v2: новое согласие включает Метрику с Вебвизором и картой кликов.
-     Старый выбор em-analytics относился только к GA4 и здесь не используется. -->
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
-  window.emAnalytics = {
-    id: 'G-QF1XHVLY6B',
-    loaded: false,
-    granted: false,
-    metrikaId: 113747202,
-    metrikaLoaded: false,
-    metrikaLoading: false,
-    metrikaActive: false,
-    metrikaPending: [],
-    sendMetrikaEvent: function (name, params) {
-      if (!this.granted || !this.metrikaActive) return;
-      var goals = [name];
-      if (name === 'scroll_depth' && [25, 50, 75, 90].indexOf(params.percent_scrolled) !== -1) {
-        goals.push('scroll_depth_' + params.percent_scrolled);
-      }
-      if (name === 'match_selection' && params.action === 'select') {
-        if (params.group === 'role') goals.push('match_role_select');
-        if (params.group === 'task') goals.push('match_task_select');
-      }
-      var self = this;
-      goals.forEach(function (goal) { ym(self.metrikaId, 'reachGoal', goal, params); });
-    },
-    startMetrika: function () {
-      if (!this.granted || !this.metrikaLoaded || this.metrikaActive) return;
-      this.metrikaActive = true;
-      ym(this.metrikaId, 'init', {
-        ssr: true, webvisor: true, clickmap: true, ecommerce: 'dataLayer',
-        referrer: document.referrer, url: location.href,
-        accurateTrackBounce: true, trackLinks: true
-      });
-      var self = this;
-      this.metrikaPending.splice(0).forEach(function (event) {
-        self.sendMetrikaEvent(event.name, event.params);
-      });
-    },
-    loadMetrika: function () {
-      if (this.metrikaLoaded) { this.startMetrika(); return; }
-      if (this.metrikaLoading) return;
-      this.metrikaLoading = true;
-      window.ym = window.ym || function () { (window.ym.a = window.ym.a || []).push(arguments); };
-      window.ym.l = window.ym.l || +new Date();
-      var self = this;
-      var script = document.createElement('script');
-      script.async = true;
-      script.src = 'https://mc.yandex.ru/metrika/tag.js?id=' + this.metrikaId;
-      // Инициализация после загрузки: отзыв согласия во время запроса не запустит счётчик.
-      script.onload = function () {
-        self.metrikaLoading = false;
-        self.metrikaLoaded = true;
-        self.startMetrika();
-      };
-      script.onerror = function () {
-        self.metrikaLoading = false;
-        self.metrikaPending.length = 0;
-        script.remove();
-      };
-      document.head.appendChild(script);
-    },
-    track: function (name, params) {
-      if (!this.granted) return false;
-      var eventParams = Object.assign({
-        page_path: location.pathname,
-        page_type: /\/cases\//.test(location.pathname) ? 'case' : /(?:\/|\/index\.html)$/.test(location.pathname) ? 'home' : 'other'
-      }, params);
-      var googleEnabled = !window['ga-disable-' + this.id];
-      if (googleEnabled) gtag('event', name, eventParams);
-      if (this.metrikaActive) this.sendMetrikaEvent(name, eventParams);
-      else if (this.metrikaLoading && this.metrikaPending.length < 100) {
-        // Only post-consent events may wait for the library; init must precede reachGoal.
-        this.metrikaPending.push({ name: name, params: eventParams });
-      }
-      return googleEnabled || this.metrikaActive || this.metrikaLoading;
-    },
-    grant: function () {
-      this.granted = true;
-      this.loadMetrika();
-      window['ga-disable-' + this.id] = false;
-      gtag('consent', 'update', { analytics_storage: 'granted' });
-      // Уже запущен на этой странице: без повторного config, чтобы не задвоить page_view
-      if (this.loaded) { document.dispatchEvent(new Event('em:consent')); return; }
-      this.loaded = true;
-      var s = document.createElement('script');
-      s.async = true;
-      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + this.id;
-      document.head.appendChild(s);
-      gtag('js', new Date());
-      gtag('config', this.id);
-      document.dispatchEvent(new Event('em:consent'));
-    },
-    // Отзыв: остановить обе системы и удалить их доступные сайту cookie.
-    revoke: function () {
-      this.granted = false;
-      this.metrikaPending.length = 0;
-      if (this.metrikaActive) {
-        ym(this.metrikaId, 'destruct');
-        this.metrikaActive = false;
-      }
-      window['ga-disable-' + this.id] = true;
-      gtag('consent', 'update', { analytics_storage: 'denied' });
-      document.dispatchEvent(new Event('em:consent'));
-      var parts = location.hostname.split('.');
-      document.cookie.split(';').forEach(function (c) {
-        var name = c.split('=')[0].trim();
-        if (!/^_ga($|_)|^_gid$|^_gat|^_ym_/.test(name)) return;
-        document.cookie = name + '=; Max-Age=0; path=/';
-        for (var i = 0; i < parts.length; i++) document.cookie = name + '=; Max-Age=0; path=/; domain=.' + parts.slice(i).join('.');
-      });
-    }
-  };
-  try { if (localStorage.getItem('em-analytics-v2') === 'granted') emAnalytics.grant(); } catch (e) {}
-</script>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Re:Instance · кейс · Екатерина Метельская</title>
-<meta name="description" content="Figma-плагин для поиска отсоединённых компонентов, анализа изменений, поиска возможных источников и восстановления экземпляров.">
-<link rel="alternate" hreflang="ru" href="https://metelskaya.design/cases/re-instance.html">
-<link rel="alternate" hreflang="en" href="https://metelskaya.design/en/cases/re-instance.html">
-<link rel="alternate" hreflang="x-default" href="https://metelskaya.design/cases/re-instance.html">
-<meta property="og:type" content="article">
-<meta property="og:site_name" content="Екатерина Метельская">
-<meta property="og:locale" content="ru_RU">
-<meta property="og:title" content="Re:Instance · кейс · Екатерина Метельская">
-<meta property="og:description" content="Figma-плагин для поиска отсоединённых компонентов, анализа изменений, поиска возможных источников и восстановления экземпляров.">
-<meta property="og:url" content="https://metelskaya.design/cases/re-instance.html">
-<meta property="og:image" content="https://metelskaya.design/assets/og/ca.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Re:Instance · кейс · Екатерина Метельская">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://metelskaya.design/assets/og/ca.png">
-<link rel="preload" href="../assets/fonts/IBMPlexSans-Regular-Cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/fonts/fonts.css?v=89807e13">
-<link rel="stylesheet" href="../css/styles.css?v=dd7d9861">
-<link rel="stylesheet" href="../css/case.css?v=ea09884f">
-<link rel="stylesheet" href="../css/case-v2.css?v=0807658e">
-<link rel="stylesheet" href="../css/kv.css?v=23683224">
-<link rel="stylesheet" href="../css/re-instance.css?v=a30149a5">
-<script>try{var s=localStorage.getItem('em-scheme');if(s&&s!=='default')document.documentElement.dataset.scheme=s}catch(e){}if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion')</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Re:Instance — плагин для Figma · Екатерина Метельская</title>
+  <meta name="description" content="Как я создала Re:Instance. Плагин помогает вернуть связь с компонентом в Figma и заранее показывает, какие правки сохранятся при замене.">
+  <link rel="canonical" href="https://metelskaya.design/cases/re-instance.html">
+  <link rel="alternate" hreflang="ru" href="https://metelskaya.design/cases/re-instance.html">
+  <link rel="alternate" hreflang="en" href="https://metelskaya.design/en/cases/re-instance.html">
+  <link rel="alternate" hreflang="x-default" href="https://metelskaya.design/cases/re-instance.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Екатерина Метельская">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="Re:Instance — плагин для Figma · Екатерина Метельская">
+  <meta property="og:description" content="Как я создала Re:Instance. Плагин помогает вернуть связь с компонентом в Figma и заранее показывает, какие правки сохранятся при замене.">
+  <meta property="og:url" content="https://metelskaya.design/cases/re-instance.html">
+  <meta property="og:image" content="https://metelskaya.design/assets/og/ru/re-instance.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Re:Instance в Figma. Сравнение правок перед восстановлением связи с компонентом.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Re:Instance — плагин для Figma · Екатерина Метельская">
+  <meta name="twitter:description" content="Как я создала Re:Instance. Плагин помогает вернуть связь с компонентом в Figma и заранее показывает, какие правки сохранятся при замене.">
+  <meta name="twitter:image" content="https://metelskaya.design/assets/og/ru/re-instance.png">
+  <meta name="twitter:image:alt" content="Re:Instance в Figma. Сравнение правок перед восстановлением связи с компонентом.">
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../styles/base.css">
+  <link rel="stylesheet" href="../styles/case.css">
+  <link rel="stylesheet" href="../styles/viewer.css">
+  <script defer src="../scripts/analytics.js"></script>
+  <script defer src="../scripts/consent.js"></script>
+  <script defer src="../scripts/site.js"></script>
+  <script defer src="../scripts/viewer.js"></script>
 </head>
-<body class="v2">
-
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-arrow-right" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"><path d="M3.33 8h9.34M8.67 4l4 4-4 4"/></symbol>
-  <symbol id="i-download" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.67v8M4.67 7.33 8 10.67l3.33-3.34M3.33 13.33h9.34"/></symbol>
-  <symbol id="i-telegram" viewBox="0 0 24 24" fill="currentColor"><path d="M21.94 4.3 18.7 19.6c-.24 1.07-.88 1.34-1.78.83l-4.93-3.63-2.38 2.29c-.26.26-.48.48-.99.48l.35-5.02 9.13-8.25c.4-.35-.09-.55-.61-.2L6.2 13.2l-4.86-1.52c-1.06-.33-1.08-1.06.22-1.57L20.55 2.8c.88-.32 1.65.2 1.39 1.5z"/></symbol>
-  <symbol id="i-arrow-left" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"><path d="M12.67 8H3.33M7.33 4l-4 4 4 4"/></symbol>
-  <symbol id="i-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4l4 4-4 4"/></symbol>
-  <symbol id="i-up" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10l4-4 4 4"/></symbol>
-  <symbol id="i-down" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></symbol>
-  <symbol id="i-back" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4L3 7l3 3"/><path d="M3 7h6.5a3.5 3.5 0 010 7H8"/></symbol>
-  <symbol id="i-epg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2 4l2.5 1.5L2 7"/><path d="M7 4h7M7 8h7M2 12h12"/></symbol>
-  <symbol id="i-full" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/></symbol>
-  <symbol id="i-heart" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M8 13.5S2 10 2 5.8A3 3 0 018 4.2a3 3 0 016 1.6C14 10 8 13.5 8 13.5z"/></symbol>
-  <symbol id="i-search" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></symbol>
-  <symbol id="i-user" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="5.5" r="3"/><path d="M2.5 14.5c.8-3 3-4.5 5.5-4.5s4.7 1.5 5.5 4.5"/></symbol>
-  <symbol id="i-home" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M2.5 7L8 2.5 13.5 7v6.5h-4v-4h-3v4h-4z"/></symbol>
-  <symbol id="i-tv" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="1.5" y="3" width="13" height="8.5" rx="1"/><path d="M5 14h6"/></symbol>
-  <symbol id="i-reel" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><circle cx="8" cy="5" r="1.2"/><circle cx="8" cy="11" r="1.2"/><circle cx="5" cy="8" r="1.2"/><circle cx="11" cy="8" r="1.2"/></symbol>
-  <symbol id="i-cam" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="1.5" y="5.5" width="9" height="7" rx="1"/><path d="M10.5 8l4-2v6l-4-2"/><circle cx="4" cy="3.5" r="1.5"/><circle cx="8" cy="3.5" r="1.5"/></symbol>
-  <symbol id="i-play" viewBox="0 0 16 16"><path d="M5 3.5v9l7.5-4.5z" fill="currentColor"/></symbol>
-  <symbol id="i-pause" viewBox="0 0 16 16"><path d="M4.5 3h2.5v10H4.5zM9 3h2.5v10H9z" fill="currentColor"/></symbol>
-  <symbol id="i-note" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M6 12V3.5l7-1.5V10.5"/><circle cx="4.5" cy="12" r="1.5"/><circle cx="11.5" cy="10.5" r="1.5"/></symbol>
-</svg>
-
-<header class="site-header">
-  <div class="wrap">
-    <a href="../index.html" class="logo" aria-label="На главную">ЕМ.</a>
-    <span class="status t-label">Открыта к предложениям</span>
-    <nav class="nav" aria-label="Разделы">
-      <a href="../index.html#about">Обо мне</a>
-      <a href="../index.html#work" aria-current="true">Избранные кейсы</a>
-      <a href="../index.html#process">Как я работаю</a>
-      <a href="../index.html#experience">Опыт</a>
-      <a href="../index.html#match">Сработаемся?</a>
-      <a href="../index.html#contacts">Контакты</a>
-    </nav>
-    <div class="header-right">
-      <div class="lang-switch" role="group" aria-label="Language / Язык"><span class="lang-switch-current" lang="ru" aria-current="true" title="Русский">RU</span><a href="../en/cases/re-instance.html" hreflang="en" lang="en" aria-label="English" title="English">EN</a></div>
-      <a class="btn btn--outline btn--sm" href="../assets/Metelskaya-Ekaterina-CV.pdf" download="Metelskaya-Ekaterina-CV.pdf" data-cv><svg><use href="#i-download"/></svg>CV</a>
+<body id="top">
+  <a class="skip" href="#main">К содержанию</a>
+  <header class="header wrap">
+    <div class="identity">
+      <a class="brand" href="../index.html" aria-label="Е.М. — Екатерина Метельская, на главную">Е.М.</a>
+      <span class="availability">Открыта к предложениям</span>
     </div>
-  </div>
-  <span class="read-progress" aria-hidden="true"></span>
-</header>
-
-<main>
-
-<!-- ============ Case hero ============ -->
-<section class="case-hero">
-  <div class="wrap">
-    <nav class="back crumbs" aria-label="Хлебные крошки">
-      <ol>
-        <li><a href="../projects.html">Все проекты</a></li>
-        <li><a href="../projects.html#own">Собственные инструменты</a></li>
-        <li><span aria-current="page">Re:Instance</span></li>
-      </ol>
-      <span class="badge badge--neutral">Figma Plugin · Личный проект</span>
-      <span class="badge badge--wip">На ревью</span>
+    <nav aria-label="Основная навигация">
+      <a href="../projects.html" aria-current="page">Проекты</a>
+      <a href="../about.html">Обо мне</a>
+      <a href="#contacts">Контакты</a>
     </nav>
-
-    <div class="case-hero-grid">
-      <div class="case-hero-text">
-        <h1 class="t-display-md">Re:Instance: плагин для Figma</h1>
-        <p class="case-lead">Как находить отсоединённые компоненты, анализировать изменения и использовать эти наблюдения для развития дизайн-⁠системы.</p>
-        <div class="case-result case-result--light case-result--estimate">
-          <span class="case-result-num" aria-hidden="true"><span class="case-result-approx">~</span>1 час</span>
-          <p><span class="t-label-mono">Потенциальная экономия времени</span>При анализе 20 отсоединённых фреймов по сравнению с ручным поиском и сопоставлением изменений. Предварительная оценка, требует проверки на практике.</p>
+    <div class="langs"><b aria-current="true">RU</b><a lang="en" hreflang="en" href="../en/cases/re-instance.html" aria-label="View in English">EN</a></div>
+    <a class="cv cv-pdf" href="../assets/cv.pdf" target="_blank" rel="noopener">Резюме <svg class="direction" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></svg></a>
+    <a class="cv cv-hh" href="https://novosibirsk.hh.ru/resume/f022f4cfff10b37b790039ed1f5a3039745752" target="_blank" rel="noopener">Резюме <svg class="direction" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></svg></a>
+  </header>
+  <main id="main"><article class="case-re-instance"><section class="band night cover"><div class="story"><a class="back text-link" href="../projects.html"><svg class="direction" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M2 12h20m-9-9 9 9-9 9"/></svg> Все проекты</a>
+      <div class="cover-grid">
+        <div class="cover-text">
+          <div class="cover-name">
+            <p>Дизайнер и разработчик</p><h1>Как вернуть связь
+с компонентом?</h1><ul class="tags" aria-label="Фильтры проектов"><li><a href="../projects.html?tag=Re%3AInstance" aria-label="Показать проекты с тегом #Re:Instance">#Re:Instance</a></li><li><a href="../projects.html?tag=%D0%9F%D0%BB%D0%B0%D0%B3%D0%B8%D0%BD" aria-label="Показать проекты с тегом #Плагин" data-alt-tag="Plugin">#Плагин</a></li><li><a href="../projects.html?tag=Figma" aria-label="Показать проекты с тегом #Figma">#Figma</a></li><li><a href="../projects.html?tag=%D0%9B%D0%B8%D1%87%D0%BD%D1%8B%D0%B9%20%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82" aria-label="Показать проекты с тегом #Личный проект" data-alt-tag="Personal%20project">#Личный проект</a></li></ul>
+          </div>
+          <div class="cover-copy"><p>Я знала, почему сама отсоединяю карточки в Figma. А каких настроек не хватает другим дизайнерам?</p><p>Я создала Re:Instance, чтобы находить повторяющиеся правки. Плагин показывает, какие из них сохранятся, если снова связать карточку с компонентом.</p><a class="plugin-link" href="https://www.figma.com/community/plugin/1692874724505786423/re-instance" target="_blank" rel="noopener">Открыть в Figma Community <span aria-hidden="true">↗</span></a></div>
+          
         </div>
-        <dl class="case-facts">
-          <div><dt class="t-label-mono">Роль</dt><dd>Product Designer, автор продукта</dd></div>
-          <div><dt class="t-label-mono">Разработка</dt><dd>AI-⁠assisted development</dd></div>
-          <div><dt class="t-label-mono">Формат</dt><dd>Собственный Figma-⁠плагин, разработка от идеи до публикации</dd></div>
-          <div><dt class="t-label-mono">Методы</dt><dd>Анализ пользовательских сценариев, проектирование интерфейса, прототипирование, разработка с AI-⁠инструментами, функциональное тестирование</dd></div>
-          <div><dt class="t-label-mono">Статус</dt><dd>На проверке Figma Community</dd></div>
-        </dl>
-      </div>
-      <figure class="case-cover case-cover--art re-cover">
-      <div class="cover cover-ca"><div class="cover-art"><div class="ca-art" aria-hidden="true">
-  <span class="ca-chip"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Detached instance</span>
-  <div class="ca-card">
-    <i class="ca-card-img"><svg viewBox="0 0 120 30" preserveAspectRatio="none"><path d="M0 30 L38 7 L76 30Z"/><path d="M58 30 L92 8 L120 22 L120 30Z"/></svg></i>
-    <b>Alpine lake</b>
-    <em></em>
-  </div>
-  <svg class="ca-arrow" viewBox="0 0 24 12"><path d="M1 6h21M17 1l5 5-5 5"/></svg>
-  <div class="ca-win">
-    <div class="ca-win-head">
-      <svg viewBox="0 0 128 128"><polygon points="64,7 86,29 64,51 42,29"/><polygon points="29,42 51,64 29,86 7,64"/><polygon points="64,77 86,99 64,121 42,99"/><path d="M116 59 L121 64 L99 86 L77 64 L99 42 L104 47"/></svg>
-      <b>Re:Instance</b>
-    </div>
-    <div class="ca-panel">
-      <div class="ca-panel-head"><b>Changes detected</b><u>3 changes</u></div>
-      <div class="ca-row is-on" style="top:25px"><i><svg viewBox="0 0 16 16"><path d="M3 4h10M8 4v9M5.5 13h5"/></svg></i><b>Text updated</b><u class="is-ok">Allowed</u></div>
-      <div class="ca-row" style="top:47px"><i><svg viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="10" rx="2"/><circle cx="6" cy="7" r="1"/><path d="M3 12l3.5-3 2.5 2 2-1.5 2 2.5"/></svg></i><b>Image replaced</b><u class="is-ok">Allowed</u></div>
-      <div class="ca-row" style="top:68px"><i><svg viewBox="0 0 16 16"><path d="M3 5h10M3 8h10M3 11h10"/></svg></i><b>Spacing changed</b><u class="is-review">Needs review</u></div>
-      <div class="ca-progress"><s></s></div>
-    </div>
-  </div>
-</div>
-</div></div>
-    </figure>
-    </div>
-  </div>
-</section>
-
-<!-- ============ Body ============ -->
-<div class="wrap split case-body">
-  <nav class="toc" aria-label="Содержание кейса">
-    <p class="t-label-mono">Содержание</p>
-    <ol>
-      <li><a href="#about">О проекте</a></li>
-      <li><a href="#goal">Что хотелось сделать</a></li>
-      <li><a href="#demo">Попробуйте Re:Instance</a>
-        <ol class="toc-sub">
-          <li><a href="#scan"><span class="toc-num">01</span>Поиск отсоединений</a></li>
-          <li><a href="#comparison"><span class="toc-num">02</span>Анализ изменений</a></li>
-          <li><a href="#verdict"><span class="toc-num">03</span>Оценка совместимости</a></li>
-          <li><a href="#insights"><span class="toc-num">04</span>Аналитика компонентов</a></li>
-          <li><a href="#restore"><span class="toc-num">05</span>Восстановление экземпляров</a></li>
-          <li><a href="#limitations"><span class="toc-num">06</span>Поиск исходного компонента</a></li>
-          <li><a href="#catalog"><span class="toc-num">07</span>Каталог библиотеки</a></li>
-          <li><a href="#interface"><span class="toc-num">08</span>Интерфейс и навигация</a></li>
-        </ol>
-      </li>
-      <li><a href="#learnings">Итоги</a></li>
-    </ol>
-  </nav>
-
-  <article class="prose">
-    <section id="about">
-      <h2 class="t-heading-lg">О проекте</h2>
-      <p>При работе с готовыми дизайн-⁠системами я сталкивалась с ситуациями, когда возможностей существующих компонентов не хватало для конкретной задачи. Приходилось отсоединять экземпляры и изменять их вручную. При этом у меня почти не было прямого контакта с командой, которая разрабатывала библиотеку. Объяснить, каких возможностей не хватает и насколько часто дизайнеры сталкиваются с такими ограничениями, было непросто.</p>
-      <p>Я подумала и о тех, кто разрабатывает дизайн-⁠системы. Когда в файле десятки отсоединённых фреймов, разбирать их вручную слишком долго. Нужно найти каждый, сравнить с оригиналом и понять, какие изменения повторяются.</p>
-      <p>Так появился Re:Instance. Плагин помогает разобраться, что происходит с компонентами после отсоединения, и собрать примеры для обсуждения с командой дизайн-⁠системы.</p>
-    </section>
-
-    <section id="goal">
-      <h2 class="t-heading-lg">Что хотелось сделать</h2>
-      <p>Первоначально я хотела автоматизировать поиск отсоединённых экземпляров и анализ изменений по исходным компонентам. Если в файле оказалось много разобранных копий одного элемента, важно не только посчитать их, но и понять, что дизайнеры в них меняли.</p>
-      <p>Дизайнер сможет показать команде библиотеки конкретные примеры, даже если они редко общаются напрямую. А разработчик дизайн-⁠системы сможет увидеть повторяющиеся изменения без ручного сравнения каждого фрейма.</p>
-      <p>Позже я добавила оценку совместимости, восстановление экземпляров и поиск источников у компонентов, которые потеряли связь с библиотекой. Но принцип остался прежним: <strong>отсоединение само по себе не означает ошибку компонента</strong>. Иногда нужное свойство уже существует, а иногда дизайнеру действительно не хватает предусмотренного сценария.</p>
-    </section>
-
-    <section id="demo">
-      <h2 class="t-heading-lg">Попробуйте Re:Instance</h2>
-      <p>Встроенный в страницу интерактивный playground позволяет пройти основные сценарии на демонстрационных данных: запустить поиск, открыть отсоединённый фрейм, сравнить его с компонентом, посмотреть сводку и попробовать восстановление.</p>
-      <figure class="fig fig--wide re-play">
-        <a class="re-play-teaser" href="../re-instance-playground.html" aria-label="Открыть playground Re:Instance">
-          <img src="../assets/re-instance/playground-ru.png" width="1120" height="700" alt="Playground Re:Instance: холст с примерами Field Notes и плагин с результатами поиска" loading="lazy">
-          <span class="btn btn--primary re-play-cta">Открыть playground<svg><use href="#i-arrow-right"/></svg></span>
-        </a>
-        <figcaption class="t-code-sm"><span>FIG. 1 — PLAYGROUND: ПЛАГИН И ДЕМО-⁠ФАЙЛ</span><span>демо-⁠данные, без подключения к Figma</span></figcaption>
-      </figure>
-      <p>Playground работает непосредственно на странице портфолио, без подключения к Figma. Он использует подготовленные данные, не изменяет настоящие файлы и не проверяет документ посетителя.</p>
-    </section>
-
-    <section id="scan">
-      <p class="t-label-mono section-num">Решение 01</p>
-      <h2 class="t-heading-lg">Найти отсоединения в нужной области</h2>
-      <p>Поиск должен был подходить и для быстрой проверки одного экрана, и для большого файла. Поэтому я предусмотрела три области: выделение на холсте, текущую страницу и весь файл.</p>
-      <p>В результате плагин показывает отсоединённые фреймы и локальные мастер-⁠компоненты. Находки группируются по исходным компонентам; у каждого фрейма видны его расположение и оценка сравнения. Для тех, кому нужно проверить конкретный элемент, есть поиск по названию и фильтры.</p>
-      <p>Отдельно продумала пустые результаты и недоступные источники. Если исходный компонент удалён или библиотека недоступна, фрейм не исчезает из списка: пользователь видит, почему его пока нельзя сравнить.</p>
-    </section>
-
-    <section id="comparison">
-      <p class="t-label-mono section-num">Решение 02</p>
-      <h2 class="t-heading-lg">Показать не только факт, но и причину изменения</h2>
-      <p>Найти отсоединённый фрейм мало. Нужно понять, что именно в нём изменили. Поэтому я решила сравнивать его с <strong>текущей версией</strong> исходного компонента.</p>
-      <p>Плагин анализирует пять групп отличий: контент, оформление, токены, раскладку и структуру. Изменения представлены в карточках «В компоненте / Во фрейме», чтобы не приходилось разбирать технические свойства вручную. Повторяющиеся одинаковые изменения сворачиваются, а при необходимости можно открыть подробности.</p>
-      <p>Для визуального сравнения добавила две миниатюры одного масштаба. Нажатие на изменение позволяет перейти к соответствующему слою на холсте Figma. При этом переименования можно скрыть: они не должны мешать оценке более важных отличий.</p>
-      <p>Плагин сравнивает с текущей версией компонента. Как он выглядел в момент отсоединения, узнать через этот механизм нельзя.</p>
-    </section>
-
-    <section id="verdict">
-      <p class="t-label-mono section-num">Решение 03</p>
-      <h2 class="t-heading-lg">Отличить допустимые изменения от проблемных</h2>
-      <p>Не всякое отличие требует переработки компонента. Например, текст можно изменить через Text property, видимость через Boolean property, а вложенный элемент через Instance swap. Если дизайнер отсоединил такой экземпляр, причина не обязательно в нехватке возможностей библиотеки.</p>
-      <p>Поэтому я добавила оценку результата сравнения. В интерфейсе четыре статуса: <strong>«Без потерь»</strong>, <strong>«Переопределения»</strong>, <strong>«Критично»</strong> и <strong>«Источник недоступен»</strong>.</p>
-      <p>Оценка помогает понять, можно ли перенести изменения обратно в экземпляр, какие отличия требуют отдельного решения и где вывод пока сделать нельзя. Например, добавленные или переставленные слои не приравниваются к обычной смене текста. Даже когда изменение связано со слотом, его не всегда безопасно автоматически воспроизвести.</p>
-      <p>Мне было важно не создавать ложного ощущения, будто плагин способен исправить любой разобранный компонент одним нажатием.</p>
-    </section>
-
-    <section id="insights">
-      <p class="t-label-mono section-num">Решение 04</p>
-      <h2 class="t-heading-lg">Собирать аргументы для развития библиотеки</h2>
-      <p>Само количество отсоединённых экземпляров мало что говорит о причинах. Поэтому в сводке компонента я объединила оценки фреймов, часто изменяемые элементы и повторяющиеся паттерны.</p>
-      <p>Например, если в нескольких фреймах скрывают один и тот же слой, возможно, стоит предусмотреть boolean-⁠свойство. Если добавляют новые элементы, возможно, нужен слот. Регулярные изменения отступов могут подсказать, что существующая раскладка недостаточно гибкая.</p>
-      <p>Плагин формирует <strong>гипотезы</strong>, а не диагнозы. Они появляются, когда изменение повторяется как минимум в двух сравнимых фреймах и составляет не менее 30% таких фреймов компонента. По каждой гипотезе можно открыть примеры и решить, стоит ли менять компонент.</p>
-      <p>Это даёт конкретные примеры для обсуждения с командой дизайн-⁠системы. Плагин показывает текущее состояние файла, но не измеряет рост числа отсоединений во времени.</p>
-    </section>
-
-    <section id="restore">
-      <p class="t-label-mono section-num">Решение 05</p>
-      <h2 class="t-heading-lg">Восстанавливать экземпляры без потери контроля</h2>
-      <p>Позже я задумалась, можно ли вернуть отсоединённый фрейм к компоненту, если изменения совместимы с переопределениями.</p>
-      <p>Для подходящих случаев добавила восстановление экземпляра с переносом поддерживаемых изменений. Если исходный компонент входит в набор вариантов, можно проверить, не подходит ли другой вариант лучше, и выбрать его для восстановления.</p>
-      <p>Я отдельно продумала безопасность. Замена выполняется после подтверждения. Исходный фрейм не удаляется, а скрывается рядом с новым экземпляром; действие можно отменить. Если часть свойств не получится перенести, плагин предупреждает об этом до продолжения.</p>
-      <p>Также предусмотрела возврат привязок к переменным и стилям компонента. Повторная привязка может изменить внешний вид фрейма. Поэтому перед действием показываются значения «было → станет».</p>
-    </section>
-
-    <section id="limitations">
-      <p class="t-label-mono section-num">Решение 06</p>
-      <h2 class="t-heading-lg">Что делать, когда Figma потеряла источник</h2>
-      <p>Обычный отсоединённый фрейм найти сравнительно легко: Figma сохраняет информацию о его происхождении в `detachedInfo`. Сложнее, если после отсоединения фрейм превратили в новый мастер-⁠компонент. В таком случае прежняя связь через API больше не доступна.</p>
-      <p>Я решила попробовать искать <strong>возможные</strong> источники по другим признакам: названию компонента и внутренних слоёв, структуре, используемым токенам и оформлению. Для локального мастер-⁠компонента без связанных отсоединённых фреймов плагин может предложить похожие библиотечные компоненты, доступные по экземплярам в файле.</p>
-      <p>Но сходство ещё не доказывает, что один компонент произошёл от другого. Поэтому плагин помечает такие совпадения как предположения. Можно посмотреть, почему компоненты похожи, сравнить их и только после этого самостоятельно подтвердить источник. По одному предположению плагин ничего автоматически не заменяет.</p>
-      <p>Полностью автоматическое распознавание здесь было бы ненадёжным. Поэтому я оставила окончательное решение пользователю.</p>
-    </section>
-
-    <section id="catalog">
-      <p class="t-label-mono section-num">Решение 07</p>
-      <h2 class="t-heading-lg">Обойти ограничение доступа к библиотеке</h2>
-      <p>У поиска похожих компонентов обнаружилось ещё одно ограничение: Figma Plugin API не позволяет просто получить полный список компонентов подключённой библиотеки. Если экземпляров нужного компонента в файле нет, обычный поиск его не увидит.</p>
-      <p>Для этого я разработала сценарий <strong>каталога библиотеки</strong>. В файле самой библиотеки можно подготовить облегчённое описание компонентов, а затем подключить его в рабочем документе. Каталог сохраняет данные, необходимые для предварительного сравнения, и помогает находить кандидатов, которые иначе не попали бы в поиск.</p>
-      <p>Каталог не выдаёт совпадения за доказанный источник: после выбора кандидата пользователь проверяет пару и подтверждает связь самостоятельно. Каталог также не обновляется автоматически, при изменении библиотеки его нужно создать заново.</p>
-      <p>Каталог вошёл в версию 1.0. Его работу я проверила на тестовых данных, в браузерном превью и на реальной библиотеке Figma.</p>
-    </section>
-
-    <section id="interface">
-      <p class="t-label-mono section-num">Решение 08</p>
-      <h2 class="t-heading-lg">Не потерять контекст в небольшом окне</h2>
-      <p>Нужно было уместить результаты поиска, сводку по компоненту и подробное сравнение в небольшом окне Figma.</p>
-      <p>Я выбрала две схемы навигации. В компактном окне пользователь последовательно переходит между списком, сводкой и деталями. В широком окне список остаётся слева, а выбранный объект открывается справа. Размер окна можно менять, не теряя выбранные настройки.</p>
-      <p>Отдельно связала навигацию плагина с холстом: выбор найденного фрейма или компонента в Figma открывает его карточку, а переход из результатов показывает нужный слой на холсте. Так проще проверять изменения прямо в макете.</p>
-      <p>Для больших файлов предусмотрела порционную обработку и постепенное сравнение объектов, чтобы список оставался доступным во время анализа. Также реализовала светлую и тёмную темы и интерфейс на русском и английском языках.</p>
-    </section>
-
-    <section id="learnings" class="finale">
-      <h2 class="t-heading-lg">Итоги и дальнейшее развитие</h2>
-      <p>Первую версию Re:Instance я разработала и отправила на проверку в Figma Community. В ней есть поиск отсоединённых фреймов, сравнение с текущими компонентами, анализ повторяющихся изменений, оценка совместимости, восстановление экземпляров и инструменты поиска возможных источников.</p>
-      <p>Это мой первый самостоятельно разработанный Figma-⁠плагин. В работе я использовала AI-⁠инструменты, а по ходу разработки глубже разобралась в возможностях и ограничениях Figma API. Особое внимание уделила безопасности изменений и контролю пользователя над действиями плагина.</p>
-      <p>Пока нет данных об использовании плагина другими дизайнерами, поэтому оценивать экономию времени рано. После публикации планирую собрать обратную связь и проверить, какие сценарии оказываются наиболее полезными, а какие стоит пересмотреть.</p>
-    </section>
-    <span data-content-end aria-hidden="true" style="display:block;height:1px"></span>
-    <a class="next-link" href="sweet-tv.html">
-      <span class="t-label-mono">Следующий кейс</span>
-      <span class="next-link-title">SWEET.TV</span>
-      <svg><use href="#i-arrow-right"/></svg>
-    </a>
-  </article>
-</div>
-
-<section class="case-cta is-dark" id="contact">
-  <div class="wrap">
-    <div class="case-cta-text">
-      <h2 class="t-heading-lg">Кажется, нам по пути?</h2>
-      <p class="case-cta-lead t-body-lg">Буду рада поработать вместе. Открыта к предложениям и интересным продуктовым задачам.</p>
-      <p class="case-cta-where t-label-mono">Новосибирск · UTC+3–UTC+7 · Удалённо или гибрид</p>
-    </div>
-    <div class="case-cta-actions">
-      <a class="btn btn--primary" href="https://t.me/ekaterina_metelskaya" target="_blank" rel="noopener"><svg><use href="#i-telegram"/></svg>Написать в Telegram</a>
-      <a class="btn btn--outline" href="../assets/Metelskaya-Ekaterina-CV.pdf" download="Metelskaya-Ekaterina-CV.pdf" data-cv><svg><use href="#i-download"/></svg>Скачать CV</a>
-      <a class="case-cta-mail t-title" href="mailto:metelskaya.ek@gmail.com">metelskaya.ek@gmail.com</a>
-    </div>
-  </div>
-</section>
-
-</main>
-
-
-<div class="is-dark">
-  <footer class="site-footer">
+        <div class="cover-images re-instance count-2"><a class="screen  " href="../assets/media/a446e1.png" data-caption="В карточке изменили заголовок и подпись. Оба текста можно было заменить, не отсоединяя экземпляр." aria-label="Увеличить — Alpine lake и исходный компонент" aria-haspopup="dialog">
+      <img src="../assets/media/a446e1.png" alt="Alpine lake и исходный компонент" width="2700" height="2160" srcset="../assets/previews/media-a446e1-480.webp 480w, ../assets/previews/media-a446e1-800.webp 800w, ../assets/previews/media-a446e1-1280.webp 1280w, ../assets/previews/media-a446e1-2700.webp 2700w" sizes="(max-width: 735px) 57vw, min(35vw, 500px)" fetchpriority="high" decoding="async">
+    </a><a class="screen  " href="../assets/media/e4d2ec.png" data-caption="Во всех трёх карточках меняли только текст. Все шесть правок сохранятся." aria-label="Увеличить — Сводка по компоненту Card" aria-haspopup="dialog">
+      <img src="../assets/media/e4d2ec.png" alt="Сводка по компоненту Card" width="1620" height="2160" srcset="../assets/previews/media-e4d2ec-320.webp 320w, ../assets/previews/media-e4d2ec-480.webp 480w, ../assets/previews/media-e4d2ec-1620.webp 1620w" sizes="(max-width: 735px) 35vw, min(21vw, 300px)" fetchpriority="high" decoding="async">
+    </a></div>
+      </div></div></section><section class="band note"><div class="story"><div class="split"><h2 class="minor">С чего я начала</h2><div class="stack"><div class="paragraphs"><p>Re:Instance — мой первый плагин для Figma. Я спроектировала интерфейс и написала код с помощью Codex и Claude.</p><p>Сначала я хотела понять, каких настроек не хватает в компонентах. Возможность восстановить связь с компонентом я добавила позже.</p></div></div></div></div></section>
+<section class="band aside muted"><div class="story"><div class="columns"><div class="stack"><h2 class="medium">Хватит ли переключателя
+«Скрыть подпись»?</h2><div class="paragraphs"><p>Я сгруппировала отсоединённые фреймы по исходным компонентам. Из сводки можно открыть фреймы с одинаковой правкой и сравнить их.</p><p>Здесь скрыли подпись и добавили иконку. Если подпись часто скрывают, я бы предложила переключатель. А если каждый раз добавляют что‑то своё, я бы обсудила с командой слот.</p><p>Пока я работала с карточкой, в библиотеке могли добавить нужную мне настройку. Поэтому плагин сравнивает фрейм с текущей версией компонента.</p></div></div><a class="screen  " href="../assets/media/b35e55.png" data-caption="Здесь скрыли подпись и добавили иконку. Как часто повторяются эти правки?" aria-label="Увеличить — Что изменили в Badge" aria-haspopup="dialog">
+      <img src="../assets/media/b35e55.png" alt="Что изменили в Badge" width="1440" height="1920" srcset="../assets/previews/media-b35e55-320.webp 320w, ../assets/previews/media-b35e55-480.webp 480w, ../assets/previews/media-b35e55-1440.webp 1440w" sizes="auto, min(92vw, 1360px)" loading="lazy" decoding="async">
+    </a></div></div></section>
+<section class="band before night"><div class="story"><div class="columns"><h2 class="medium">Какие правки
+получится сохранить?</h2><div class="prose"><div class="paragraphs"><p>В этой карточке после восстановления сохранятся текст, заливка и видимость подписи. А вот размер шрифта и межбуквенный интервал потеряют связь с токенами. На глаз такую потерю легко пропустить.</p><p>Поэтому я показываю, что не перенесётся, ещё до замены. Дизайнер может выбрать другой вариант компонента или отказаться от замены. После подтверждения плагин скрывает исходный фрейм и ставит на его место новый экземпляр.</p></div></div></div><div class="columns"><div class="stack"><a class="screen  " href="../assets/media/8fbaf5.png" data-caption="Из пяти правок сохранятся три. Две привязки к токенам потеряются, и это видно ещё до замены." aria-label="Увеличить — Карточка Б до замены" aria-haspopup="dialog">
+      <img src="../assets/media/8fbaf5.png" alt="Карточка Б до замены" width="1440" height="2088" srcset="../assets/previews/media-8fbaf5-320.webp 320w, ../assets/previews/media-8fbaf5-480.webp 480w, ../assets/previews/media-8fbaf5-1440.webp 1440w" sizes="auto, min(92vw, 1360px)" loading="lazy" decoding="async">
+    </a><p class="label">Перед заменой</p><p class="small">Из пяти правок плагин автоматически перенесёт три.</p></div><div class="stack"><a class="screen  " href="../assets/media/e6cbe9.png" data-caption="Две привязки к токенам нужно проверить вручную. Замену ещё можно отменить." aria-label="Увеличить — Карточка Б после восстановления" aria-haspopup="dialog">
+      <img src="../assets/media/e6cbe9.png" alt="Карточка Б после восстановления" width="1440" height="2088" srcset="../assets/previews/media-e6cbe9-320.webp 320w, ../assets/previews/media-e6cbe9-480.webp 480w, ../assets/previews/media-e6cbe9-1440.webp 1440w" sizes="auto, min(92vw, 1360px)" loading="lazy" decoding="async">
+    </a><p class="label">После восстановления</p><p class="small">Две привязки к токенам нужно проверить вручную. Замену можно отменить.</p></div></div></div></section>
+<section class="band before muted"><div class="story"><div class="columns"><h2 class="medium">Какая из двух карточек
+была исходной?</h2><div class="prose"><div class="paragraphs"><p>Когда из отсоединённой карточки делают локальный компонент, Figma перестаёт сообщать плагину, откуда она взялась.</p><p>Я добавила поиск по названиям слоёв, структуре, токенам и оформлению. Если подходят две карточки, плагин показывает, чем похожа каждая. Источник подтверждает дизайнер. Плагин запоминает его выбор для следующих сравнений.</p></div></div></div><div class="columns"><div class="stack"><a class="screen  " href="../assets/media/2145bf.png" data-caption="Плагин нашёл две похожие карточки. Дизайнер может сравнить их и выбрать исходную." aria-label="Увеличить — Два возможных источника" aria-haspopup="dialog">
+      <img src="../assets/media/2145bf.png" alt="Два возможных источника" width="1440" height="1920" srcset="../assets/previews/media-2145bf-320.webp 320w, ../assets/previews/media-2145bf-480.webp 480w, ../assets/previews/media-2145bf-1440.webp 1440w" sizes="auto, min(92vw, 1360px)" loading="lazy" decoding="async">
+    </a><p class="label">Возможные источники</p><p class="small">У двух карточек могут совпасть названия слоёв. Прежде чем выбрать источник, можно сравнить их структуру и оформление.</p></div><div class="stack"><a class="screen  " href="../assets/media/cfb6eb.png" data-caption="У карточек совпали четыре токена из пяти. Метка «Промо» есть только в локальной версии." aria-label="Увеличить — Сравнение с библиотекой" aria-haspopup="dialog">
+      <img src="../assets/media/cfb6eb.png" alt="Сравнение с библиотекой" width="1440" height="1920" srcset="../assets/previews/media-cfb6eb-320.webp 320w, ../assets/previews/media-cfb6eb-480.webp 480w, ../assets/previews/media-cfb6eb-1440.webp 1440w" sizes="auto, min(92vw, 1360px)" loading="lazy" decoding="async">
+    </a><p class="label">Сравнение с библиотекой</p><p class="small">У карточек совпали четыре токена из пяти. В локальной версии есть метка «Промо», в библиотечной её нет.</p></div></div></div></section>
+<section class="band aside-left"><div class="story"><div class="columns"><a class="screen  " href="../assets/media/76fbf8.png" data-caption="С каталогом плагин находит даже те компоненты библиотеки, которых ещё нет в макете." aria-label="Увеличить — Подключённый каталог" aria-haspopup="dialog">
+      <img src="../assets/media/76fbf8.png" alt="Подключённый каталог" width="1440" height="1920" srcset="../assets/previews/media-76fbf8-320.webp 320w, ../assets/previews/media-76fbf8-480.webp 480w, ../assets/previews/media-76fbf8-1440.webp 1440w" sizes="auto, min(92vw, 1360px)" loading="lazy" decoding="async">
+    </a><div class="stack"><h2 class="medium">Как искать
+за пределами макета</h2><div class="paragraphs"><p>Сначала плагин ищет похожие компоненты среди тех, что уже есть в файле.</p><p>Чтобы искать по всей библиотеке, я добавила каталог. Его можно собрать в файле библиотеки и подключить к рабочему макету.</p><p>Этот сценарий я проверила на реальной библиотеке в Figma. После обновления библиотеки каталог нужно собрать заново.</p></div></div></div></div></section>
+<section class="band note muted"><div class="story"><div class="split"><h2 class="minor">Попробуйте на своём макете</h2><div class="stack"><p>Установите Re:Instance и найдите в Figma отсоединённые фреймы. До замены плагин покажет, какие правки сохранятся при восстановлении связи с компонентом.</p><a class="plugin-link" href="https://www.figma.com/community/plugin/1692874724505786423/re-instance" target="_blank" rel="noopener">Открыть в Figma Community <span aria-hidden="true">↗</span></a></div></div></div></section></article><button class="back-to-top" type="button" aria-label="Вернуться наверх" hidden><svg class="direction" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 23V2M3 11l9-9 9 9"/></svg></button><nav class="story case-nav" aria-label="Навигация по проектам">
+      <div><ul class="tags" aria-label="Фильтры проектов"><li><a href="../projects.html?tag=Re%3AInstance" aria-label="Показать проекты с тегом #Re:Instance">#Re:Instance</a></li><li><a href="../projects.html?tag=%D0%9F%D0%BB%D0%B0%D0%B3%D0%B8%D0%BD" aria-label="Показать проекты с тегом #Плагин" data-alt-tag="Plugin">#Плагин</a></li><li><a href="../projects.html?tag=Figma" aria-label="Показать проекты с тегом #Figma">#Figma</a></li><li><a href="../projects.html?tag=%D0%9B%D0%B8%D1%87%D0%BD%D1%8B%D0%B9%20%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82" aria-label="Показать проекты с тегом #Личный проект" data-alt-tag="Personal%20project">#Личный проект</a></li></ul><a class="back text-link" href="../projects.html"><svg class="direction" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M2 12h20m-9-9 9 9-9 9"/></svg> Все проекты</a></div>
+      <a class="next text-link" href="../cases/in-vino.html"><span>Следующий кейс</span>
+        <strong>Дизайн‑система In Vino</strong><svg class="direction" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M2 12h20m-9-9 9 9-9 9"/></svg>
+      </a>
+    </nav></main>
+  <footer class="footer night" id="contacts">
     <div class="wrap">
-      <div class="footer-left">
-        <a class="logo" href="../index.html">ЕМ.</a>
-        <span class="t-body-sm">© 2026 Екатерина Метельская</span>
-        <span class="footer-legal t-body-sm"><a href="../privacy.html">Политика конфиденциальности</a><button type="button" data-consent-open>Настройки конфиденциальности</button></span>
+      <div class="contact">
+        <div class="signoff">
+          <h2>Обсудим?</h2>
+          <a class="mail" href="mailto:metelskaya.ek@gmail.com"><span>metelskaya.ek<wbr>@gmail.com</span><svg class="direction" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></svg></a>
+        </div>
+        <ul class="social"><li><a href="https://t.me/ekaterina_metelskaya" target="_blank" rel="noopener">Telegram <svg class="direction" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></svg></a></li><li><a href="https://www.linkedin.com/in/ekaterina-metelskaya" target="_blank" rel="noopener">LinkedIn <svg class="direction" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></svg></a></li><li><a href="https://novosibirsk.hh.ru/resume/f022f4cfff10b37b790039ed1f5a3039745752" target="_blank" rel="noopener">hh.ru <svg class="direction" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></svg></a></li></ul>
       </div>
-      <nav class="footer-links" aria-label="Ссылки">
-        <a class="t-label-mono" href="https://t.me/ekaterina_metelskaya" target="_blank" rel="noopener">Telegram</a>
-        <a class="t-label-mono" href="https://www.linkedin.com/in/ekaterina-metelskaya/" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="t-label-mono" href="https://novosibirsk.hh.ru/resume/f022f4cfff10b37b790039ed1f5a3039745752" target="_blank" rel="noopener">hh.ru</a>
-        <a class="btn btn--outline btn--sm" href="../assets/Metelskaya-Ekaterina-CV.pdf" download="Metelskaya-Ekaterina-CV.pdf" data-cv><svg><use href="#i-download"/></svg>CV</a>
-      </nav>
+      <div class="colophon">
+        <span>© 2026 Екатерина Метельская</span>
+        <div class="privacy-links">
+          <a href="../privacy.html">Политика конфиденциальности</a>
+          <button type="button" data-consent-open hidden>Настройки аналитики</button>
+        </div>
+        <noscript><a class="top-link" href="#top" aria-label="Вернуться наверх"><svg class="direction" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 23V2M3 11l9-9 9 9"/></svg></a></noscript>
+      </div>
     </div>
   </footer>
-</div>
-
-<script src="../js/analytics.js?v=55ca3403"></script>
-<script src="../js/case.js?v=b576d9ee"></script>
-<script src="../js/menu.js?v=8ee47710"></script>
-<!-- Баннер согласия на аналитику. Показывает js/consent.js, пока посетитель не выбрал; ../ — путь к корню сайта -->
-<section class="consent" data-consent hidden aria-labelledby="consent-title">
-  <div class="consent-text">
-    <h2 class="t-title" id="consent-title">Немного аналитики?</h2>
-    <p class="t-body">Хочу понимать, какие страницы вам интересны, и делать сайт лучше. Для этого использую Google Analytics и Яндекс Метрику. <a href="../privacy.html">Политика конфиденциальности</a></p>
-  </div>
-  <div class="consent-actions">
-    <button type="button" class="btn btn--outline" data-consent-choice="denied">Отклонить</button>
-    <button type="button" class="btn btn--outline" data-consent-choice="granted">Разрешить</button>
-  </div>
-</section>
-<script src="../js/consent.js?v=caf3a335"></script>
+  <section class="consent" data-consent hidden aria-labelledby="consent-title">
+    <div class="wrap">
+      <div>
+        <h2 id="consent-title" data-on="Аналитика включена" data-off="Аналитика отключена">Разрешить аналитику?</h2>
+        <p>Google Analytics и Яндекс Метрика используют cookie, чтобы я видела, какие проекты вам интересны. Вебвизор записывает клики, движения курсора и прокрутку. <a href="../privacy.html">Как обрабатываются данные</a></p>
+      </div>
+      <div class="consent-actions">
+        <button type="button" data-consent-choice="denied" data-revoke="Отозвать согласие">Отклонить</button>
+        <button type="button" data-consent-choice="granted" data-keep="Оставить как есть">Разрешить</button>
+      </div>
+    </div>
+  </section>
+  <dialog class="viewer" aria-labelledby="screen-name" aria-describedby="screen-description">
+    <div class="viewer-head">
+      <div class="viewer-heading" aria-live="polite" aria-atomic="true">
+        <span class="screen-count"></span>
+        <button type="button" class="caption-toggle" aria-controls="screen-description" aria-expanded="false" hidden>Описание</button>
+        <div class="screen-caption">
+          <h2 id="screen-name"></h2>
+          <p id="screen-description"></p>
+        </div>
+      </div>
+      <form method="dialog"><button class="viewer-close" aria-label="Закрыть" autofocus><span>Закрыть</span><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 5l14 14M19 5L5 19"/></svg></button></form>
+      <div class="viewer-scale" role="group" aria-label="Масштаб">
+        <button type="button" class="zoom-out" aria-label="Уменьшить масштаб" title="Уменьшить масштаб"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h16"/></svg></button>
+        <output aria-label="Масштаб относительно размера в окне">1×</output>
+        <button type="button" class="zoom" aria-label="Увеличить масштаб" title="Увеличить масштаб"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h16M12 4v16"/></svg></button>
+        <button type="button" class="fit" aria-label="Показать макет целиком" title="Показать макет целиком"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button>
+      </div>
+    </div>
+    <button type="button" class="prev-screen" aria-label="Предыдущий экран" title="Предыдущий экран"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12h18M11 4l-8 8 8 8"/></svg></button>
+    <div class="viewport" role="region" aria-label="Область просмотра">
+      <div class="viewer-frame"></div>
+      <div class="screen-error" hidden>
+        <p role="status">Не удалось загрузить макет.</p>
+        <button type="button" class="retry-screen">Загрузить ещё раз</button>
+      </div>
+    </div>
+    <p class="viewer-loading" role="status" aria-atomic="true"></p>
+    <button type="button" class="next-screen" aria-label="Следующий экран" title="Следующий экран"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12h18M13 4l8 8-8 8"/></svg></button>
+  </dialog>
 </body>
 </html>

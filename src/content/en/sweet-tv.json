@@ -1,0 +1,146 @@
+{
+  "cover": {
+    "role": "Product designer",
+    "intro": [
+      "How do you check what’s on next without missing a scene?",
+      "I put the TV guide below the video. In the channel list, the arrows on the remote change the channel. In the guide, they move the highlight while the movie keeps playing."
+    ],
+    "images": [
+      {
+        "src": "d6d2d1",
+        "alt": "The TV guide on a phone and a smart TV",
+        "caption": "I put the guide below the video so viewers can browse upcoming shows while they watch."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "note",
+      "content": [
+        "When should the channel change?",
+        "I press Down on the remote and land on Dune. I want to keep watching, but I’m curious about what’s on next. In the guide, I’ll press the same button and expect the movie to keep playing."
+      ]
+    },
+    {
+      "layout": "program",
+      "theme": "muted",
+      "content": [
+        "What does the Down arrow do?",
+        "I put the channels to the left of the video and the guide below it. Having to press OK every time I changed channels felt like an extra step. So in the channel list, pressing an arrow switches channels right away. In the guide, it just moves the highlight.",
+        {
+          "src": "85dd8c",
+          "alt": "Channel list · VOLT 8",
+          "caption": "Unnumbered Highway is playing. What happens if I press Down on the remote?"
+        },
+        {
+          "src": "76b219",
+          "alt": "Switching to Kadr 9 HD",
+          "caption": "I press Down and Dune starts playing right away. No need to press OK."
+        },
+        "In the channel list",
+        "I press ↓ to switch from VOLT 8 to Kadr 9 HD. The picture cuts straight from Unnumbered Highway to Dune.",
+        {
+          "src": "ad3195",
+          "alt": "Moving to the guide",
+          "caption": "I press Right to move into the guide. The movie I’m watching is highlighted."
+        },
+        {
+          "src": "schedule",
+          "alt": "Up next",
+          "caption": "I press Down to highlight The X-Files at 21:40. Dune keeps playing."
+        },
+        "In the TV guide",
+        "I press Right to move into the guide, then ↓ to highlight The X-Files at 21:40. I’m still watching Dune."
+      ]
+    },
+    {
+      "layout": "pair",
+      "content": [
+        "Why I tested the guide\nfrom my couch",
+        "Sitting an arm’s length from my monitor, I could easily tell which show I’d selected. On a TV, the movie played behind a translucent panel. A cut to a different scene could make the title disappear into the background.\n\nSo I spent part of my workday on the couch. I adjusted the text and highlight colors, removed a few gradients, and tried sitting at different distances, with and without my glasses. Could I tell what would play if I pressed OK?",
+        {
+          "src": "8d2d57",
+          "alt": "Selecting the 18:00 episode",
+          "caption": "From the couch, could I tell which recording would play if I pressed OK?"
+        },
+        {
+          "src": "69959f",
+          "alt": "Watching a recording",
+          "caption": "I press OK to watch the episode I missed. The “Live” button takes me back to the movie."
+        },
+        "From live TV to a recording",
+        "Dune is on, but I’ve highlighted the episode of Squid Game that aired at 18:00. I press OK to watch the recording. The “Live” button takes me back to the movie."
+      ]
+    },
+    {
+      "layout": "discover",
+      "theme": "muted",
+      "content": [
+        "What if I missed\nthe start of a show?",
+        "In testing, viewers had trouble finding shows that had already aired. I looked at how other services handled recordings, but we couldn’t find a shorter way to get to them. After surveying viewers, we kept the navigation and added tips for first-time users.",
+        {
+          "src": "f78e97",
+          "alt": "Finding a recording on a phone",
+          "caption": "A tip on the first screen shows where to find recordings. The next screens show how to watch one in the same player."
+        },
+        "Recordings on mobile",
+        "On mobile, I put the guide below the player. A tip shows viewers where to look for the “Recording” label. I tap the title of the episode that aired at 18:00, and it starts playing in the same player.",
+        "On TV, the tip explains that the yellow button on the remote opens the full guide.",
+        {
+          "src": "6912f8",
+          "alt": "First time opening the app on a smart TV",
+          "caption": "A tip shows viewers how to open the full guide with the yellow button on the remote."
+        }
+      ]
+    },
+    {
+      "layout": "trailer",
+      "theme": "dark",
+      "content": [
+        "The trailer started while people were still reading",
+        "I suggested starting the trailer a few seconds after a viewer opened the movie page. In testing, viewers liked the way the image expanded to fill the screen. But some were still reading the synopsis when the trailer started, and the sudden sound startled others.\n\nWe kept the animation and turned off autoplay.",
+        "The trailer starts automatically",
+        {
+          "src": "a04d30",
+          "alt": "Trailer autoplay",
+          "caption": "In the first version, the trailer filled the screen automatically while some viewers were still reading."
+        },
+        "Viewers press the button on the right to play the trailer",
+        {
+          "src": "trailer-focus",
+          "alt": "Playing a trailer from the movie page",
+          "caption": "We kept the animation. Now the trailer only plays when the viewer presses the button on the right."
+        },
+        "I recreated these screens for my portfolio. The channel names, movie stills, and ratings are examples."
+      ]
+    },
+    {
+      "layout": "library",
+      "content": [
+        "One library\nfor six platforms",
+        "When we moved to Figma, I started building a shared component library. Phones and TVs share a color palette, but I set program titles in 14 px Roboto Medium on Android and 34 px Roboto Bold on smart TVs.",
+        {
+          "src": "0240e2",
+          "alt": "TV guide styles on two platforms",
+          "caption": "Turquoise marks what’s on now. On TV, a border shows which program the viewer has selected."
+        },
+        "What’s playing and what’s selected",
+        "I used turquoise for the program that’s on now. On TV, I added a border to show the selection. Move it to a different row and Dune stays turquoise."
+      ]
+    },
+    {
+      "layout": "translation",
+      "theme": "muted",
+      "content": [
+        "Will the button still fit\nin German?",
+        "I pulled translations from Lokalise straight into my designs to check whether all the buttons would still fit before development began.",
+        {
+          "src": "430619",
+          "alt": "“Watch” in Russian and German",
+          "caption": "The German button is 82 pixels wider. There’s still room for all the buttons in one row."
+        },
+        "Switching from Russian to German made the “Watch” button 82 px wider. All the buttons still fit in one row."
+      ]
+    }
+  ]
+}

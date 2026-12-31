@@ -1,0 +1,149 @@
+{
+  "cover": {
+    "breakAfter": 0,
+    "role": "Product designer",
+    "intro": [
+      "How can managers tell when two crews will be working at the same site?",
+      "I put each department’s schedule on a shared map and added safety scores to the crew list."
+    ],
+    "result": "The number of crews with low safety ratings fell by 89%.",
+    "images": [
+      {
+        "src": "1adab5",
+        "alt": "Work schedules on a map",
+        "caption": "With the schedule next to the map, managers can see when the two crews will be on site together."
+      },
+      {
+        "src": "d623de",
+        "alt": "Crews at well pad A‑01",
+        "caption": "On a phone, managers can check who else is working at the same site and when."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "brief",
+      "content": [
+        "Who else is working\nin this area?",
+        "Reports told managers what each department was working on. It was harder to tell when two departments planned to work at the same site.\n\nSay you’re about to dig on a site with a gas pipeline. Who else is working nearby? Who do you need to coordinate with before you start?",
+        "Why I proposed a map",
+        "The stakeholders had asked for another dashboard. I built an interactive map prototype and used a single site to show where and when two departments’ work would overlap.",
+        "What won people over",
+        "The prototype made it easy to spot crews that would be working near each other. Soon we were discussing whose contact information to include in a crew’s profile and how to show a monthly summary."
+      ]
+    },
+    {
+      "layout": "compare",
+      "theme": "muted",
+      "content": [
+        "Web",
+        "What belongs on the map?",
+        "Overview",
+        {
+          "src": "e82b58",
+          "crop": "overview",
+          "alt": "Overview of the area",
+          "caption": "I grouped nearby markers at this zoom level. The tooltip shows three crews from different departments."
+        },
+        "When you zoom out, nearby markers merge so they don’t overlap. Here, the tooltip shows three crews from different departments working in the area.",
+        "A closer look",
+        {
+          "src": "ac31a9",
+          "crop": "worksite",
+          "alt": "Work schedule by crew",
+          "caption": "Crew 3’s marker shows they’ll be lifting equipment until 14:00."
+        },
+        "Each crew has its own marker showing the task, its status, and the scheduled finish time. Crew 3, for example, is lifting equipment until 14:00."
+      ]
+    },
+    {
+      "layout": "flow",
+      "theme": "muted",
+      "content": [
+        "Android",
+        "Which crews will be on site together?",
+        {
+          "src": "346fce",
+          "alt": "All work in the area",
+          "caption": "There are three crews in the area. Which ones will be at the same well pad?"
+        },
+        "All work in the area",
+        "Crews 3 and 12 have started work. Crew 18 starts later at a different well pad in the same area.",
+        {
+          "src": "a9c04b",
+          "alt": "Filter by well pad",
+          "caption": "The filter shows the number of crews at each well pad. I select A‑01."
+        },
+        "Filter by well pad",
+        "The “Well pads” filter shows how many crews are at each site. Two are working at A‑01.",
+        {
+          "src": "d623de",
+          "alt": "Filtered view of A‑01",
+          "caption": "Only crews 3 and 12 are still on the map. They’ll both be on site from 09:00 to 12:00."
+        },
+        "Work at A‑01",
+        "The map and list now show only crews 3 and 12. They share the site from 09:00 to 12:00."
+      ]
+    },
+    {
+      "layout": "detail",
+      "content": [
+        "Crew profile",
+        "What managers need to know",
+        "I asked managers how they compare schedules. On the map, they want to see what each crew is doing and when.",
+        "To decide which crew to assign, they also need recent inspection results and a list of open findings. I added both to the crew profile.",
+        {
+          "src": "db7202",
+          "crop": "checks",
+          "alt": "Crew inspection results",
+          "caption": "The finding about the barriers is closed. The gas detector is still due for an accuracy check."
+        },
+        "The gas detector is overdue for an accuracy check, so that finding is still open. The crew has already resolved the issue with the barriers."
+      ]
+    },
+    {
+      "layout": "ranking",
+      "theme": "muted",
+      "content": [
+        "Why scores belong in the list",
+        "Users suggested putting each crew’s safety score in its profile. I liked the idea until I tried comparing crews.\n\nI’d open one profile, make a mental note of the score, and close it. By the time I opened the next one, I was already wondering what the first crew had scored. I moved the scores into the list, right next to the crew names.",
+        {
+          "src": "440175",
+          "alt": "Safety scores",
+          "caption": "I put scores in the list so managers could compare crews without opening each profile."
+        },
+        "Selecting Crew 3 in the list highlights its marker on the map. A tooltip next to the score explains the rating scale.",
+        {
+          "src": "score-92",
+          "alt": "Crew 3 · 92 points",
+          "caption": "This crew has a high safety score. The red marker flags a critical equipment fault."
+        },
+        {
+          "src": "score-87",
+          "alt": "Crew 5 · 87 points",
+          "caption": "Crew 5 has a lower score but the same equipment warning."
+        },
+        "A score of 92.\nWhy is the marker red?",
+        "Both markers are red because both crews have a critical equipment fault. The number in each circle is the crew’s safety score. Crew 3 scored 92 and Crew 5 scored 87."
+      ]
+    },
+    {
+      "layout": "metric",
+      "theme": "dark",
+      "content": [
+        "How scores affect crew selection",
+        "89%",
+        "fewer crews had low safety ratings",
+        "Managers started using safety scores to choose crews for complex jobs. They told us the list made it easier to compare crews. The crews keep an eye on their own scores, too."
+      ]
+    },
+    {
+      "layout": "lesson",
+      "content": [
+        "What I’d do differently",
+        "I’d talk to the mapping team first",
+        "By the time I found out we wouldn’t have access to the API, I’d already designed the map and shown it to stakeholders. The mapping team suggested adding our data to their existing map.\n\nWe were able to tailor the filters to managers’ needs. One thing we couldn’t do was show the total workload across all crews as soon as the map opened."
+      ]
+    }
+  ]
+}

@@ -1,583 +1,159 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<!-- Google Analytics 4 и Яндекс Метрика загружаются только после согласия.
-     em-analytics-v2: новое согласие включает Метрику с Вебвизором и картой кликов.
-     Старый выбор em-analytics относился только к GA4 и здесь не используется. -->
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
-  window.emAnalytics = {
-    id: 'G-QF1XHVLY6B',
-    loaded: false,
-    granted: false,
-    metrikaId: 113747202,
-    metrikaLoaded: false,
-    metrikaLoading: false,
-    metrikaActive: false,
-    metrikaPending: [],
-    sendMetrikaEvent: function (name, params) {
-      if (!this.granted || !this.metrikaActive) return;
-      var goals = [name];
-      if (name === 'scroll_depth' && [25, 50, 75, 90].indexOf(params.percent_scrolled) !== -1) {
-        goals.push('scroll_depth_' + params.percent_scrolled);
-      }
-      if (name === 'match_selection' && params.action === 'select') {
-        if (params.group === 'role') goals.push('match_role_select');
-        if (params.group === 'task') goals.push('match_task_select');
-      }
-      var self = this;
-      goals.forEach(function (goal) { ym(self.metrikaId, 'reachGoal', goal, params); });
-    },
-    startMetrika: function () {
-      if (!this.granted || !this.metrikaLoaded || this.metrikaActive) return;
-      this.metrikaActive = true;
-      ym(this.metrikaId, 'init', {
-        ssr: true, webvisor: true, clickmap: true, ecommerce: 'dataLayer',
-        referrer: document.referrer, url: location.href,
-        accurateTrackBounce: true, trackLinks: true
-      });
-      var self = this;
-      this.metrikaPending.splice(0).forEach(function (event) {
-        self.sendMetrikaEvent(event.name, event.params);
-      });
-    },
-    loadMetrika: function () {
-      if (this.metrikaLoaded) { this.startMetrika(); return; }
-      if (this.metrikaLoading) return;
-      this.metrikaLoading = true;
-      window.ym = window.ym || function () { (window.ym.a = window.ym.a || []).push(arguments); };
-      window.ym.l = window.ym.l || +new Date();
-      var self = this;
-      var script = document.createElement('script');
-      script.async = true;
-      script.src = 'https://mc.yandex.ru/metrika/tag.js?id=' + this.metrikaId;
-      // Инициализация после загрузки: отзыв согласия во время запроса не запустит счётчик.
-      script.onload = function () {
-        self.metrikaLoading = false;
-        self.metrikaLoaded = true;
-        self.startMetrika();
-      };
-      script.onerror = function () {
-        self.metrikaLoading = false;
-        self.metrikaPending.length = 0;
-        script.remove();
-      };
-      document.head.appendChild(script);
-    },
-    track: function (name, params) {
-      if (!this.granted) return false;
-      var eventParams = Object.assign({
-        page_path: location.pathname,
-        page_type: /\/cases\//.test(location.pathname) ? 'case' : /(?:\/|\/index\.html)$/.test(location.pathname) ? 'home' : 'other'
-      }, params);
-      var googleEnabled = !window['ga-disable-' + this.id];
-      if (googleEnabled) gtag('event', name, eventParams);
-      if (this.metrikaActive) this.sendMetrikaEvent(name, eventParams);
-      else if (this.metrikaLoading && this.metrikaPending.length < 100) {
-        // Only post-consent events may wait for the library; init must precede reachGoal.
-        this.metrikaPending.push({ name: name, params: eventParams });
-      }
-      return googleEnabled || this.metrikaActive || this.metrikaLoading;
-    },
-    grant: function () {
-      this.granted = true;
-      this.loadMetrika();
-      window['ga-disable-' + this.id] = false;
-      gtag('consent', 'update', { analytics_storage: 'granted' });
-      // Уже запущен на этой странице: без повторного config, чтобы не задвоить page_view
-      if (this.loaded) { document.dispatchEvent(new Event('em:consent')); return; }
-      this.loaded = true;
-      var s = document.createElement('script');
-      s.async = true;
-      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + this.id;
-      document.head.appendChild(s);
-      gtag('js', new Date());
-      gtag('config', this.id);
-      document.dispatchEvent(new Event('em:consent'));
-    },
-    // Отзыв: остановить обе системы и удалить их доступные сайту cookie.
-    revoke: function () {
-      this.granted = false;
-      this.metrikaPending.length = 0;
-      if (this.metrikaActive) {
-        ym(this.metrikaId, 'destruct');
-        this.metrikaActive = false;
-      }
-      window['ga-disable-' + this.id] = true;
-      gtag('consent', 'update', { analytics_storage: 'denied' });
-      document.dispatchEvent(new Event('em:consent'));
-      var parts = location.hostname.split('.');
-      document.cookie.split(';').forEach(function (c) {
-        var name = c.split('=')[0].trim();
-        if (!/^_ga($|_)|^_gid$|^_gat|^_ym_/.test(name)) return;
-        document.cookie = name + '=; Max-Age=0; path=/';
-        for (var i = 0; i < parts.length; i++) document.cookie = name + '=; Max-Age=0; path=/; domain=.' + parts.slice(i).join('.');
-      });
-    }
-  };
-  try { if (localStorage.getItem('em-analytics-v2') === 'granted') emAnalytics.grant(); } catch (e) {}
-</script>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>In Vino — кейс · Екатерина Метельская</title>
-<meta name="description" content="Собственная дизайн-система, на которой собрано это портфолио: многоуровневые токены, слоты и свойства компонентов.">
-<link rel="alternate" hreflang="ru" href="https://metelskaya.design/cases/in-vino.html">
-<link rel="alternate" hreflang="en" href="https://metelskaya.design/en/cases/in-vino.html">
-<link rel="alternate" hreflang="x-default" href="https://metelskaya.design/cases/in-vino.html">
-<meta property="og:type" content="article">
-<meta property="og:site_name" content="Екатерина Метельская">
-<meta property="og:locale" content="ru_RU">
-<meta property="og:title" content="In Vino — кейс · Екатерина Метельская">
-<meta property="og:description" content="Собственная дизайн-система, на которой собрано это портфолио: многоуровневые токены, слоты и свойства компонентов.">
-<meta property="og:url" content="https://metelskaya.design/cases/in-vino.html">
-<meta property="og:image" content="https://metelskaya.design/assets/og/invino.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="In Vino — кейс · Екатерина Метельская">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://metelskaya.design/assets/og/invino.png">
-<link rel="preload" href="../assets/fonts/IBMPlexSans-Regular-Cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/fonts/fonts.css?v=89807e13">
-<link rel="stylesheet" href="../css/styles.css?v=dd7d9861">
-<link rel="stylesheet" href="../css/case.css?v=ea09884f">
-<link rel="stylesheet" href="../css/case-v2.css?v=0807658e">
-<link rel="stylesheet" href="../css/kv.css?v=23683224">
-<link rel="stylesheet" href="../css/in-vino.css?v=39918697">
-<script>try{var s=localStorage.getItem('em-scheme');if(s&&s!=='default')document.documentElement.dataset.scheme=s}catch(e){}if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion')</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Дизайн‑система In Vino · Екатерина Метельская</title>
+  <meta name="description" content="Как я спроектировала дизайн-систему In Vino в Figma и собрала четыре колонки таблицы из одного компонента, сохранив связь с библиотекой.">
+  <link rel="canonical" href="https://metelskaya.design/cases/in-vino.html">
+  <link rel="alternate" hreflang="ru" href="https://metelskaya.design/cases/in-vino.html">
+  <link rel="alternate" hreflang="en" href="https://metelskaya.design/en/cases/in-vino.html">
+  <link rel="alternate" hreflang="x-default" href="https://metelskaya.design/cases/in-vino.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Екатерина Метельская">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="Дизайн‑система In Vino · Екатерина Метельская">
+  <meta property="og:description" content="Как я спроектировала дизайн-систему In Vino в Figma и собрала четыре колонки таблицы из одного компонента, сохранив связь с библиотекой.">
+  <meta property="og:url" content="https://metelskaya.design/cases/in-vino.html">
+  <meta property="og:image" content="https://metelskaya.design/assets/og/ru/in-vino.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Типографика, палитра и компоненты дизайн-системы In Vino.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Дизайн‑система In Vino · Екатерина Метельская">
+  <meta name="twitter:description" content="Как я спроектировала дизайн-систему In Vino в Figma и собрала четыре колонки таблицы из одного компонента, сохранив связь с библиотекой.">
+  <meta name="twitter:image" content="https://metelskaya.design/assets/og/ru/in-vino.png">
+  <meta name="twitter:image:alt" content="Типографика, палитра и компоненты дизайн-системы In Vino.">
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../styles/base.css">
+  <link rel="stylesheet" href="../styles/case.css">
+  <link rel="stylesheet" href="../styles/viewer.css">
+  <script defer src="../scripts/analytics.js"></script>
+  <script defer src="../scripts/consent.js"></script>
+  <script defer src="../scripts/site.js"></script>
+  <script defer src="../scripts/viewer.js"></script>
 </head>
-<body class="v2">
-
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-arrow-right" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"><path d="M3.33 8h9.34M8.67 4l4 4-4 4"/></symbol>
-  <symbol id="i-download" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.67v8M4.67 7.33 8 10.67l3.33-3.34M3.33 13.33h9.34"/></symbol>
-  <symbol id="i-telegram" viewBox="0 0 24 24" fill="currentColor"><path d="M21.94 4.3 18.7 19.6c-.24 1.07-.88 1.34-1.78.83l-4.93-3.63-2.38 2.29c-.26.26-.48.48-.99.48l.35-5.02 9.13-8.25c.4-.35-.09-.55-.61-.2L6.2 13.2l-4.86-1.52c-1.06-.33-1.08-1.06.22-1.57L20.55 2.8c.88-.32 1.65.2 1.39 1.5z"/></symbol>
-  <symbol id="i-arrow-left" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"><path d="M12.67 8H3.33M7.33 4l-4 4 4 4"/></symbol>
-  <symbol id="i-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4l4 4-4 4"/></symbol>
-  <symbol id="i-up" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10l4-4 4 4"/></symbol>
-  <symbol id="i-down" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></symbol>
-  <symbol id="i-back" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4L3 7l3 3"/><path d="M3 7h6.5a3.5 3.5 0 010 7H8"/></symbol>
-  <symbol id="i-epg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2 4l2.5 1.5L2 7"/><path d="M7 4h7M7 8h7M2 12h12"/></symbol>
-  <symbol id="i-full" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/></symbol>
-  <symbol id="i-heart" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M8 13.5S2 10 2 5.8A3 3 0 018 4.2a3 3 0 016 1.6C14 10 8 13.5 8 13.5z"/></symbol>
-  <symbol id="i-search" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></symbol>
-  <symbol id="i-user" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="5.5" r="3"/><path d="M2.5 14.5c.8-3 3-4.5 5.5-4.5s4.7 1.5 5.5 4.5"/></symbol>
-  <symbol id="i-home" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M2.5 7L8 2.5 13.5 7v6.5h-4v-4h-3v4h-4z"/></symbol>
-  <symbol id="i-tv" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="1.5" y="3" width="13" height="8.5" rx="1"/><path d="M5 14h6"/></symbol>
-  <symbol id="i-reel" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><circle cx="8" cy="5" r="1.2"/><circle cx="8" cy="11" r="1.2"/><circle cx="5" cy="8" r="1.2"/><circle cx="11" cy="8" r="1.2"/></symbol>
-  <symbol id="i-cam" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="1.5" y="5.5" width="9" height="7" rx="1"/><path d="M10.5 8l4-2v6l-4-2"/><circle cx="4" cy="3.5" r="1.5"/><circle cx="8" cy="3.5" r="1.5"/></symbol>
-  <symbol id="i-play" viewBox="0 0 16 16"><path d="M5 3.5v9l7.5-4.5z" fill="currentColor"/></symbol>
-  <symbol id="i-pause" viewBox="0 0 16 16"><path d="M4.5 3h2.5v10H4.5zM9 3h2.5v10H9z" fill="currentColor"/></symbol>
-  <symbol id="i-note" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M6 12V3.5l7-1.5V10.5"/><circle cx="4.5" cy="12" r="1.5"/><circle cx="11.5" cy="10.5" r="1.5"/></symbol>
-</svg>
-
-<header class="site-header">
-  <div class="wrap">
-    <a href="../index.html" class="logo" aria-label="На главную">ЕМ.</a>
-    <span class="status t-label">Открыта к предложениям</span>
-    <nav class="nav" aria-label="Разделы">
-      <a href="../index.html#about">Обо мне</a>
-      <a href="../index.html#work" aria-current="true">Избранные кейсы</a>
-      <a href="../index.html#process">Как я работаю</a>
-      <a href="../index.html#experience">Опыт</a>
-      <a href="../index.html#match">Сработаемся?</a>
-      <a href="../index.html#contacts">Контакты</a>
+<body id="top">
+  <a class="skip" href="#main">К содержанию</a>
+  <header class="header wrap">
+    <div class="identity">
+      <a class="brand" href="../index.html" aria-label="Е.М. — Екатерина Метельская, на главную">Е.М.</a>
+      <span class="availability">Открыта к предложениям</span>
+    </div>
+    <nav aria-label="Основная навигация">
+      <a href="../projects.html" aria-current="page">Проекты</a>
+      <a href="../about.html">Обо мне</a>
+      <a href="#contacts">Контакты</a>
     </nav>
-    <div class="header-right">
-      <div class="lang-switch" role="group" aria-label="Language / Язык"><span class="lang-switch-current" lang="ru" aria-current="true" title="Русский">RU</span><a href="../en/cases/in-vino.html" hreflang="en" lang="en" aria-label="English" title="English">EN</a></div>
-      <a class="btn btn--outline btn--sm" href="../assets/Metelskaya-Ekaterina-CV.pdf" download="Metelskaya-Ekaterina-CV.pdf" data-cv><svg><use href="#i-download"/></svg>CV</a>
-    </div>
-  </div>
-  <span class="read-progress" aria-hidden="true"></span>
-</header>
-
-<main>
-
-<!-- ============ Case hero ============ -->
-<section class="case-hero">
-  <div class="wrap">
-    <nav class="back crumbs" aria-label="Хлебные крошки">
-      <ol>
-        <li><a href="../projects.html">Все проекты</a></li>
-        <li><a href="../projects.html#own">Собственные инструменты</a></li>
-        <li><span aria-current="page">In Vino</span></li>
-      </ol>
-      <span class="badge badge--neutral">Design system · Figma</span>
-    </nav>
-
-    <div class="case-hero-grid">
-      <div class="case-hero-text">
-        <h1 class="t-display-md">In Vino — дизайн-⁠система</h1>
-        <p class="case-lead">Собственная библиотека компонентов, на которой собрано это портфолио: многоуровневые токены, слоты и свойства компонентов вместо лишних вариантов.</p>
-        <dl class="case-facts">
-          <div><dt class="t-label-mono">Роль</dt><dd>Автор дизайн-⁠системы</dd></div>
-          <div><dt class="t-label-mono">Формат</dt><dd>Личный проект в Figma; на нём собрано это портфолио</dd></div>
-        </dl>
-      </div>
-      <figure class="case-cover case-cover--art iv-cover">
-      <div class="cover cover-invino"><div class="cover-art"><div>
-  <div style="position:absolute;inset:0;overflow:hidden">
-    <div style="position:absolute;background:#450c19;inset:8.33% 7.14% 8.33% 64.29%;overflow:hidden;border-radius:10px">
-      <div style="position:absolute;inset:22.67% 28.33% 42.67% 28.33%">
-        <img alt="" style="position:absolute;display:block;inset:0;width:100%;height:100%" src="../assets/invino-logo.svg" />
-      </div>
-      <p style="position:absolute;font:600 18px/normal 'IBM Plex Serif',Georgia,serif;inset:65.33% 23.75% 19.33% 23.75%;font-size:18px;color:#fff;white-space:nowrap">
-        In Vino
-      </p>
-    </div>
-    <div style="position:absolute;background:#7d1f34;inset:13.33% 87.62% 73.33% 6.67%;border-radius:6px" ></div>
-    <div style="position:absolute;background:#7d1f34;inset:13.33% 80.48% 73.33% 13.81%;border-radius:6px" ></div>
-    <div style="position:absolute;background:#7d1f34;inset:13.33% 73.33% 73.33% 20.95%;border-radius:6px" ></div>
-    <div style="position:absolute;background:#d33a5d;inset:30% 87.62% 56.67% 6.67%;border-radius:6px" ></div>
-    <div style="position:absolute;background:#d33a5d;inset:30% 80.48% 56.67% 13.81%;border-radius:6px" ></div>
-    <div style="position:absolute;background:#d33a5d;inset:30% 73.33% 56.67% 20.95%;border-radius:6px" ></div>
-    <div style="position:absolute;background:#d33a5d;inset:13.33% 42.86% 70% 33.33%;border-radius:15px" ></div>
-    <div style="position:absolute;background:rgba(255,255,255,0.9);inset:20% 47.14% 76.67% 37.62%;border-radius:3px" ></div>
-    <div style="position:absolute;border-width:1.5px;border-color:#7d1f34;border-style:solid;inset:34.44% 42.86% 48.89% 33.33%;border-radius:15px" ></div>
-    <div style="position:absolute;background:#7d1f34;inset:41.11% 47.14% 55.56% 37.62%;border-radius:3px" ></div>
-    <div style="position:absolute;background:#d33a5d;inset:53.33% 82.86% 33.33% 6.67%;border-radius:12px" ></div>
-    <div style="position:absolute;inset:55% 83.57% 35% 12.14%">
-      <img alt="" style="position:absolute;display:block;inset:0;width:100%;height:100%" src="../assets/invino-ellipse.svg" />
-    </div>
-    <div style="position:absolute;background:#7d1f34;inset:54.44% 75.24% 34.44% 20%;border-radius:5px" ></div>
-    <div style="position:absolute;background:#7d1f34;inset:54.44% 59.52% 34.44% 26.67%;border-radius:10px" ></div>
-    <div style="position:absolute;background:#7d1f34;inset:58.89% 61.9% 38.89% 29.05%;border-radius:2px" ></div>
-    <div style="position:absolute;background:#fff;border-width:1px;border-color:#7d1f34;border-style:solid;inset:72.22% 42.86% 11.11% 6.67%;border-radius:8px" ></div>
-    <div style="position:absolute;background:#7d1f34;inset:79.44% 69.05% 18.33% 9.52%;border-radius:2px" ></div>
-    <div style="position:absolute;background:#d33a5d;inset:77.78% 90.12% 16.67% 9.52%;border-radius:1px" ></div>
-    <div style="position:absolute;background:#fff;border-width:1px;border-color:#d33a5d;border-style:solid;inset:54.44% 42.86% 34.44% 42.86%;border-radius:10px" ></div>
-    <div style="position:absolute;background:#d33a5d;inset:58.89% 45.71% 38.89% 45.71%;border-radius:2px" ></div>
-  </div>
-</div></div></div>
-    </figure>
-    </div>
-  </div>
-</section>
-
-<!-- ============ Body ============ -->
-<div class="wrap split case-body">
-  <nav class="toc" aria-label="Содержание кейса">
-    <p class="t-label-mono">Содержание</p>
-    <ol>
-      <li><a href="#about">О проекте</a></li>
-      <li><a href="#different">Что хотелось сделать иначе</a></li>
-      <li><a href="#tokens">Архитектура токенов</a></li>
-      <li><a href="#components">Архитектура компонентов</a></li>
-      <li><a href="#states">Работа с состояниями</a></li>
-      <li><a href="#visual">Визуальный язык</a></li>
-      <li><a href="#practice">Применение на практике</a></li>
-      <li><a href="#learnings">Итоги</a></li>
-    </ol>
-  </nav>
-
-  <article class="prose">
-    <section id="about">
-      <h2 class="t-heading-lg">О проекте</h2>
-      <p>За годы работы я успела познакомиться с разными дизайн-⁠системами: Consta, Ant Design, Tailwind, Carbon и Material Design. В каждой находила удачные решения, которые хотелось использовать, но ни одна полностью не отвечала моим представлениям об удобной библиотеке компонентов.</p>
-      <p>Так появилась идея собрать собственную дизайн-⁠систему. Я хотела создать инструмент, с которым мне самой будет комфортно работать и который смогу использовать в будущих проектах.</p>
-      <p>In Vino стала такой основой. На ней я собираю своё портфолио и планирую разрабатывать другие небольшие продукты. При этом продолжаю развивать саму систему, пересматривать отдельные решения и пробовать новые возможности Figma.</p>
-    </section>
-
-    <section id="different">
-      <h2 class="t-heading-lg">Что хотелось сделать иначе</h2>
-      <p>Работая с готовыми дизайн-⁠системами, я часто сталкивалась с ограничениями компонентов. Особенно это касалось таблиц и других элементов для отображения данных. Изменить содержимое ячейки или карточки, адаптировать её под конкретную задачу не всегда получалось без отсоединения экземпляра.</p>
-      <p>С другими компонентами возникали свои сложности. Где-⁠то было слишком много вариантов, в которых приходилось разбираться, а где-⁠то не хватало даже базовых состояний, например Hover.</p>
-      <p>В In Vino я постаралась найти баланс между гибкостью и удобством. Для настройки содержимого использовала слоты и свойства компонентов, а варианты оставила для действительно необходимых различий и состояний.</p>
-      <p>Отдельное внимание уделила токенам. Я хотела с самого начала выстроить систему переменных, чтобы управлять оформлением централизованно и не менять каждый компонент вручную.</p>
-    </section>
-
-    <section id="tokens">
-      <h2 class="t-heading-lg">Архитектура токенов</h2>
-      <p>Прежде чем приступить к созданию библиотеки, я подробно изучила возможности Figma Variables. Разбиралась в документации, смотрела примеры использования и сравнивала разные подходы к организации токенов.</p>
-      <p>В итоге остановилась на многоуровневой структуре. В её основе лежат примитивы с базовыми значениями цветов, размеров, типографики и других параметров. На них опираются семантические токены, разделённые по назначению.</p>
-      <p>Для визуального оформления предусмотрены светлая и тёмная темы. Плотность интерфейса можно переключать между Default, Compact и Comfortable. Отдельные коллекции отвечают за типографику, размеры, формы и движение.</p>
-      <p>На последнем уровне находятся токены компонентов. Они наследуют значения из семантического слоя и позволяют управлять оформлением отдельных элементов, не затрагивая всю систему.</p>
-      <figure class="fig fig--wide">
-        <div class="pg-controls" data-pg-controls>
-          <div class="pg-group"><span class="t-label-mono">Тема</span><div class="ap-seg" role="radiogroup" aria-label="Тема" data-mode="theme"><button type="button" role="radio" aria-checked="true" data-v="light">Light</button><button type="button" role="radio" aria-checked="false" data-v="dark">Dark</button></div></div>
-          <div class="pg-group"><span class="t-label-mono">Выразительность</span><div class="ap-seg" role="radiogroup" aria-label="Выразительность" data-mode="expr"><button type="button" role="radio" aria-checked="true" data-v="neutral">Neutral</button><button type="button" role="radio" aria-checked="false" data-v="vino">In Vino</button><button type="button" role="radio" aria-checked="false" data-v="signature">Signature</button></div></div>
-          <div class="pg-group"><span class="t-label-mono">Плотность</span><div class="ap-seg" role="radiogroup" aria-label="Плотность" data-mode="density"><button type="button" role="radio" aria-checked="false" data-v="compact">Compact</button><button type="button" role="radio" aria-checked="true" data-v="default">Default</button><button type="button" role="radio" aria-checked="false" data-v="comfortable">Comfortable</button></div></div>
-          <div class="pg-group"><span class="t-label-mono">Движение</span><div class="ap-seg" role="radiogroup" aria-label="Движение" data-mode="motion"><button type="button" role="radio" aria-checked="true" data-v="standard">Standard</button><button type="button" role="radio" aria-checked="false" data-v="reduced">Reduced</button></div></div>
-        </div>
-        <div class="pg" data-pg data-theme="light" data-expr="neutral" data-density="default" data-motion="standard">
-          <div class="pg-stage">
-            <article class="pg-card" data-token="card/bg">
-              <div class="pg-card-head">
-                <span class="pg-meta" data-token="meta">REQ-⁠102</span>
-                <span class="pg-tag" data-token="tag">На ревью</span>
-              </div>
-              <h3 class="pg-title" data-token="card/text">Вход через SSO</h3>
-              <p class="pg-text" data-token="card/text-secondary">Пользователь входит через корпоративный SSO; сессия завершается через 30 минут бездействия.</p>
-              <div class="pg-actions">
-                <button type="button" class="pg-btn pg-btn--primary" data-token="button/primary/bg">Утвердить</button>
-                <button type="button" class="pg-btn pg-btn--secondary" data-token="button/secondary/border">Комментировать</button>
-              </div>
-              <span class="pg-spec" aria-hidden="true"></span>
-            </article>
-            <div class="pg-snackbar" data-token="snackbar/bg"><span>3 переменные требуют внимания</span><b>Показать</b></div>
+    <div class="langs"><b aria-current="true">RU</b><a lang="en" hreflang="en" href="../en/cases/in-vino.html" aria-label="View in English">EN</a></div>
+    <a class="cv cv-pdf" href="../assets/cv.pdf" target="_blank" rel="noopener">Резюме <svg class="direction" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></svg></a>
+    <a class="cv cv-hh" href="https://novosibirsk.hh.ru/resume/f022f4cfff10b37b790039ed1f5a3039745752" target="_blank" rel="noopener">Резюме <svg class="direction" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></svg></a>
+  </header>
+  <main id="main"><article class="case-in-vino"><section class="band night cover"><div class="story"><a class="back text-link" href="../projects.html"><svg class="direction" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M2 12h20m-9-9 9 9-9 9"/></svg> Все проекты</a>
+      <div class="cover-grid">
+        <div class="cover-text">
+          <div class="cover-name">
+            <p>Автор дизайн‑системы</p><h1>Дизайн‑система
+In Vino</h1><ul class="tags" aria-label="Фильтры проектов"><li><a href="../projects.html?tag=In%20Vino" aria-label="Показать проекты с тегом #In Vino">#In Vino</a></li><li><a href="../projects.html?tag=%D0%94%D0%B8%D0%B7%D0%B0%D0%B9%D0%BD-%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0" aria-label="Показать проекты с тегом #Дизайн-система" data-alt-tag="Design%20system">#Дизайн-система</a></li><li><a href="../projects.html?tag=Figma" aria-label="Показать проекты с тегом #Figma">#Figma</a></li><li><a href="../projects.html?tag=%D0%9B%D0%B8%D1%87%D0%BD%D1%8B%D0%B9%20%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82" aria-label="Показать проекты с тегом #Личный проект" data-alt-tag="Personal%20project">#Личный проект</a></li></ul>
           </div>
-          <aside class="pg-inspector" aria-live="polite">
-            <p class="t-label-mono">Инспектор токенов</p>
-            <p class="pg-hint" data-touch="Нажмите на элемент">Наведите на элемент или нажмите на него</p>
-            <ol class="pg-chain" data-pg-chain></ol>
-            <dl class="pg-readout" data-pg-readout></dl>
-          </aside>
+          <div class="cover-copy"><p>Иногда мне нужно было всего лишь добавить аватарку рядом с именем. Ради этого приходилось отсоединять ячейку от компонента.</p><p>В In Vino я оставила в ячейке слот. Теперь аватарку можно добавить прямо в макете, сохранив связь с библиотекой.</p></div>
+          
         </div>
-        <p class="try t-code-sm" data-touch="Попробуйте: переключите режимы и нажмите на элементы карточки">Попробуйте: переключите режимы и наведите на элементы карточки</p>
-        <figcaption class="t-code-sm"><span>FIG. 1 — ОДИН КОМПОНЕНТ, ЧЕТЫРЕ ОСИ РЕЖИМОВ</span><span>значения из Variables</span></figcaption>
-      </figure>
-      <p>Архитектура остаётся гибкой. При необходимости я могу добавлять новые режимы, расширять существующие коллекции или пересматривать зависимости между ними.</p>
-    </section>
-
-    <section id="components">
-      <h2 class="t-heading-lg">Архитектура компонентов</h2>
-      <p>При создании библиотеки я старалась придерживаться композиционного подхода. Сначала собирала базовые элементы, а затем использовала их для построения более сложных компонентов.</p>
-      <p>Обычно структура ограничивается тремя уровнями вложенности. Это помогает повторно использовать элементы и упрощает работу с компонентами, когда нужно что-⁠то изменить.</p>
-      <dl class="iv-stats" data-inv-stats aria-label="Масштаб библиотеки"></dl>
-      <p>Для настройки содержимого использовала разные возможности Figma. Варианты и свойства позволяют управлять предусмотренными состояниями и параметрами компонентов. Там, где содержимое может меняться сильнее, использовала слоты.</p>
-      <p>Такой подход особенно пригодился в таблицах, карточках, меню и списках. Например, внутри ячейки таблицы можно заменить вложенный компонент или изменить состав содержимого, сохранив связь с библиотекой.</p>
-      <figure class="fig">
-        <div class="sl-wrap" data-slots>
-          <div class="sl-side">
-            <p class="t-label-mono">Вставить в слот</p>
-            <div class="sl-target ap-seg" role="radiogroup" aria-label="Слот" data-sl-target>
-              <button type="button" role="radio" aria-checked="false" data-v="header">Header</button>
-              <button type="button" role="radio" aria-checked="true" data-v="content">Content</button>
-              <button type="button" role="radio" aria-checked="false" data-v="footer">Footer</button>
-            </div>
-            <div class="sl-palette" data-sl-palette></div>
-            <p class="t-label-mono">Свойства</p>
-            <label class="iv-check"><input type="checkbox" checked data-sl-show="header"> Show header</label>
-            <label class="iv-check"><input type="checkbox" checked data-sl-show="footer"> Show footer</label>
-            <div class="sl-prop"><span class="t-label-mono">Surface</span><div class="ap-seg" role="radiogroup" aria-label="Surface" data-sl-surface><button type="button" role="radio" aria-checked="true" data-v="outlined">Outlined</button><button type="button" role="radio" aria-checked="false" data-v="elevated">Elevated</button><button type="button" role="radio" aria-checked="false" data-v="subtle">Subtle</button></div></div>
-            <div class="sl-prop"><span class="t-label-mono">State</span><div class="ap-seg" role="radiogroup" aria-label="State" data-sl-state><button type="button" role="radio" aria-checked="true" data-v="default">Default</button><button type="button" role="radio" aria-checked="false" data-v="selected">Selected</button><button type="button" role="radio" aria-checked="false" data-v="loading">Loading</button></div></div>
-          </div>
-          <div class="sl-canvas">
-            <article class="sl-card" data-sl-card data-surface="outlined" data-state="default">
-              <div class="sl-slot" data-slot="header"><span class="sl-label">Header</span><div class="sl-items"></div></div>
-              <div class="sl-slot" data-slot="content"><span class="sl-label">Content</span><div class="sl-items"></div></div>
-              <div class="sl-slot" data-slot="footer"><span class="sl-label">Footer</span><div class="sl-items"></div></div>
-            </article>
-            <p class="sl-readout t-code-sm" data-sl-readout></p>
-          </div>
-        </div>
-        <p class="try t-code-sm">Попробуйте: добавьте блоки в слот и смените Surface — содержимое сохранится</p>
-        <figcaption class="t-code-sm"><span>FIG. 2 — CARD: HEADER, CONTENT, FOOTER</span><span>поведение как в библиотеке</span></figcaption>
-      </figure>
-      <figure class="fig">
-        <div class="dt-wrap" data-dt>
-          <div class="dt-side">
-            <p class="t-label-mono">Слот Content в ячейке</p>
-            <p class="dt-picked t-code-sm" data-dt-picked></p>
-            <div class="sl-palette" data-dt-palette></div>
-            <label class="iv-check"><input type="checkbox" data-dt-col> Заменить во всей колонке</label>
-          </div>
-          <div class="dt-side dt-comp">
-            <p class="t-label-mono">Композиция</p>
-            <ol class="dt-tree" data-dt-tree aria-live="polite"></ol>
-          </div>
-          <div class="sl-canvas dt-canvas">
-            <div class="dt-scroll"><table class="dt-table" data-dt-table aria-label="Data Table"></table></div>
-            <p class="sl-readout t-code-sm" data-dt-readout></p>
-          </div>
-        </div>
-        <p class="try t-code-sm">Попробуйте: выберите ячейку и поменяйте её содержимое — таблица остаётся экземпляром библиотеки</p>
-        <figcaption class="t-code-sm"><span>FIG. 3 — DATA TABLE: СЛОТ В ЯЧЕЙКЕ</span><span>Data Table → Table Row → Table Cell · три уровня вложенности</span></figcaption>
-      </figure>
-      <figure class="fig">
-        <div class="ag" data-ag>
-          <div class="ag-controls">
-            <div class="ag-count"><button type="button" class="ag-step" data-ag-step="-1" aria-label="Убрать участника">−</button><output data-ag-out>6</output><button type="button" class="ag-step" data-ag-step="1" aria-label="Добавить участника">+</button><span class="t-label-mono">участников</span></div>
-            <div class="sl-prop"><span class="t-label-mono">Size</span><div class="ap-seg" role="radiogroup" aria-label="Size" data-ag-size><button type="button" role="radio" aria-checked="false" data-v="24">24</button><button type="button" role="radio" aria-checked="true" data-v="32">32</button><button type="button" role="radio" aria-checked="false" data-v="40">40</button></div></div>
-            <label class="iv-check"><input type="checkbox" checked data-ag-overflow> Show overflow</label>
-          </div>
-          <div class="ag-stage"><div class="ag-group" data-ag-group></div><p class="t-code-sm ag-note" data-ag-note></p></div>
-        </div>
-        <p class="try t-code-sm">Попробуйте: добавьте участников и смените Size — лишние уйдут в счётчик «+N»</p>
-        <figcaption class="t-code-sm"><span>FIG. 4 — AVATAR GROUP: СЛОТ ITEMS</span><span>3 варианта размера вместо варианта на каждое число</span></figcaption>
-      </figure>
-      <figure class="fig">
-        <div class="bp" data-bp>
-          <div class="bp-stage"><div class="bp-preview" data-bp-preview></div><p class="bp-name t-code-sm" data-bp-name></p></div>
-          <div class="bp-panel" data-bp-panel aria-label="Свойства Button"></div>
-        </div>
-        <p class="try t-code-sm">Попробуйте: поменяйте свойства на панели — она устроена как панель инстанса в Figma</p>
-        <figcaption class="t-code-sm"><span>FIG. 5 — BUTTON · 390 ВАРИАНТОВ</span><span>свойства из библиотеки</span></figcaption>
-      </figure>
-    </section>
-
-    <section id="states">
-      <h2 class="t-heading-lg">Работа с состояниями</h2>
-      <p>Для интерактивных компонентов я определила базовый набор состояний. Но по мере использования библиотеки обнаруживались сценарии, которые изначально не учла.</p>
-      <p>Например, у карточки в состоянии Active тоже должен быть Hover. Это стало заметно уже во время работы с компонентами, поэтому набор состояний пришлось дополнить.</p>
-      <figure class="fig">
-        <div class="iv-states">
-          <div class="iv-state-col">
-            <article class="iv-scard is-active"><span class="iv-scard-meta">REQ-⁠102</span><b>Вход через SSO</b><span class="iv-scard-text">Сессия завершается через 30 минут бездействия</span></article>
-            <code class="t-code-sm">State=Active</code>
-          </div>
-          <div class="iv-state-col">
-            <article class="iv-scard is-active is-hover"><span class="iv-scard-meta">REQ-⁠102</span><b>Вход через SSO</b><span class="iv-scard-text">Сессия завершается через 30 минут бездействия</span></article>
-            <code class="t-code-sm">State=Active + Hover</code>
-          </div>
-        </div>
-        <figcaption class="t-code-sm"><span>FIG. 6 — СОСТОЯНИЕ, КОТОРОЕ ПРИШЛОСЬ ДОБАВИТЬ</span><span>схема · у активной карточки тоже есть отклик на наведение</span></figcaption>
-      </figure>
-      <figure class="fig">
-        <div class="iv-shot iv-matrix">
-          <ol class="iv-matrix-cols iv-matrix-cols--card" aria-hidden="true"><li>Default</li><li>Hover</li><li>Focus</li><li>Selected</li><li>Disabled</li><li>Loading</li></ol>
-          <div class="iv-matrix-body">
-            <ol class="iv-matrix-rows iv-matrix-rows--card" aria-hidden="true"><li>Outlined</li><li>Elevated</li><li>Subtle</li></ol>
-            <img src="../assets/in-vino/card-variants.png" width="2160" height="779" loading="lazy" decoding="async" alt="Компонент Card в библиотеке Figma: поверхности Outlined, Elevated и Subtle в состояниях Default, Hover, Focus, Selected, Disabled и Loading">
-          </div>
-        </div>
-        <figcaption class="t-code-sm"><span>FIG. 7 — CARD В БИБЛИОТЕКЕ</span><span>18 вариантов: 3 Surface × 6 State · Figma</span></figcaption>
-      </figure>
-      <p>Сейчас я сама использую In Vino и постепенно дорабатываю её под возникающие задачи. В дальнейшем планирую открыть библиотеку для других дизайнеров и собирать обратную связь.</p>
-    </section>
-
-    <section id="visual">
-      <h2 class="t-heading-lg">Визуальный язык</h2>
-      <p>Больше всего времени при работе над визуальным языком In Vino занял подбор цветовой палитры. В течение нескольких месяцев я экспериментировала с оттенками и их сочетаниями, стараясь найти гармоничную палитру, которая будет хорошо восприниматься на разных экранах.</p>
-      <p>При этом основной акцент не должен был конкурировать с цветами состояний. Поэтому я остановилась на фиолетовом, который хорошо сочетается с остальной палитрой и не смешивается визуально с цветами успеха, предупреждения и ошибки.</p>
-      <figure class="fig">
-        <div class="iv-palette" data-iv-palette data-surface="light">
-          <div class="iv-palette-head">
-            <p class="t-label-mono">Палитра интерфейса · 8 семейств из .Primitives</p>
-            <div class="ap-seg" role="radiogroup" aria-label="Поверхность" data-iv-surface><button type="button" role="radio" aria-checked="true" data-v="light">Light</button><button type="button" role="radio" aria-checked="false" data-v="dark">Dark</button></div>
-          </div>
-          <div class="iv-ramps" data-iv-ramps></div>
-        </div>
-        <div class="iv-shot iv-matrix iv-matrix--status">
-          <ol class="iv-matrix-cols iv-matrix-cols--status" aria-hidden="true"><li>Neutral</li><li>Brand</li><li>Info</li><li>Success</li><li>Warning</li><li>Error</li></ol>
-          <div class="iv-matrix-body">
-            <ol class="iv-matrix-rows iv-matrix-rows--status" aria-hidden="true"><li>Filled</li><li>Subtle</li><li>Outlined</li></ol>
-            <img src="../assets/in-vino/status-label.png" width="840" height="476" loading="lazy" decoding="async" alt="Компонент Status Label в Figma: варианты Filled, Subtle и Outlined в тонах Neutral, Brand, Info, Success, Warning и Error, по три размера">
-          </div>
-        </div>
-        <p class="try t-code-sm">Попробуйте: переключите поверхность Light / Dark</p>
-        <figcaption class="t-code-sm"><span>FIG. 8 — ЦВЕТ</span><span>значения из Figma · фиолетовый Brand рядом с Success, Warning и Error в Status Label</span></figcaption>
-      </figure>
-      <p>К отступам и скруглениям подошла более прагматично, опираясь на распространённые стандарты проектирования интерфейсов. С типографикой определилась быстрее. Основой стали IBM Plex Sans и IBM Plex Mono.</p>
-      <figure class="fig">
-        <div class="iv-shot iv-typescale" data-iv-type></div>
-        <figcaption class="t-code-sm"><span>FIG. 9 — ТИПОГРАФИКА</span><span>17 текстовых стилей · размер / межстрочный · привязаны к Semantic Typography</span></figcaption>
-      </figure>
-      <figure class="fig">
-        <div class="iv-shot iv-forms">
-          <p class="t-label-mono">Скругления · radius</p>
-          <ol class="iv-radii">
-            <li style="--r:0"><i></i><b>none</b><span>0 · таблицы, разделители</span></li>
-            <li style="--r:2px"><i></i><b>xs</b><span>2 · бейджи, код</span></li>
-            <li style="--r:4px"><i></i><b>sm</b><span>4 · поля, малые кнопки</span></li>
-            <li style="--r:8px"><i></i><b>md</b><span>8 · карточки, панели, кнопки</span></li>
-            <li style="--r:12px"><i></i><b>lg</b><span>12 · модальные окна</span></li>
-            <li style="--r:16px"><i></i><b>xl</b><span>16 · выдвижные панели</span></li>
-            <li style="--r:20px"><i></i><b>2xl</b><span>20 · акцентные блоки</span></li>
-            <li style="--r:24px"><i></i><b>3xl</b><span>24 · маркетинговые блоки</span></li>
-            <li style="--r:999px"><i></i><b>full</b><span>999 · пилюли, аватары</span></li>
-          </ol>
-          <p class="t-label-mono">Тени · shadow, тонированы vino-⁠950</p>
-          <ol class="iv-shadows">
-            <li class="s-none"><i></i><b>none</b><span>строки таблиц</span></li>
-            <li class="s-xs"><i></i><b>xs</b><span>лёгкий подъём</span></li>
-            <li class="s-sm"><i></i><b>sm</b><span>карточка, панель</span></li>
-            <li class="s-md"><i></i><b>md</b><span>меню, подсказка</span></li>
-            <li class="s-lg"><i></i><b>lg</b><span>модальное окно</span></li>
-            <li class="s-xl"><i></i><b>xl</b><span>командная палитра</span></li>
-          </ol>
-        </div>
-        <figcaption class="t-code-sm"><span>FIG. 10 — ФОРМЫ</span><span>значения из Semantic Shape · чаще всего sm и md</span></figcaption>
-      </figure>
-      <p>В итоге получился набор визуальных правил, который я могу использовать как отправную точку для новых интерфейсов.</p>
-    </section>
-
-    <section id="practice">
-      <h2 class="t-heading-lg">Применение на практике</h2>
-      <p>Первым проектом на основе In Vino стало моё собственное портфолио. Я использую библиотеку для проектирования интерфейса сайта и одновременно проверяю, насколько удобно работать с её компонентами в реальных макетах.</p>
-      <figure class="fig">
-        <div class="iv-pair">
-          <p class="t-label-mono">В библиотеке · Media Card</p>
-          <div class="iv-shot"><img src="../assets/in-vino/media-card.png" width="1808" height="541" loading="lazy" decoding="async" alt="Компонент Media Card в Figma: изображение, категория и тег, заголовок, описание, автор и ссылка «Посмотреть» в пяти вариантах"></div>
-          <p class="t-label-mono">На сайте · карточки кейсов</p>
-          <div class="iv-shot"><img src="../assets/in-vino/site-case-cards.png" width="2080" height="808" loading="lazy" decoding="async" alt="Карточки кейсов на главной странице портфолио: SWEET.TV, In Vino и Re:Instance со статусом «Ещё в работе»"></div>
-        </div>
-        <figcaption class="t-code-sm"><span>FIG. 11 — КОМПОНЕНТ И ЕГО ПРИМЕНЕНИЕ</span><span>та же структура: обложка, теги, заголовок, описание, действие</span></figcaption>
-      </figure>
-      <p>В процессе появляются новые задачи, которые помогают находить ограничения существующих решений и постепенно дорабатывать систему.</p>
-      <p>В дальнейшем планирую использовать In Vino и в других собственных проектах, в том числе при разработке интерфейсов плагинов для Figma.</p>
-      <figure class="fig fig--wide">
-        <div class="iv-shot iv-shot--screen"><img src="../assets/in-vino/portfolio-home.webp" width="2000" height="1019" loading="lazy" decoding="async" alt="Первый экран портфолио: имя и роль, схема «Human-computer interaction unit» с фотографией и подписями, панели Inspector и Behaviour"></div>
-        <figcaption class="t-code-sm"><span>FIG. 12 — ПОРТФОЛИО НА IN VINO</span><span>первый экран сайта · тема Default</span></figcaption>
-      </figure>
-    </section>
-
-    <section id="learnings" class="finale">
-      <h2 class="t-heading-lg">Итоги и дальнейшее развитие</h2>
-      <p>In Vino продолжает развиваться вместе с проектами, для которых я её создаю. Сейчас я сама выступаю основным пользователем библиотеки, поэтому могу проверять решения в работе и постепенно улучшать то, что оказалось неудобным.</p>
-      <p>В дальнейшем хочу открыть систему для других дизайнеров и собирать обратную связь. Мне интересно посмотреть, насколько понятной и удобной она окажется за пределами моих собственных сценариев.</p>
-    </section>
-    <span data-content-end aria-hidden="true" style="display:block;height:1px"></span>
-    <a class="next-link" href="production-control.html">
-      <span class="t-label-mono">Следующий кейс</span>
-      <span class="next-link-title">Система производственного контроля</span>
-      <svg><use href="#i-arrow-right"/></svg>
-    </a>
-  </article>
-</div>
-
-<section class="case-cta is-dark" id="contact">
-  <div class="wrap">
-    <div class="case-cta-text">
-      <h2 class="t-heading-lg">Кажется, нам по пути?</h2>
-      <p class="case-cta-lead t-body-lg">Буду рада поработать вместе. Открыта к предложениям и интересным продуктовым задачам.</p>
-      <p class="case-cta-where t-label-mono">Новосибирск · UTC+3–UTC+7 · Удалённо или гибрид</p>
-    </div>
-    <div class="case-cta-actions">
-      <a class="btn btn--primary" href="https://t.me/ekaterina_metelskaya" target="_blank" rel="noopener"><svg><use href="#i-telegram"/></svg>Написать в Telegram</a>
-      <a class="btn btn--outline" href="../assets/Metelskaya-Ekaterina-CV.pdf" download="Metelskaya-Ekaterina-CV.pdf" data-cv><svg><use href="#i-download"/></svg>Скачать CV</a>
-      <a class="case-cta-mail t-title" href="mailto:metelskaya.ek@gmail.com">metelskaya.ek@gmail.com</a>
-    </div>
-  </div>
-</section>
-
-</main>
-
-
-<div class="is-dark">
-  <footer class="site-footer">
+        <div class="cover-images in-vino count-1"><a class="screen  " href="../assets/media/21e07b.png" data-caption="Внизу я собрала строку таблицы из компонентов, которые показаны над ней." aria-label="Увеличить — Библиотека In Vino" aria-haspopup="dialog">
+      <img src="../assets/media/21e07b.png" alt="Библиотека In Vino" width="1400" height="757" srcset="../assets/previews/media-21e07b-480.webp 480w, ../assets/previews/media-21e07b-800.webp 800w, ../assets/previews/media-21e07b-1400.webp 1400w" sizes="(max-width: 735px) 92vw, min(56vw, 808px)" fetchpriority="high" decoding="async">
+    </a></div>
+      </div></div></section><section class="band wide"><div class="story"><div class="columns"><h2 class="medium">Один компонент на четыре колонки</h2><div class="prose"><div class="paragraphs"><p>В одной строке таблицы у меня название задачи, статус, прогресс и имя исполнителя с аватаркой. Сколько разных ячеек мне для этого понадобится?</p><p>В итоге я обошлась одной. Задала отступы и выравнивание, а внутри оставила слот для текста, статуса или другого компонента.</p></div></div></div><a class="screen  " href="../assets/media/1e4720.png" data-caption="У названия задачи, статуса, прогресса и имени с аватаркой один и тот же компонент ячейки." aria-label="Увеличить — Четыре колонки таблицы" aria-haspopup="dialog">
+      <img src="../assets/media/1e4720.png" alt="Четыре колонки таблицы" width="2592" height="1639" srcset="../assets/previews/media-1e4720-480.webp 480w, ../assets/previews/media-1e4720-800.webp 800w, ../assets/previews/media-1e4720-2592.webp 2592w" sizes="auto, min(92vw, 1360px)" loading="lazy" decoding="async">
+    </a></div></section>
+<section class="band compare muted"><div class="story"><div class="stack"><p class="label">Компоненты</p><h2>Что можно менять в экземпляре</h2></div><div class="columns"><div class="stack"><p class="label">Слот внутри ячейки</p><a class="screen  " href="../assets/media/c705eb.png" data-caption="Я заменила текст на два тега. Отступы и связь с библиотекой сохранились." aria-label="Увеличить — Слот внутри ячейки" aria-haspopup="dialog">
+      <img src="../assets/media/c705eb.png" alt="Слот внутри ячейки" width="1256" height="707" srcset="../assets/previews/media-c705eb-480.webp 480w, ../assets/previews/media-c705eb-1256.webp 1256w" sizes="auto, min(92vw, 1360px)" loading="lazy" decoding="async">
+    </a><p class="small">Если завтра понадобятся ещё и теги, я поставлю их в тот же слот. Таблица останется связана с библиотекой.</p></div><div class="stack"><p class="label">Группа аватарок</p><a class="screen  " href="../assets/media/bbbccc.png" data-caption="У группы три размера. Если все участники не помещаются, рядом появляется счётчик." aria-label="Увеличить — Группа аватарок" aria-haspopup="dialog">
+      <img src="../assets/media/bbbccc.png" alt="Группа аватарок" width="1256" height="707" srcset="../assets/previews/media-bbbccc-480.webp 480w, ../assets/previews/media-bbbccc-800.webp 800w, ../assets/previews/media-bbbccc-1256.webp 1256w" sizes="auto, min(92vw, 1360px)" loading="lazy" decoding="async">
+    </a><p class="small">В группе аватарок я задала три размера. Участников добавляю прямо в макете. Если все не помещаются, появляется счётчик.</p></div></div></div></section>
+<section class="band state night"><div class="story"><div class="state-head"><h2>А если карточка уже выбрана?</h2><p class="label">Состояния</p></div><a class="screen  " href="../assets/media/445db8.png" data-caption="В третьем варианте видно, на какую карточку наведён курсор. Рамка выбора осталась на месте." aria-label="Увеличить — Наведение на выбранную карточку" aria-haspopup="dialog">
+      <img src="../assets/media/445db8.png" alt="Наведение на выбранную карточку" width="2592" height="1134" srcset="../assets/previews/media-445db8-480.webp 480w, ../assets/previews/media-445db8-800.webp 800w, ../assets/previews/media-445db8-1280.webp 1280w, ../assets/previews/media-445db8-2592.webp 2592w" sizes="auto, min(92vw, 1360px)" loading="lazy" decoding="async">
+    </a><div class="stack"><p class="label">Выбранная карточка</p><div class="paragraphs"><p>Я предусмотрела два состояния карточки — выбор и наведение. Когда начала собирать экраны, заметила, что курсор можно навести и на выбранную карточку.</p><p>Переключаю Active на Hover — пропадает выделение. Оставляю Active — не видно наведения. Так у карточки появился третий вариант — Active + Hover.</p></div></div></div></section>
+<section class="band detail"><div class="story"><div class="split"><div class="stack"><p class="label">Переменные</p><h2>Как поменять фон только у карточек</h2><p>Допустим, я хочу сделать фон карточек чуть светлее. Меняю цвет в палитре, и вместе с карточками светлеет меню. А с меню всё было в порядке.</p></div><div class="stack"><a class="screen  " href="../assets/media/eaacf1.png" data-caption="У карточки свой токен фона. Теперь я могу сделать её светлее, сохранив цвет меню." aria-label="Увеличить — Фон карточки" aria-haspopup="dialog">
+      <img src="../assets/media/eaacf1.png" alt="Фон карточки" width="1685" height="738" srcset="../assets/previews/media-eaacf1-480.webp 480w, ../assets/previews/media-eaacf1-1685.webp 1685w" sizes="auto, min(92vw, 1360px)" loading="lazy" decoding="async">
+    </a><p class="small">Я разделила переменные на три уровня. В палитре хранится сам цвет. Семантический токен задаёт его назначение, например фон поверхности. У карточки есть свой токен фона. Меняю его, и меню остаётся прежним.</p></div></div></div></section>
+<section class="band compare muted"><div class="story"><div class="stack"><p class="label">Настройки библиотеки</p><h2>Тема и плотность</h2></div><div class="columns"><div class="stack"><p class="label">Светлая тема</p><a class="screen  " href="../assets/media/de5257.png" data-caption="Я разделила настройки темы и плотности. Расстояние между строками задаёт плотность." aria-label="Увеличить — Таблица в светлой теме" aria-haspopup="dialog">
+      <img src="../assets/media/de5257.png" alt="Таблица в светлой теме" width="1873" height="1054" srcset="../assets/previews/media-de5257-480.webp 480w, ../assets/previews/media-de5257-800.webp 800w, ../assets/previews/media-de5257-1873.webp 1873w" sizes="auto, min(92vw, 1360px)" loading="lazy" decoding="async">
+    </a><p class="small">Тему и плотность я настроила отдельно. Плотность задаёт расстояния между элементами.</p></div><div class="stack"><p class="label">Тёмная тема</p><a class="screen  " href="../assets/media/b69af5.png" data-caption="Я переключила тему. Цвета изменились, а расстояние между строками осталось прежним." aria-label="Увеличить — Та же таблица в тёмной теме" aria-haspopup="dialog">
+      <img src="../assets/media/b69af5.png" alt="Та же таблица в тёмной теме" width="1873" height="1054" srcset="../assets/previews/media-b69af5-480.webp 480w, ../assets/previews/media-b69af5-800.webp 800w, ../assets/previews/media-b69af5-1873.webp 1873w" sizes="auto, min(92vw, 1360px)" loading="lazy" decoding="async">
+    </a><p class="small">При переходе на тёмную тему расстояние между строками таблицы сохраняется.</p></div></div></div></section>
+<section class="band figure muted"><div class="story"><div class="stack"><p class="label">Пример применения</p><h2>Кредитный калькулятор</h2></div><a class="screen  " href="../assets/media/79279e.png" data-caption="На компьютере ежемесячный платёж виден справа от параметров кредита, на телефоне — над ними." aria-label="Увеличить — Кредитный калькулятор" aria-haspopup="dialog">
+      <img src="../assets/media/79279e.png" alt="Кредитный калькулятор" width="2592" height="1620" srcset="../assets/previews/media-79279e-480.webp 480w, ../assets/previews/media-79279e-800.webp 800w, ../assets/previews/media-79279e-1280.webp 1280w, ../assets/previews/media-79279e-2160.webp 2160w, ../assets/previews/media-79279e-2592.webp 2592w" sizes="auto, min(92vw, 1360px)" loading="lazy" decoding="async">
+    </a><p class="small">В веб-версии сумма ежемесячного платежа видна справа от параметров кредита. На телефоне она остаётся над ними.</p></div></section>
+<section class="band wide"><div class="story"><div class="columns"><h2 class="medium">Почему я ставлю карточки рядом</h2><div class="prose"><div class="paragraphs"><p>Для примера я собрала в Figma две карточки на основе Media Card. Взяла обложки, теги и описания SWEET.TV и In Vino.</p><p>Когда смотришь на одну карточку, лишнюю строку в описании легко пропустить. Ставлю обе рядом и сразу вижу, остались ли ссылки на одном уровне.</p></div></div></div><a class="screen  " href="../assets/media/e427fc.png" data-caption="У первого описания на строку больше. Остались ли ссылки на одном уровне?" aria-label="Увеличить — Две карточки на основе Media Card" aria-haspopup="dialog">
+      <img src="../assets/media/e427fc.png" alt="Две карточки на основе Media Card" width="2112" height="1335" srcset="../assets/previews/media-e427fc-480.webp 480w, ../assets/previews/media-e427fc-800.webp 800w, ../assets/previews/media-e427fc-1280.webp 1280w, ../assets/previews/media-e427fc-2112.webp 2112w" sizes="auto, min(92vw, 1360px)" loading="lazy" decoding="async">
+    </a></div></section></article><button class="back-to-top" type="button" aria-label="Вернуться наверх" hidden><svg class="direction" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 23V2M3 11l9-9 9 9"/></svg></button><nav class="story case-nav" aria-label="Навигация по проектам">
+      <div><ul class="tags" aria-label="Фильтры проектов"><li><a href="../projects.html?tag=In%20Vino" aria-label="Показать проекты с тегом #In Vino">#In Vino</a></li><li><a href="../projects.html?tag=%D0%94%D0%B8%D0%B7%D0%B0%D0%B9%D0%BD-%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0" aria-label="Показать проекты с тегом #Дизайн-система" data-alt-tag="Design%20system">#Дизайн-система</a></li><li><a href="../projects.html?tag=Figma" aria-label="Показать проекты с тегом #Figma">#Figma</a></li><li><a href="../projects.html?tag=%D0%9B%D0%B8%D1%87%D0%BD%D1%8B%D0%B9%20%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82" aria-label="Показать проекты с тегом #Личный проект" data-alt-tag="Personal%20project">#Личный проект</a></li></ul><a class="back text-link" href="../projects.html"><svg class="direction" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M2 12h20m-9-9 9 9-9 9"/></svg> Все проекты</a></div>
+      <a class="next text-link" href="../cases/dispatch.html"><span>Следующий кейс</span>
+        <strong>Один автокран
+на две бригады</strong><svg class="direction" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M2 12h20m-9-9 9 9-9 9"/></svg>
+      </a>
+    </nav></main>
+  <footer class="footer night" id="contacts">
     <div class="wrap">
-      <div class="footer-left">
-        <a class="logo" href="../index.html">ЕМ.</a>
-        <span class="t-body-sm">© 2026 Екатерина Метельская</span>
-        <span class="footer-legal t-body-sm"><a href="../privacy.html">Политика конфиденциальности</a><button type="button" data-consent-open>Настройки конфиденциальности</button></span>
+      <div class="contact">
+        <div class="signoff">
+          <h2>Обсудим?</h2>
+          <a class="mail" href="mailto:metelskaya.ek@gmail.com"><span>metelskaya.ek<wbr>@gmail.com</span><svg class="direction" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></svg></a>
+        </div>
+        <ul class="social"><li><a href="https://t.me/ekaterina_metelskaya" target="_blank" rel="noopener">Telegram <svg class="direction" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></svg></a></li><li><a href="https://www.linkedin.com/in/ekaterina-metelskaya" target="_blank" rel="noopener">LinkedIn <svg class="direction" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></svg></a></li><li><a href="https://novosibirsk.hh.ru/resume/f022f4cfff10b37b790039ed1f5a3039745752" target="_blank" rel="noopener">hh.ru <svg class="direction" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></svg></a></li></ul>
       </div>
-      <nav class="footer-links" aria-label="Ссылки">
-        <a class="t-label-mono" href="https://t.me/ekaterina_metelskaya" target="_blank" rel="noopener">Telegram</a>
-        <a class="t-label-mono" href="https://www.linkedin.com/in/ekaterina-metelskaya/" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="t-label-mono" href="https://novosibirsk.hh.ru/resume/f022f4cfff10b37b790039ed1f5a3039745752" target="_blank" rel="noopener">hh.ru</a>
-        <a class="btn btn--outline btn--sm" href="../assets/Metelskaya-Ekaterina-CV.pdf" download="Metelskaya-Ekaterina-CV.pdf" data-cv><svg><use href="#i-download"/></svg>CV</a>
-      </nav>
+      <div class="colophon">
+        <span>© 2026 Екатерина Метельская</span>
+        <div class="privacy-links">
+          <a href="../privacy.html">Политика конфиденциальности</a>
+          <button type="button" data-consent-open hidden>Настройки аналитики</button>
+        </div>
+        <noscript><a class="top-link" href="#top" aria-label="Вернуться наверх"><svg class="direction" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 23V2M3 11l9-9 9 9"/></svg></a></noscript>
+      </div>
     </div>
   </footer>
-</div>
-
-<script src="../js/analytics.js?v=55ca3403"></script>
-<script src="../js/case.js?v=b576d9ee"></script>
-<script src="../js/menu.js?v=8ee47710"></script>
-<script src="../js/in-vino.js?v=6e5cf89a"></script>
-<!-- Баннер согласия на аналитику. Показывает js/consent.js, пока посетитель не выбрал; ../ — путь к корню сайта -->
-<section class="consent" data-consent hidden aria-labelledby="consent-title">
-  <div class="consent-text">
-    <h2 class="t-title" id="consent-title">Немного аналитики?</h2>
-    <p class="t-body">Хочу понимать, какие страницы вам интересны, и делать сайт лучше. Для этого использую Google Analytics и Яндекс Метрику. <a href="../privacy.html">Политика конфиденциальности</a></p>
-  </div>
-  <div class="consent-actions">
-    <button type="button" class="btn btn--outline" data-consent-choice="denied">Отклонить</button>
-    <button type="button" class="btn btn--outline" data-consent-choice="granted">Разрешить</button>
-  </div>
-</section>
-<script src="../js/consent.js?v=caf3a335"></script>
+  <section class="consent" data-consent hidden aria-labelledby="consent-title">
+    <div class="wrap">
+      <div>
+        <h2 id="consent-title" data-on="Аналитика включена" data-off="Аналитика отключена">Разрешить аналитику?</h2>
+        <p>Google Analytics и Яндекс Метрика используют cookie, чтобы я видела, какие проекты вам интересны. Вебвизор записывает клики, движения курсора и прокрутку. <a href="../privacy.html">Как обрабатываются данные</a></p>
+      </div>
+      <div class="consent-actions">
+        <button type="button" data-consent-choice="denied" data-revoke="Отозвать согласие">Отклонить</button>
+        <button type="button" data-consent-choice="granted" data-keep="Оставить как есть">Разрешить</button>
+      </div>
+    </div>
+  </section>
+  <dialog class="viewer" aria-labelledby="screen-name" aria-describedby="screen-description">
+    <div class="viewer-head">
+      <div class="viewer-heading" aria-live="polite" aria-atomic="true">
+        <span class="screen-count"></span>
+        <button type="button" class="caption-toggle" aria-controls="screen-description" aria-expanded="false" hidden>Описание</button>
+        <div class="screen-caption">
+          <h2 id="screen-name"></h2>
+          <p id="screen-description"></p>
+        </div>
+      </div>
+      <form method="dialog"><button class="viewer-close" aria-label="Закрыть" autofocus><span>Закрыть</span><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 5l14 14M19 5L5 19"/></svg></button></form>
+      <div class="viewer-scale" role="group" aria-label="Масштаб">
+        <button type="button" class="zoom-out" aria-label="Уменьшить масштаб" title="Уменьшить масштаб"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h16"/></svg></button>
+        <output aria-label="Масштаб относительно размера в окне">1×</output>
+        <button type="button" class="zoom" aria-label="Увеличить масштаб" title="Увеличить масштаб"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h16M12 4v16"/></svg></button>
+        <button type="button" class="fit" aria-label="Показать макет целиком" title="Показать макет целиком"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button>
+      </div>
+    </div>
+    <button type="button" class="prev-screen" aria-label="Предыдущий экран" title="Предыдущий экран"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12h18M11 4l-8 8 8 8"/></svg></button>
+    <div class="viewport" role="region" aria-label="Область просмотра">
+      <div class="viewer-frame"></div>
+      <div class="screen-error" hidden>
+        <p role="status">Не удалось загрузить макет.</p>
+        <button type="button" class="retry-screen">Загрузить ещё раз</button>
+      </div>
+    </div>
+    <p class="viewer-loading" role="status" aria-atomic="true"></p>
+    <button type="button" class="next-screen" aria-label="Следующий экран" title="Следующий экран"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12h18M13 4l8 8-8 8"/></svg></button>
+  </dialog>
 </body>
 </html>

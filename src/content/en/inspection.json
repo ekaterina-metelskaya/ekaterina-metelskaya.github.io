@@ -1,0 +1,161 @@
+{
+  "cover": {
+    "breakAfter": 1,
+    "role": "Product designer",
+    "intro": [
+      "After a break, inspectors had to scroll through the entire checklist to find their place.",
+      "I split the checklist into stages. Inspectors can see their progress in the log and go straight back to the question they were working on."
+    ],
+    "result": "On average, documenting an inspection now takes one‑eighth the time it used to."
+  },
+  "screens": {
+    "journal": {
+      "alt": "Inspection log",
+      "caption": "I’ve reopened my draft after a break. I’ve finished two of the four lighting checks."
+    },
+    "parameters": {
+      "alt": "Inspection details",
+      "caption": "I’m back at the same site. When I pick a template, the form fills in the location and team for me."
+    },
+    "participants": {
+      "alt": "Inspection team",
+      "caption": "If someone else joins the inspection, all I have to change is the team list."
+    },
+    "form": {
+      "alt": "Starting an inspection from a template",
+      "caption": "I’ve highlighted the fields the template fills in on the web form."
+    },
+    "sections": {
+      "alt": "Inspection sections",
+      "caption": "I’m picking up where I left off. There’s just one document left to check."
+    },
+    "checklist": {
+      "alt": "Site documents",
+      "caption": "I’ve checked three documents. All that’s left is the report from the last inspection."
+    },
+    "lamps": {
+      "alt": "Lighting check",
+      "caption": "I can answer the same question about light covers separately for each room."
+    },
+    "damage": {
+      "alt": "Recording damage",
+      "caption": "In the second room, the light cover by the door is cracked. I can set a deadline for replacing it right here."
+    },
+    "lighting": {
+      "alt": "Lighting in two rooms",
+      "caption": "The web app shows both answers side by side, so I can tell which room needs a new cover."
+    },
+    "missing": {
+      "alt": "Missing document",
+      "caption": "Before I submit the form, I can jump straight to the question about the last inspection report."
+    },
+    "retry": {
+      "alt": "Trouble submitting the form",
+      "caption": "The results haven’t gone through yet. The app will try again automatically."
+    },
+    "category": {
+      "alt": "Site preparation",
+      "caption": "The inspector needs to check the safety barriers in two areas."
+    },
+    "count": {
+      "alt": "Number of locations",
+      "caption": "I’m checking barriers in two areas. I enter the number of areas, and the app creates a record for each."
+    },
+    "areas": {
+      "alt": "Loading and unloading areas",
+      "caption": "The inspector has finished checking the loading area and is still working on the unloading area."
+    },
+    "barrier": {
+      "alt": "Barriers in the unloading area",
+      "caption": "The inspector notes whether there’s a barrier around the work area."
+    }
+  },
+  "context": {
+    "problem": [
+      "Where was I?",
+      "Imagine getting interrupted halfway through an inspection. On paper, it’s easy to see where you left off. In the old app, you had to hunt for the right question. If the app crashed, you could lose your answers, too. But as long as the results stayed on paper, managers couldn’t see them."
+    ],
+    "role": [
+      "I came on board to design new modules",
+      "Early tests turned up problems with the existing form. I showed stakeholders how we risked repeating them in the new modules, so we tackled the form first. I led design for the mobile and web apps from research through launch."
+    ],
+    "constraint": [
+      "We couldn’t shorten the checklist",
+      "Regulations set out which questions inspectors had to answer. I used analytics to see where they lost time, where they made mistakes, and how often they had to try again."
+    ]
+  },
+  "draft": {
+    "title": "When a draft isn’t enough",
+    "intro": [
+      "If I get interrupted, I can reopen my draft from the home screen and pick up where I left off. But what if I’m back at the same site tomorrow for a new inspection?",
+      "I checked how much time inspectors spent reentering information. Even when the same team went back to the same site, they had to type in the location and everyone’s names all over again."
+    ],
+    "template": [
+      "What could we\nfill in ahead of time?",
+      "I first suggested ready-made sets of checks. Then I learned that inspectors decide what to check once they’re on site. Even the site can change. In the end, I kept just the location and the team in the template."
+    ],
+    "caption": "The web form shows which fields the template filled in. If the team changes, that’s the only field inspectors need to update."
+  },
+  "resume": [
+    "Finding your place",
+    "I broke the checklist into stages so inspectors could find their place after a break. The inspectors and I worked out which questions belonged together.",
+    "The overview shows three of four items checked off under “Site documents.” Open that section and you’ll see what’s missing — the report from the last inspection."
+  ],
+  "rooms": [
+    "What if the answer\ndepends on the room?",
+    "The light covers are all intact in one room, but there’s a cracked one in the next. If you answer “No” to “Are all the light covers intact?” how will anyone know where to look?",
+    "I kept the question and let inspectors answer it once for each room.",
+    "The inspector selects “No,” describes the damage, and specifies what needs fixing and by when."
+  ],
+  "web": [
+    "Which light cover\nneeds replacing?",
+    "The web app shows both answers side by side. The covers in the first room are fine. In the second room, the one by the door is cracked. The deadline for replacing it appears right below the answer.",
+    "We checked the new form against the paper checklists and the regulations."
+  ],
+  "submission": {
+    "title": "What can go wrong when you submit the form?",
+    "missing": [
+      "A required answer is missing",
+      "Inspectors can leave questions blank in a draft. Before they submit, the app tells them which document they missed and links directly to that question."
+    ],
+    "retry": [
+      "The results won’t go through",
+      "The developers and I made the app retry automatically. I wrote a message to let inspectors know the results hadn’t gone through yet and they didn’t need to tap “Submit” again."
+    ]
+  },
+  "test": [
+    "How we tested it",
+    "The product lead and I used prototypes to walk through situations inspectors had told us about in interviews.",
+    "Before launch, I checked the build against my designs and verified the fixes. Our test group walked through the whole process, from filling out the form to submitting the results."
+  ],
+  "outcome": {
+    "title": "What changed after the redesign",
+    "metrics": [
+      [
+        "⅛",
+        "of the time it used to take to document a site inspection, on average"
+      ],
+      [
+        "Nearly 2.5×",
+        "as many people now use the mobile app"
+      ]
+    ],
+    "impact": "Inspectors can start from a template, pick up where they left off, and submit results before leaving the site. Managers can see the results in the online inspection log."
+  },
+  "fence": {
+    "title": "Barriers turned out to be trickier",
+    "intro": [
+      "For lighting, one answer per room was enough. For safety barriers, inspectors also needed to keep track of which areas they’d finished checking.",
+      "An inspector might be done with the loading area and still be checking the unloading area. I kept the navigation familiar and gave each area its own record and status."
+    ],
+    "captions": [
+      "The inspector needs to check the loading and unloading areas. Under “Work area barriers,” they enter the number of locations to inspect.",
+      "The list shows that the inspector has finished checking the loading area. They open the record for the unloading area and note whether there’s a barrier in place."
+    ]
+  },
+  "reflection": [
+    "What I’d do differently",
+    "I’d explore a wider range of inspections from the start",
+    "Walking through more examples with inspectors would have helped us spot when a second answer was enough and when each location needed its own record and status."
+  ]
+}

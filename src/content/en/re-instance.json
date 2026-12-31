@@ -1,0 +1,108 @@
+{
+  "cover": {
+    "role": "Designer and developer",
+    "intro": [
+      "I knew why I kept detaching card instances in Figma. What were other designers trying to change?",
+      "I built Re:Instance to spot recurring edits. It also shows which changes you’ll keep if you reconnect a card to its main component."
+    ],
+    "images": [
+      {
+        "src": "a446e1",
+        "alt": "Alpine lake card and its main component",
+        "caption": "Someone edited the card’s title and caption. They could have changed both without detaching the instance."
+      },
+      {
+        "src": "e4d2ec",
+        "alt": "Card component summary",
+        "caption": "The only changes across the three cards were text edits. All six will carry over."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "note",
+      "content": [
+        "Where I started",
+        "Re:Instance is my first Figma plugin. I designed the interface and wrote the code with help from Codex and Claude.\n\nI started out wanting to know which properties designers wished they could change. The option to reconnect instances came later."
+      ]
+    },
+    {
+      "layout": "aside",
+      "theme": "muted",
+      "content": [
+        "Would a “Hide caption”\ntoggle be enough?",
+        "I grouped detached frames by their original component. Designers can open the summary to compare frames with the same edit.\n\nHere, someone hid the caption and added an icon. If designers keep hiding the caption, I’d suggest a toggle. If they add something different each time, I’d talk to the team about adding a slot.\n\nThe library may have changed since the designer detached the card. The option they needed might be there now, so the plugin checks the frame against the latest version of the component.",
+        {
+          "src": "b35e55",
+          "alt": "Changes to the Badge component",
+          "caption": "Someone hid the caption and added an icon. How often do designers make those same changes?"
+        }
+      ]
+    },
+    {
+      "layout": "before",
+      "theme": "dark",
+      "content": [
+        "Which edits\nwill carry over?",
+        "This card will keep its text, fill, and caption visibility setting. But the font size and letter spacing will lose their links to design tokens. That’s easy to miss just by looking at the card.\n\nI designed the preview to flag those changes up front. You can choose another variant or cancel. If you go ahead, the plugin hides the original frame and replaces it with a new instance.",
+        {
+          "src": "8fbaf5",
+          "alt": "Card B before reconnecting",
+          "caption": "Three of the five edits will carry over. The preview flags the two token bindings you’ll lose."
+        },
+        "Before reconnecting",
+        "The plugin can carry over three of the five edits automatically.",
+        {
+          "src": "e6cbe9",
+          "alt": "Card B after reconnecting",
+          "caption": "You’ll need to check two token bindings by hand. You can still undo the change."
+        },
+        "After reconnecting",
+        "The plugin flags two token bindings for you to check. You can undo the swap."
+      ]
+    },
+    {
+      "layout": "before",
+      "theme": "muted",
+      "content": [
+        "Which component\ndid this card come from?",
+        "When you turn a detached card into a local component, Figma stops telling the plugin which component it came from.\n\nI added a search that compares layer names, structure, tokens, and styles. If two cards look like a match, the plugin shows what each has in common with the frame. You pick the original, and the plugin remembers your choice for future comparisons.",
+        {
+          "src": "2145bf",
+          "alt": "Two possible matches",
+          "caption": "The plugin found two similar cards. You can compare them and pick the original."
+        },
+        "Possible sources",
+        "Two cards can have identical layer names. You can compare their structure and styles before choosing a match.",
+        {
+          "src": "cfb6eb",
+          "alt": "Library comparison",
+          "caption": "Four of the five tokens match. Only the local card has a Promo badge."
+        },
+        "Comparing the local and library versions",
+        "The two cards share four of their five tokens. The local version has an extra Promo badge."
+      ]
+    },
+    {
+      "layout": "aside-left",
+      "content": [
+        {
+          "src": "76fbf8",
+          "alt": "Connected catalog",
+          "caption": "With a catalog connected, the plugin can find components you haven’t used in your file yet."
+        },
+        "Searching beyond\nthe current file",
+        "The plugin starts by looking for similar components in the current file.\n\nTo extend the search to the whole library, I added a catalog. You build it in the library file and connect it to your working file.\n\nI tested this with a real Figma library. You’ll need to rebuild the catalog whenever the library changes."
+      ]
+    },
+    {
+      "layout": "note",
+      "theme": "muted",
+      "showPlugin": true,
+      "content": [
+        "Try it in your own file",
+        "Install Re:Instance and scan a Figma file for detached frames. Pick a frame to see which edits you’ll keep if you reconnect it."
+      ]
+    }
+  ]
+}

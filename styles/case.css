@@ -1,0 +1,306 @@
+main {
+  --pad: var(--section);
+  --gap: 32px;
+  --pair: 20px;
+  --tight: 12px;
+  font-size: 1.125rem; line-height: var(--body-leading);
+}
+.band { padding-block: var(--pad) }
+/* Adjacent sections on the same background share one section interval. */
+.band.muted + .muted, .band.night + .night,
+.band:not(.muted,.night) + .band:not(.muted,.night) { padding-top: 0 }
+.band .story { display: grid; grid-template-columns: minmax(0,1fr); gap: var(--gap) }
+.muted { background: var(--tint) }
+.band :is(h1,h2,h3) { margin-inline-start: -.045em }
+.band h2 { font-size: clamp(2rem,3.4vw,2.5rem); line-height: 1.17; letter-spacing: -.025em }
+.band .medium, .case-map .flow h2 { font-size: clamp(1.625rem,2.5vw,1.875rem); line-height: 1.2 }
+.band .minor, .band h3, .result { font: 600 1.375rem/1.27 var(--heading); letter-spacing: -.016em }
+.band p { max-width: var(--reading-width) }
+.small, .cover-copy { font-size: 1rem; line-height: var(--caption-leading) }
+.band .label, .band .result { text-wrap: balance }
+.label { color: var(--link); font-size: .9375rem; line-height: 1.5 }
+.night .label, .night .phones .small, .result, .number, .outcome dt { color: var(--pale) }
+.label + h2, .label + h3 { margin-top: 0 }
+.stack, .scenario, .prose, .cover-copy { display: grid; gap: var(--tight); align-content: start; grid-template-columns: minmax(0,1fr) }
+.paragraphs { display: grid; align-content: start; gap: .85em }
+.columns, .split, .template, .phones, .steps, .annotation, .ratings {
+  display: grid; gap: var(--gap) var(--gutter); grid-template-columns: repeat(2,minmax(0,1fr));
+}
+.split, .annotation, .phones, .discover .columns:last-child { grid-template-columns: var(--split-reversed) }
+.template, .context, .phones.reverse, .ratings { grid-template-columns: var(--split-columns) }
+/* Keep groups of phones inside the story edges even on shorter screens. */
+.steps { grid-template-columns: repeat(3,minmax(0,clamp(232px,34svh,292px))); justify-content: space-between }
+.screens, .template-images, .cover-images { display: flex; align-items: center; gap: var(--gutter); justify-content: space-between }
+@container page (width >= 46rem) {
+  /* Shared rows keep captions aligned when the label above one image wraps. */
+  .steps > .stack, :is(.compare,.errors,.assignment) .columns > .stack {
+    grid-row: 1 / 4; grid-template-rows: subgrid;
+  }
+  .trailer .columns:has(.stack) > .stack { grid-row: 1 / 3; grid-template-rows: subgrid }
+}
+.screen { display: block; position: relative; width: 100%; min-width: 0; cursor: zoom-in; align-self: center }
+.screen img { display: block; width: 100%; border-radius: min(1vw,10px); object-fit: contain }
+.screen.phone, .screen.web { aspect-ratio: 400/866; overflow: clip; border-radius: 3%/1.4% }
+.screen.web { aspect-ratio: 1280/809; border-radius: 1%/1.5% }
+.screen.phone img, .screen.web img { position: absolute; max-width: none; height: 100.95%; width: 102.05%; left: -1.03%; top: -.24%; object-fit: fill; border-radius: 0 }
+.screen.web img { height: 100.87%; width: 100.56%; left: -.28%; top: -.21% }
+.screen:is(.phone,.web)::after { content: ""; position: absolute; inset: 0; border: 1px solid #16172420; border-radius: inherit }
+.screen:is(.missing,.retry) { background: white; aspect-ratio: 620/349; border-radius: 11px; display: grid; place-items: center }
+.screen:is(.missing,.retry) img { width: 70.16%; border-radius: 0 }
+.screen.lighting img, .screen.participants img { border-radius: 0 }
+.lighting-web .screen img { aspect-ratio: 1280/809 }
+.cover { padding-block: 12px var(--pad) }
+.cover .story { gap: var(--gutter) }
+.back { display: inline-flex; align-items: center; width: fit-content; gap: 8px; min-height: 44px; font-size: 1rem }
+.back .direction { width: 1.125rem; height: 1.125rem; rotate: 180deg }
+.cover-grid { display: grid; grid-template-columns: var(--split-reversed); gap: var(--gutter); align-items: center }
+.cover-text { display: grid; grid-template-columns: minmax(0,1fr); gap: var(--pair); min-width: 0 }
+.cover-name { display: grid; grid-template-columns: minmax(0,1fr); gap: 8px }
+.cover-name p { font-size: .875rem; opacity: .8; line-height: 1.5 }
+.cover h1 { font-size: clamp(1.875rem, 3vw, 2.125rem); line-height: 1.16; letter-spacing: -.025em }
+.cover-copy, .cover-grid .result { max-width: 23rem }
+.cover .tags { max-width: 100% }
+.cover-copy { gap: var(--tight); font-size: 1.0625rem }
+.cover-copy p:first-child { opacity: .86 }
+.band .plugin-link { padding: 10px 18px; background: var(--link); color: white; text-decoration: none }
+.night .plugin-link { background: var(--pale); color: var(--ink) }
+@media (hover: hover) {
+  .band .plugin-link:hover { background: var(--ink) }
+  .night .plugin-link:hover { background: white }
+}
+.band .plugin-link:active { background: var(--ink) }
+.night .plugin-link:active { background: white; color: var(--link) }
+.cover-images { align-self: center; min-width: 0 }
+.cover-images .screen { filter: drop-shadow(0 1px 1.5px #0d0f170d) drop-shadow(0 7px 8px #0d0f1717) }
+.cover-images.dispatch .screen { aspect-ratio: 738/480 }
+.cover-images.dispatch .screen.web img { inset: 0; width: 100%; height: 100%; object-fit: contain }
+.cover-images.count-2 .phone { flex: 0 0 22% }
+.cover-images.count-3 .phone { flex: 1 }
+.cover-images.re-instance .screen:first-child { flex: 5 }
+.cover-images.re-instance .screen:last-child { flex: 3 }
+@media (prefers-reduced-motion: no-preference) {
+  :root:active-view-transition-type(enter)::view-transition-old(root) {
+    animation-duration: 420ms;
+  }
+  :root:active-view-transition-type(enter) .cover-images {
+    animation: focus-cover 310ms var(--ease-out) 110ms backwards;
+  }
+  @keyframes focus-cover {
+    from { opacity: 0; transform: scale(.965) }
+  }
+  :root:active-view-transition-type(enter) .cover :is(.back,.cover-name,.cover-copy,.result),
+  :root:active-view-transition-type(enter) .cover + .band .story {
+    --rise: 14px;
+    animation: settle 240ms var(--ease-out) 140ms backwards;
+  }
+  :root:active-view-transition-type(enter) .cover .cover-copy { animation-delay: 160ms }
+  :root:active-view-transition-type(enter) .cover .result { animation-delay: 180ms }
+}
+@container page (width >= 46rem) {
+  .brief .story { grid-template-columns: var(--split-columns); column-gap: var(--gutter) }
+  .context { grid-column: 1 / -1; grid-template-columns: subgrid }
+  .context .stack { gap: 16px }
+}
+.template, .ratings { align-items: center }
+.template-images { gap: 0 }
+.template-images .phone { width: 38.22% }
+.template-images .participants { width: 56.97%; aspect-ratio: 474/688 }
+.template-images .participants img { position: absolute; height: 100% }
+.draft figure { display: grid; gap: var(--pair) }
+.phones { grid-template-rows: 1fr auto auto 1fr; row-gap: 0 }
+.scenario { grid-area: 2/1; gap: var(--pair) }
+.phones .screens { grid-area: 1/2/5 }
+.phones .phone { max-width: clamp(248px,37svh,300px) }
+.phones .small { grid-area: 3/1; padding-top: var(--pair) }
+.reverse .scenario, .reverse .small { grid-column: 2 }
+.reverse .screens { grid-column: 1 }
+.outcome dt, .number { font: 600 3rem/1.125 var(--heading); letter-spacing: -.035em }
+.outcome dd { margin-top: 8px; max-width: 21em }
+.number { font-size: min(4.25rem,26cqw); overflow-wrap: anywhere }
+.outcome .small, .metric .story > .small { padding-top: var(--gap); border-top: 1px solid #575363 }
+.fence .stack { gap: var(--pair) }
+.case-nav { font-size: 1rem; padding-block: 16px 24px; border-top: 1px solid #d9d7df; color: #111827 }
+.case-nav > div, .next { display: flex; justify-content: space-between; align-items: center; gap: var(--gutter) }
+.case-nav .back { flex: none }
+.next { border-top: 1px solid #d9d7df; margin-top: 16px; padding-top: 24px }
+.next span { opacity: .76 }
+.next strong { flex: 1; font-weight: 400; font-size: 1.25rem; line-height: 1.4; text-wrap: balance }
+.next .direction { width: 1.25rem; height: 1.25rem }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .case-nav .next:hover .direction, .back:hover .direction { transform: translateX(3px) }
+}
+@media (pointer: coarse) {
+  :is(.cover,.case-nav) .tags { line-height: max(44px,1.5em); margin-block: -6px }
+  :is(.cover,.case-nav) .tags a { min-height: 44px }
+}
+.accept .story { gap: var(--pair) }
+.response { align-items: center }
+.assignment .stack .screen { aspect-ratio: 620/349 }
+.assignment .stack .screen img { position: static; width: 100%; height: 100%; object-fit: contain }
+.assignment .stack .screen::after { content: none }
+.assignment .medium, .plan .screen + .columns, .discover .columns:last-child { margin-top: var(--pair) }
+.registry .story > .stack, .ranking .story > .stack { gap: var(--pair) }
+.story > .screen + :is(.small,.annotation), .story > .columns + .annotation {
+  margin-top: calc(var(--pair) - var(--gap));
+}
+.figure .screen img { aspect-ratio: 1280/800 }
+.study .story > .small { border-top: 1px solid var(--tint); padding-top: var(--gap) }
+.metric .columns .stack { gap: 4px; container-type: inline-size }
+.state .story > .stack { gap: 12px }
+.aside .screen, .aside-left .screen { max-width: 540px; justify-self: center }
+.before .screen { max-width: 620px; justify-self: center }
+.detail .stack { gap: var(--pair) }
+.aside .columns, .aside-left .columns, .discover .columns:last-child { align-items: center }
+.before .stack { gap: 8px }
+.before .label { margin-top: var(--tight) }
+.state-head { display: flex; align-items: center; justify-content: space-between; gap: var(--pair) }
+.state .stack { max-width: 760px }
+/* Figma uses close-ups of the same full maps that open in the viewer. */
+.screen.crop { aspect-ratio: 620/349; border: 1px solid #d8d6de; border-radius: 10px; overflow: clip }
+.screen.crop-checks { aspect-ratio: 832/364 }
+.screen.crop img { position: absolute; max-width: none }
+.screen.crop-overview img { width: 150.63%; top: -23.79%; left: -5.23% }
+.screen.crop-worksite img { width: 157.21%; top: -30.06%; left: -48.25% }
+.screen.crop-checks img { width: 285.71%; top: -149.21%; left: -88.89% }
+@media (min-width: 1200px) {
+  .band :is(dd,.result) { white-space: pre-line }
+  .case-in-vino .cover-copy { letter-spacing: -.006em }
+}
+.aside .stack, .aside-left .stack { gap: var(--pair) }
+.viewer-frame:has(img) { background-image: var(--artwork) }
+/* Extend the solid phone status bar into the corners without repeating its icons. */
+body:has(.case-inspection,.case-resolution) .viewer-frame:has(img[width="796"]) {
+  background-image: linear-gradient(#1d293d 25%, white 25%);
+}
+.viewer-frame:has(img[width="2896"]) {
+  background-image: linear-gradient(90deg, #1d293d 10%, white 10%);
+}
+/* Only the decorative arcs are masked. The underlying image fills the four tips. */
+.viewer-frame .outlined {
+  clip-path: polygon(var(--cx) 0, calc(100% - var(--cx)) 0, 100% var(--cy),
+    100% calc(100% - var(--cy)), calc(100% - var(--cx)) 100%, var(--cx) 100%,
+    0 calc(100% - var(--cy)), 0 var(--cy));
+}
+@container page (width < 75rem) {
+  .next { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 4px var(--gutter); padding-top: 16px }
+  .next span { line-height: 1.45 }
+  .next strong { grid-column: 1; font-weight: 500; line-height: 1.25; margin-inline-start: -.05em }
+  .next .direction { grid-area: 2/2; align-self: start; margin-top: .15em }
+  .template .stack p { font-size: 1rem }
+  .outcome dt { font-size: 2.75rem; letter-spacing: -.036em }
+}
+@media (min-width: 600px) {
+  .cover-copy p, .band .small, .paragraphs p, .columns > p, .stack > p, .prose > p { text-wrap: balance }
+}
+@container page (46rem <= width < 75rem) {
+  main { --gap: clamp(24px,2.5vw,30px); --pair: 16px; font-size: 1.0625rem }
+  .cover .story { gap: 16px }
+  .cover h1 { font-size: clamp(1.75rem,3.2vw,2.125rem) }
+  .cover-copy { font-size: 1rem }
+  .band h2 { font-size: clamp(1.75rem,3.4vw,2.5rem) }
+  .band .medium, .case-map .flow h2 { font-size: clamp(1.5rem,2.5vw,1.875rem) }
+  .study .stack .small + .label { margin-top: 8px }
+  .cover-images, .screens { gap: 16px }
+}
+@container page (46rem <= width < 68rem) {
+  /* A long heading in one column should not push down the other column's text. */
+  .context .stack { gap: var(--tight) }
+  .brief .constraint { grid-column: 1/-1 }
+  .constraint .stack { grid-template-columns: var(--split-columns); gap: var(--gutter) }
+  .result { font-size: 1.25rem }
+  .trailer .paragraphs p { text-wrap: pretty }
+}
+@container page (width >= 68rem) {
+  @media (pointer: coarse) {
+    .context .stack { grid-row: 1/3; grid-template-rows: subgrid }
+  }
+  @media (pointer: fine) {
+    /* The note follows the problem independently of the length of the role description. */
+    .brief .context { display: contents }
+    .brief .context > .stack:last-child { grid-area: 1/2/3; align-self: start }
+    .brief .constraint { grid-area: 2/1 }
+    .study .stack .small + .label { margin-top: var(--tight) }
+    .next strong { font-weight: 500; line-height: 1.25 }
+  }
+}
+@media (pointer: fine) and (min-width: 1024px) and (max-height: 800px) {
+  @container page (width >= 46rem) {
+    main { --gap: 24px; --pair: 16px; font-size: 1.0625rem }
+    .cover { padding-top: 4px; padding-bottom: 32px }
+    .cover .story { gap: 12px }
+    .cover h1 { font-size: clamp(1.875rem,3vw,2rem) }
+    .cover-copy { font-size: 1rem }
+    .cover-images { gap: 16px }
+    .band h2 { font-size: clamp(2rem,4.8svh,2.375rem) }
+    .band .medium, .case-map .flow h2 { font-size: 1.625rem }
+    .screens { gap: 16px }
+    .case-nav { padding-block: 12px 16px }
+    .next { margin-top: 12px; padding-top: 16px }
+  }
+}
+@media (min-width: 1440px) and (height > 800px) {
+  .cover-copy, .cover-grid .result { max-width: 25rem }
+  .steps { grid-template-columns: repeat(3,minmax(0,min(34svh,18.5rem))) }
+  .phones .phone { max-width: min(37svh,19rem) }
+  .aside .screen, .aside-left .screen { max-width: 34rem }
+  .before .screen { max-width: 39rem }
+  main { --gap: 2rem }
+}
+@container page (width < 46rem) {
+  main { --gap: 20px; --pair: 12px; font-size: 1rem }
+  .band .story { row-gap: var(--gap) }
+  .cover { padding-top: 4px }
+  .cover .story { gap: 12px }
+  .cover-grid { display: flex; flex-direction: column; align-items: stretch; gap: 16px }
+  .cover-text { display: contents }
+  .cover-copy, .cover-grid .result { order: 1; max-width: none }
+  .cover-name p { line-height: 1.45 }
+  .cover h1 { font-size: clamp(1.625rem,7.4vw,2rem); line-height: 1.15 }
+  .cover-copy { font-size: 1rem }
+  .cover-images { width: 100%; max-width: 560px; gap: 12px }
+  .cover-images.count-2 .phone { flex-basis: 24% }
+  .result { font-size: 1.25rem; line-height: 1.3 }
+  .band h2 { font-size: clamp(1.5rem,6.67vw,1.625rem); line-height: 1.2 }
+  .band .medium, .band .minor, .band h3 { font-size: clamp(1.25rem,5.4vw,1.3125rem); line-height: 1.28; letter-spacing: -.02em }
+  .label { line-height: 1.47; font-weight: 500 }
+  .columns, .split, .template, .steps, .discover .columns:last-child, .ratings, .annotation {
+    grid-template-columns: minmax(0,1fr); gap: 16px;
+  }
+  .state-head { flex-direction: column-reverse; align-items: start; gap: 8px }
+  .brief .story, .context { gap: 24px }
+  .draft .columns, .fence .columns:first-of-type { gap: 12px }
+  .template { gap: 20px }
+  .template-images { width: min(100%,500px); margin-inline: auto }
+  .draft figure { gap: 16px }
+  .phones, .phones.reverse { display: flex; flex-direction: column; gap: var(--pair) }
+  .phones .small { padding-top: 0 }
+  .columns:has(> h2), .split:has(> h2, > h3) { row-gap: var(--tight) }
+  .cover-copy p, .context .stack > p, .columns > p, .paragraphs p, .band .small { text-wrap: balance }
+  .study .stack .small + .label { margin-top: 8px }
+  .screens { width: min(100%,536px); margin-inline: auto; gap: 12px }
+  .errors .columns, .fence .columns:last-child, .steps, .compare .columns, .before .columns:has(.stack) { gap: 28px }
+  .outcome dt { font-size: 2.1875rem; line-height: 1.15 }
+  .outcome .columns { gap: 24px }
+  .outcome .small, .metric .story > .small { padding-top: 16px }
+  .outcome dd { margin-top: 6px }
+  .number { font-size: min(3rem,26cqw) }
+  .lesson { gap: 12px }
+  .lesson .medium { font-size: 1.375rem }
+  .case-nav > div { display: grid; gap: 8px }
+  .next span { font-size: .875rem }
+  .steps .screen { max-width: 262px; justify-self: center }
+  .aside-left .screen { order: 2 }
+  .annotation { gap: 8px }
+  .case-map .flow h2 { font-size: 1.3125rem }
+  .response .columns, .program .columns:not(:first-child), .pair .columns:not(:first-child) { gap: 12px }
+  .response .screen { width: min(100%,400px); justify-self: center }
+}
+@container page (37.5rem <= width < 46rem) {
+  .cover-images { max-width: none }
+  .steps > .stack {
+    grid-template-columns: 40% minmax(0,1fr); grid-template-rows: 1fr 1fr;
+    column-gap: var(--gutter);
+  }
+  .steps .screen { grid-row: span 2 }
+  .steps h3 { align-self: end }
+}

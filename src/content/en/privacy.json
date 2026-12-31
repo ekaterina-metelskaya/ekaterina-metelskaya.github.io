@@ -1,0 +1,31 @@
+{
+  "description": "What Google Analytics and Yandex Metrica collect on metelskaya.design and how to change your preferences.",
+  "updated": "Last updated December 31, 2026",
+  "intro": "I’m Ekaterina Metelskaya. I use analytics to see which projects interest you and where you run into trouble on my site. You can browse my work and get in touch without enabling analytics.",
+  "sections": [
+    [
+      "What you agree to",
+      "By choosing “Allow,” you agree to let Google Analytics 4 and Yandex Metrica process data about your visit. This includes Yandex Metrica’s click map and Session Replay. If you choose “Decline,” the site won’t load either service."
+    ],
+    [
+      "What the services collect",
+      "The services receive the URLs of the pages you visit, where you came from, when you visited, and details about your browser, language, device and screen size. They may use your IP address to estimate your location.",
+      "I can see which sections you read, how far you scroll, which designs and photos you open, and whether you click links to my CV, plugin or contact details. Session Replay records how you interact with the page, including pointer movements, clicks and scrolling."
+    ],
+    [
+      "Cookies and browser storage",
+      "The services use cookies and local storage to recognise your browser. For example, Google Analytics uses <code>_ga</code> and <code>_ga_QF1XHVLY6B</code>, and Yandex Metrica uses <code>_ym_uid</code> and <code>_ym_d</code>. The site keeps Google’s advertising cookies and ad personalisation disabled.",
+      "The site saves your choice in your browser’s local storage under <code>em-analytics-v2</code>. It applies to both the English and Russian versions. If you clear your browser storage or visit from another device, the site will ask again."
+    ],
+    [
+      "Who processes your data and for how long",
+      "Google and Yandex process your data. How long they keep it depends on the analytics settings and each provider’s policies. Their servers may be in another country.",
+      "For more information, see <a href=\"https://policies.google.com/privacy?hl=en\">Google’s privacy policy</a>, <a href=\"https://policies.google.com/technologies/partner-sites?hl=en\">how Google uses information from partner sites</a> and <a href=\"https://yandex.com/legal/confidential/\">Yandex’s privacy policy</a>."
+    ],
+    [
+      "How to withdraw consent",
+      "Open “Analytics settings” at the bottom of any page and select “Withdraw consent.” The site will turn off both services and remove the analytics cookies it can access. It can’t delete cookies on the providers’ own domains.",
+      "Google and Yandex may retain data they’ve already collected. If you have questions about how your data is used or how to have it deleted, email me at <a href=\"mailto:metelskaya.ek@gmail.com\">metelskaya.ek@gmail.com</a>."
+    ]
+  ]
+}

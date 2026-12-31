@@ -1,0 +1,58 @@
+{
+  "index": {
+    "description": "Ekaterina Metelskaya’s product design portfolio. I design enterprise software and streaming apps for web, mobile and smart TVs, from research to launch.",
+    "alt": "Ekaterina Metelskaya, product designer. A black-and-white dune with a violet section."
+  },
+  "projects": {
+    "title": "Product design projects",
+    "description": "Explore my work on enterprise software, mobile apps, SWEET.TV, the In Vino design system and Re:Instance, my Figma plugin.",
+    "alt": "Product design by Ekaterina Metelskaya. Site inspections, employee transport and live TV."
+  },
+  "about": {
+    "title": "About me and how I work",
+    "description": "How I went from designing a streaming service to building enterprise tools, how I study workflows and how I test my designs.",
+    "alt": "Portrait of Ekaterina Metelskaya, product designer."
+  },
+  "photos": {
+    "title": "Photography",
+    "description": "A collection of my nature and architecture photographs, from mountain landscapes to the tiny details you only notice up close.",
+    "alt": "Photography by Ekaterina Metelskaya. A close-up and a mountain landscape."
+  },
+  "privacy": {
+    "alt": "Privacy policy for Ekaterina Metelskaya’s portfolio."
+  },
+  "inspection": {
+    "description": "How I redesigned the inspection checklist so inspectors can see which questions are still open and pick up where they left off.",
+    "alt": "Inspection sections and a partially completed checklist in the mobile app."
+  },
+  "resolution": {
+    "description": "How I made it clear when a supervisor’s photo report reaches the inspector and when the inspector approves the work.",
+    "alt": "A safety finding and photo evidence of the work carried out."
+  },
+  "map": {
+    "description": "I put work schedules on a shared map and safety ratings in a crew list so managers can spot overlapping jobs and see who needs to sign off.",
+    "alt": "Work areas and crews on an industrial site map."
+  },
+  "dispatch": {
+    "description": "How I designed a shift planner that helps a dispatcher decide whether a crane can still reach its next job after a change of route.",
+    "alt": "A dispatcher’s shift plan and the crane driver’s route on a phone."
+  },
+  "ride": {
+    "description": "A mobile app concept for employee transport. I designed a booking form that lets riders choose when to leave or when they need to arrive.",
+    "alt": "Two ride bookings showing the difference between pickup and arrival times."
+  },
+  "in-vino": {
+    "description": "How I built the In Vino design system in Figma and used a single cell component for four table columns without detaching instances.",
+    "alt": "Typography, colors and components from the In Vino design system."
+  },
+  "sweet-tv": {
+    "title": "SWEET.TV — Live TV and the guide on one screen",
+    "description": "How I designed the program guide for SWEET.TV on smart TVs and phones so viewers can check what’s on next without missing the end of a movie.",
+    "alt": "SWEET.TV’s live broadcast and program guide on a TV and phone."
+  },
+  "re-instance": {
+    "title": "Re:Instance — A Figma plugin for detached instances",
+    "description": "I built Re:Instance to reconnect detached layers to Figma components. Designers can see which edits will carry over before making the switch.",
+    "alt": "Re:Instance in Figma comparing edits before reconnecting a component."
+  }
+}
