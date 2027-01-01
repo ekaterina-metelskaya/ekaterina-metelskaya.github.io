@@ -125,10 +125,10 @@
         {
           "src": "982a68",
           "alt": "The supervisor’s mobile view",
-          "caption": "The supervisor sees which gate to wait at and which license plate to look for."
+          "caption": "The supervisor can see the new location, the scheduled arrival time, and the crane’s license plate number."
         },
         "Which crane to look for",
-        "The supervisor waits at the same gate at 07:30 and checks the license plate against the request."
+        "The crane is due at Gate 2 at 07:30. When the supervisor meets the driver, they’ll check the license plate against the request."
       ]
     },
     {

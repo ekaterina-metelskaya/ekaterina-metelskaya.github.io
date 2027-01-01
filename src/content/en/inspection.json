@@ -35,7 +35,7 @@
     },
     "lamps": {
       "alt": "Lighting check",
-      "caption": "I can answer the same question about light covers separately for each room."
+      "caption": "I’m on question two of four. I’ve checked that the light covers in Room 1 are intact. Now I’m checking Room 2."
     },
     "damage": {
       "alt": "Recording damage",

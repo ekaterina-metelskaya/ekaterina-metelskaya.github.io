@@ -9,7 +9,7 @@
       {
         "src": "3c8be0",
         "alt": "Getting to work by 08:00",
-        "caption": "My shift starts at eight. I don’t know what time I’ll need to leave yet."
+        "caption": "My shift starts at 08:00. The app suggests leaving around 07:10. I’ll know the exact pickup time once the dispatcher confirms my ride."
       },
       {
         "src": "1aad93",
@@ -61,7 +61,7 @@
         {
           "src": "486afb",
           "alt": "Going home · Leave at 17:00",
-          "caption": "For the ride home, I set a pickup time. I’ll be ready to leave at 17:00."
+          "caption": "I’ll be ready to leave Lesnaya at 17:00, so that’s the pickup time I request for the ride home."
         },
         "At 08:00\nor by 08:00?",
         "On the way to work, what matters is when I’ll get there. On the way home, it’s when I can leave. If I type 08:00 into a field labeled “Trip time” and my ride pulls up at eight, I’m already late for my shift.",

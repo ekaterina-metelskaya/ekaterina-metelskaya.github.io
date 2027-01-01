@@ -122,10 +122,10 @@
         {
           "src": "0240e2",
           "alt": "TV guide styles on two platforms",
-          "caption": "Turquoise marks what’s on now. On TV, a border shows which program the viewer has selected."
+          "caption": "Dune is playing on both screens. If I move the outline to another row on TV, the movie title stays turquoise."
         },
         "What’s playing and what’s selected",
-        "I used turquoise for the program that’s on now. On TV, I added a border to show the selection. Move it to a different row and Dune stays turquoise."
+        "I used turquoise to highlight what the viewer is watching, whether it’s live or recorded. On TV, the outline shows what will play when the viewer presses OK."
       ]
     },
     {
