@@ -14,12 +14,15 @@ function visit(stored = {}, host = 'metelskaya.design') {
   const emit = (name, event) => events[name]?.forEach(fn => fn(event))
   const node = () => ({dataset:{}, classList:new Set(), addEventListener, focus(){}, remove(){}})
   const banner = {...node(), hidden:true, querySelector:node}
-  const settings = {...node(), addEventListener(){}}, controls = [banner, settings, node(), node()]
+  const opener = () => ({...node(), addEventListener(name,fn){ this[name] = fn }})
+  const settings = opener(), shortcut = opener(), skip = node()
+  const controls = [banner, settings, shortcut, node(), node()]
+  for (const el of [settings,shortcut,skip]) el.focus = () => { document.activeElement = el }
   const cookies = new Set()
   const document = {
     addEventListener, head:{append:el=>(el.src ? scripts : policies).push(el)}, createElement:node,
-    querySelector: s => s === '[data-consent]' ? banner : s === '.cover' ? node() : null,
-    querySelectorAll: s => s === '[data-consent-open]' ? [settings] : s.includes('[data-consent-choice]') ? controls : [],
+    querySelector: s => ({'[data-consent]':banner, '.cover':node(), '.skip[data-consent-open]':shortcut, 'a.skip':skip})[s] || null,
+    querySelectorAll: s => s === '[data-consent-open]' ? [shortcut,settings] : s.includes('[data-consent-choice]') ? controls : [],
     documentElement:{lang:'ru',scrollHeight:2000},
     get cookie(){ return [...cookies].map(k=>k+'=value').join('; ') },
     set cookie(value){ if (value.includes('Max-Age=0')) cookies.delete(value.split('=')[0]) }
@@ -50,8 +53,26 @@ function visit(stored = {}, host = 'metelskaya.design') {
   const choose = value => emit('click',{target:{closest:s=>s==='[data-consent-choice]'?{dataset:{consentChoice:value}}:null}})
   const gtag = () => Array.from(ctx.dataLayer || [], row=>Array.from(row))
   return {ctx, scripts, calls, gtag, choose, click, emit, banner, localStorage, sessionStorage,
-    policies, controls, cookies, get reloads(){return reloads}}
+    policies, controls, cookies, shortcut, skip, settings, get reloads(){return reloads}}
 }
+
+test('Переход к аналитике доступен до выбора, а фокус возвращается к навигации или в футер', () => {
+  const {ctx,shortcut,skip,settings,banner,emit,choose} = visit()
+  assert.equal(shortcut.hidden,false)
+  shortcut.click()
+  emit('keydown',{key:'Escape'})
+  assert.equal(ctx.document.activeElement,shortcut)
+  shortcut.click()
+  choose('denied')
+  assert.equal(shortcut.hidden,true)
+  assert.equal(ctx.document.activeElement,skip)
+  settings.click()
+  assert.equal(banner.hidden,false)
+  emit('keydown',{key:'Escape'})
+  assert.equal(ctx.document.activeElement,settings)
+  assert.equal(banner.hidden,true)
+  for (const value of ['granted','denied']) assert.equal(visit({[key]:value}).shortcut.hidden,true)
+})
 
 test('Нет согласия, старое согласие только на GA4 или отказ — оба счётчика молчат', () => {
   for (const stored of [{}, {'em-analytics':'granted'}, {[key]:'denied'}, {[key]:'unknown'}]) {

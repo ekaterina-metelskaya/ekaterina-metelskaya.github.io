@@ -90,7 +90,10 @@ button { font: inherit; cursor: pointer; color: inherit; background: transparent
 .tags li { display: inline-block; max-width: 100%; vertical-align: top }
 .tags li:not(:last-child) { margin-inline-end: var(--tag-gap); max-width: calc(100% - var(--tag-gap)) }
 .tags a { display: inline-block; max-width: 100%; min-height: 24px }
+.tags li:has(noscript a) > a[data-filter] { display: none }
 .night .tags { color: var(--pale) }
+/* The sticky bar must not push its own focused controls out of the scroll area. */
+:root:has(.consent:focus-within) { scroll-padding-bottom: 0 }
 /* The bar stays in the document flow so the last footer link can scroll clear of it. */
 .consent {
   position: sticky; bottom: 0; z-index: 3; flex: none;

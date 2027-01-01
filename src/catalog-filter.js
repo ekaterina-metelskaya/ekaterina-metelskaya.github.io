@@ -1,8 +1,15 @@
 // Inlined after the cards so hidden projects never wait for the deferred site script.
 (() => {
   const catalog = document.querySelector('.catalog')
-  const tag = new URLSearchParams(location.search).get('tag')?.trim()
-  if (catalog && tag) {
+  if (!catalog) return
+  let tag = new URLSearchParams(location.search).get('tag')?.trim()
+  // A link copied from the script-free index can also open with scripts enabled.
+  if (!tag && location.hash.startsWith('#tag-')) {
+    const id = location.hash.slice(1)
+    const link = Array.from(catalog.querySelectorAll('[data-filter]')).find(a => a.dataset.filter === id)
+    tag = link?.textContent.slice(1)
+  }
+  if (tag) {
     const key = '#' + tag.toLowerCase()
     const selected = Array.from(catalog.querySelectorAll('.tags a'))
       .find(link => link.textContent.toLowerCase() === key)

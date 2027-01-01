@@ -22,12 +22,19 @@ export function alternateTag(tag, lang) {
   return alternateTags[lang].get(tag)
 }
 
+// One stable fragment for both languages, including translated tags.
+export function tagId(tag, lang) {
+  const english = lang === 'ru' ? alternateTag(tag, lang) || tag : tag
+  return 'tag-' + english.slice(1).toLowerCase().replace(/[^a-z0-9]+/g, '-')
+}
+
 export const ui = {
   ru: {
     name: 'Екатерина Метельская', initials: 'Е.М.', home: 'на главную', available: 'Открыта к предложениям',
     nav: 'Основная навигация', projects: 'Проекты', all: 'Все проекты', about: 'Обо мне', contact: 'Контакты',
     skip: 'К содержанию', top: 'Вернуться наверх', talk: 'Обсудим?', plugin: 'Открыть в Figma Community',
     filters: 'Фильтры проектов', showTag: 'Показать проекты с тегом', reset: 'Сбросить фильтр',
+    tagHint: 'Сейчас показаны все проекты. Чтобы увидеть подборку, выберите тег под названием проекта.',
     noResults: 'Нет совпадений', emptyTag: 'По тегу «#%s» проектов нет',
     caseNav: 'Навигация по проектам', next: 'Следующий кейс', enlarge: 'Увеличить',
     photography: 'Фотография', photos: 'Все фото', open: 'Открыть галерею',
@@ -52,6 +59,7 @@ export const ui = {
     nav: 'Main navigation', projects: 'Projects', all: 'All Projects', about: 'About Me', contact: 'Contact',
     skip: 'Skip to content', top: 'Back to top', talk: 'Let’s talk', plugin: 'View plugin on Figma Community',
     filters: 'Project filters', showTag: 'Show projects tagged', reset: 'Clear filter',
+    tagHint: 'Showing all projects. Select a tag under a project title to filter the list.',
     noResults: 'No matches', emptyTag: 'No projects tagged #%s',
     caseNav: 'Project navigation', next: 'Next case study', enlarge: 'Enlarge',
     photography: 'Photography', photos: 'All Photos', open: 'Open gallery',

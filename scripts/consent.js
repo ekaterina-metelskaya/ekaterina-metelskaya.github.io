@@ -7,6 +7,7 @@
   const allow = banner.querySelector('[data-consent-choice="granted"]')
   const initial = {title: heading.textContent, deny: deny.textContent, allow: allow.textContent}
   const policy = document.querySelector('.policy')
+  const shortcut = document.querySelector('.skip[data-consent-open]')
   let choice, opener
 
   // The click map observes clicks before the banner's own handler runs.
@@ -47,6 +48,7 @@
     const withdrawing = choice === 'granted' && next !== 'granted'
     choice = next
     banner.hidden = !!choice || !!policy
+    if (shortcut) shortcut.hidden = banner.hidden
     if (choice === 'granted') {
       window.emAnalytics?.grant()
     } else if (window.emAnalytics?.live && (withdrawing || choice === 'denied')) {
@@ -67,7 +69,7 @@
     deny.textContent = choice === 'granted' ? deny.dataset.revoke : choice === 'denied' ? allow.dataset.keep : initial.deny
     allow.textContent = choice === 'granted' ? allow.dataset.keep : initial.allow
     banner.hidden = false
-    banner.scrollTop = 0
+    banner.scrollTop = banner.scrollHeight
     deny.focus({preventScroll: true})
   }
 
@@ -88,7 +90,10 @@
       }
     }
     apply(next)
-    opener?.focus({preventScroll: true})
+    // Shift+Tab can also reach the sticky bar directly from the top of a new page.
+    const fromTop = !opener && event.detail === 0 && window.scrollY === 0
+    const returnTo = fromTop || opener === shortcut ? document.querySelector('a.skip') : opener
+    returnTo?.focus({preventScroll: true})
     opener = null
   })
   banner.addEventListener('keydown', event => {

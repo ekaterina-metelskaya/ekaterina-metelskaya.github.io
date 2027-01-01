@@ -74,14 +74,16 @@ main:has(.hero, .catalog) {
 @container portfolio (46rem <= width < 60rem) {
   .hero h1 { font-size: 8.1cqw }
   :where(html:lang(en)) .hero h1 { font-size: 9.05cqw }
-  .dune { width: 74%; margin-left: 14.75%; margin-top: -3cqw; align-self: end }
+  /* Leave space for “Исследования” plus a gutter at the lower edge of the image. */
+  .hero { --tablet-dune: min(74cqw, (85.25cqw - 7.25rem) * 1042 / 987) }
+  .dune { width: var(--tablet-dune); margin-left: 14.75%; margin-top: -3cqw; align-self: end }
   /* Reserve the 188px below the left strip's top, plus space below the last line. */
   .speciality {
     width: max(26%,11.375rem); font-size: .875rem;
-    margin-block: 2.5cqw calc(74cqw * 188 / 1042 + 1.25rem);
+    margin-block: 2.5cqw calc(var(--tablet-dune) * 188 / 1042 + 1.25rem);
   }
   .speciality span:nth-child(3) { display: block }
-  .areas { align-self: end; margin-block: 0 2.6cqw; font-size: .71875rem }
+  .areas { align-self: end; margin-block: 0 2.6cqw; font-size: .8125rem }
   .hero i:first-of-type { top: 81% }
 }
 @container portfolio (width < 46rem) {
@@ -157,8 +159,8 @@ main:has(.hero, .catalog) {
 /* All project cards share the same title, navigation and focus styles. */
 .caption .direction { width: .875em; height: .875em; margin-top: .18em; stroke-width: 2 }
 .art:is(.ride,.inspection,.map) img { outline: 1px solid oklch(0 0 0 / .1); outline-offset: -1px }
-.card:has(h2 a:focus-visible) { outline: 3px solid var(--link); outline-offset: 5px }
-.card:has(h2 a:focus-visible) h2 a { outline: none; color: var(--link) }
+:is(.card, .tag-results .caption):has(h2 a:focus-visible) { outline: 3px solid var(--link); outline-offset: 5px }
+:is(.card, .tag-results .caption):has(h2 a:focus-visible) h2 a { outline: none; color: var(--link) }
 @container portfolio (width >= 42rem) {
   .gallery .wide-first, .gallery .cinema .card { grid-template-columns: var(--split-columns) }
   .gallery .wide-last { grid-template-columns: var(--split-reversed) }
@@ -193,6 +195,15 @@ main:has(.hero, .catalog) {
   .caption .tags a { min-height: 44px }
 }
 .catalog { padding-block: min(40px, var(--section)) var(--section) }
+/* The selected fragment replaces the grid in browsers with scripting disabled. */
+.langs noscript:has(a) { display: contents }
+.langs noscript a, body:has(.tag-results:target) .langs > a,
+.tag-results:not(:target), .catalog:has(.tag-results:target) :is(.dispatch-card,.gallery,.opening-title p,.opening-title h1 > span),
+.catalog:not(:has(.tag-results:target)) .opening-title h1 noscript { display: none }
+.catalog:has(.tag-results:target) .catalog-opening { display: block; margin: 0 }
+.tag-results { scroll-margin-top: 100vh }
+.tag-results .caption { position: relative; border-top: 1px solid #d9d7df; padding-block: var(--gutter) }
+.opening-title noscript p { font-size: 1rem; max-width: 26em; line-height: 1.5 }
 .catalog-opening { position: relative; margin-bottom: var(--section) }
 .opening-title h1, .filter h1 {
   margin-inline-start: -.06em; font: 500 clamp(2.75rem,7.7cqw,5.25rem)/1.05 "IBM Plex Sans",sans-serif; letter-spacing: -.05em;

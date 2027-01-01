@@ -1,4 +1,4 @@
-import { ui, alternateTag } from './locale.mjs'
+import { ui, alternateTag, tagId } from './locale.mjs'
 import { metadata, sitePath } from './seo.mjs'
 
 const email = 'metelskaya.ek@gmail.com'
@@ -24,15 +24,22 @@ export function tags(values, lang) {
   return `<ul class="tags" aria-label="${t.filters}">` + values.map(label => {
     const alt = alternateTag(label,lang)
     const other = alt ? ` data-alt-tag="${encodeURIComponent(alt.slice(1))}"` : ''
-    return `<li><a href="projects.html?tag=${encodeURIComponent(label.slice(1))}" aria-label="${t.showTag} ${label}"${other}>${label}</a></li>`
+    const id = tagId(label,lang)
+    const link = (suffix, attrs = '') => `<a href="projects.html${suffix}" aria-label="${t.showTag} ${label}"${attrs}>${label}</a>`
+    return `<li>${link('?tag=' + encodeURIComponent(label.slice(1)), other + ` data-filter="${id}"`)}<noscript>${link('#' + id)}</noscript></li>`
   }).join('') + '</ul>'
 }
 
-function header(active, lang, alternate) {
+function header(active, lang, alternate, filters) {
   const t = ui[lang]
+  const languageLink = href => lang === 'en'
+    ? `<a lang="ru" hreflang="ru" href="${href}" aria-label="На русском">RU</a>`
+    : `<a lang="en" hreflang="en" href="${href}" aria-label="View in English">EN</a>`
+  const switcher = languageLink(alternate) + (filters
+    ? `<noscript>${filters.map(({id}) => languageLink(alternate + '#' + id)).join('')}</noscript>` : '')
   const languages = lang === 'en'
-    ? `<a lang="ru" hreflang="ru" href="${alternate}" aria-label="На русском">RU</a><b aria-current="true">EN</b>`
-    : `<b aria-current="true">RU</b><a lang="en" hreflang="en" href="${alternate}" aria-label="View in English">EN</a>`
+    ? `${switcher}<b aria-current="true">EN</b>`
+    : `<b aria-current="true">RU</b>${switcher}`
   const resume = lang === 'en'
     ? `<a class="cv" href="assets/cv-en.pdf" target="_blank" rel="noopener">CV ${arrow}</a>`
     : `<a class="cv cv-pdf" href="assets/cv.pdf" target="_blank" rel="noopener">Резюме ${arrow}</a>
@@ -135,7 +142,7 @@ function imageViewer(photo, v) {
   </dialog>`
 }
 
-function pageContent({active, body, caseNav = '', photos, viewer, lang, path}) {
+function pageContent({active, body, caseNav = '', photos, viewer, lang, path, filters}) {
   const t = ui[lang]
   // Both error pages resolve from the site root, even for a deeply nested missing URL.
   const error = path === '404.html'
@@ -144,7 +151,8 @@ function pageContent({active, body, caseNav = '', photos, viewer, lang, path}) {
   const assets = error ? '' : prefix + (lang === 'en' ? '../' : '')
   // All templates use root-relative project paths. Resolve them at build time for file:// and subdirectories.
   return `<a class="skip" href="#main">${t.skip}</a>
-  ${header(active,lang,alternate)}
+  <button class="skip" type="button" data-consent-open hidden>${t.settings}</button>
+  ${header(active,lang,alternate,filters)}
   <main id="main">${body}${backToTop(t)}${caseNav}</main>
   ${footer(t)}
   ${consent(t, path === 'privacy.html')}
@@ -180,7 +188,9 @@ export function layout(options) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   ${head}
   <link rel="stylesheet" href="${assets}assets/fonts/fonts.css">
-  ${styles.map(name => `<link rel="stylesheet" href="${assets}styles/${name}.css">`).join('\n  ')}
+  ${styles.map(name => `<link rel="stylesheet" href="${assets}styles/${name}.css">`).join('\n  ')}${options.filters ? `
+  <noscript><style>${options.filters.map(({id}) =>
+    `body:has(#${id}:target) .langs a[href$="#${id}"] { display: grid }`).join('\n')}</style></noscript>` : ''}
   ${error ? '<script defer src="scripts/not-found.js"></script>\n  ' : ''}<script defer src="${assets}scripts/analytics.js"></script>
   <script defer src="${assets}scripts/consent.js"></script>
   <script defer src="${assets}scripts/site.js"></script>${hasViewer ? `\n  <script defer src="${assets}scripts/viewer.js"></script>` : ''}

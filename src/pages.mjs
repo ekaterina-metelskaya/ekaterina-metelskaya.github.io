@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { layout, tags, pluginLink, right } from './layout.mjs'
 import { photoSelection } from './photos.mjs'
 import { avifSource, coverVersions, portraitAvif, previewVersions, srcset } from './previews.mjs'
-import { content, ui, projectsByLanguage } from './locale.mjs'
+import { content, ui, projectsByLanguage, tagId } from './locale.mjs'
 
 const covers = {
   inspection: ['inspection/lighting', 'inspection/saved'],
@@ -117,17 +117,46 @@ export function home(lang = 'ru') {
   })
 }
 
+// Static hosting cannot read a query string. Provide a compact, linked index by fragment.
+function tagIndex(lang) {
+  const projects = projectsByLanguage[lang]
+  const t = ui[lang]
+  const order = ['dispatch', ...catalog.flat()]
+  const filters = [...new Set(order.flatMap(slug => projects[slug].tags))]
+    .map(tag => ({tag, id: tagId(tag,lang)}))
+  const selections = filters.map(({tag, id}) => {
+    const matches = order.filter(slug => projects[slug].tags.includes(tag))
+    const items = matches.map(slug => {
+      const project = projects[slug]
+      const related = project.tags.filter(label => label !== tag)
+      return `<li class="caption">
+          <h2><a href="${toCase(slug)}">${project.title}${right}</a></h2>
+          <ul class="tags" aria-label="${t.filters}">${related.map(label =>
+            `<li><a href="#${tagId(label,lang)}" aria-label="${t.showTag} ${label}">${label}</a></li>`).join('')}</ul>
+          <p>${project.description}</p>
+        </li>`
+    })
+    return `<section class="tag-results" id="${id}">
+        <div class="filter"><div><p>${tag}</p><a href="projects.html">${t.reset}</a></div></div>
+        <ul>${items.join('')}</ul>
+      </section>`
+  }).join('\n      ')
+  return {filters, selections}
+}
+
 export function catalogPage(lang = 'ru') {
   const t = ui[lang]
+  const {filters, selections} = tagIndex(lang)
   const summary = lang === 'en' ? 'Enterprise software, streaming apps, and tools for designers.' : 'Корпоративные сервисы, онлайн-кинотеатр и инструменты для дизайнеров.'
   const filter = readFileSync(new URL('./catalog-filter.js', import.meta.url),'utf8')
   return layout({
-    lang, path: 'projects.html', title: t.all, description: summary, active: 'projects', page: 'portfolio',
+    lang, path: 'projects.html', title: t.all, description: summary, active: 'projects', page: 'portfolio', filters,
     body: `<div class="wrap catalog">
       <div class="catalog-opening">
-        <div class="opening-title"><h1>${t.all}</h1><p>${summary}</p></div>
+        <div class="opening-title"><h1><span>${t.all}</span><noscript>${t.projects}</noscript></h1><p>${summary}</p><noscript><p>${t.tagHint}</p></noscript></div>
         <article class="card dispatch-card" data-project="dispatch">${caption('dispatch',lang)}${visual('dispatch')}</article>
       </div>
+      <noscript>${selections}</noscript>
       <div class="filter" hidden data-heading="${t.projects}" data-name="${t.name}" data-empty="${t.emptyTag}" data-none="${t.noResults}">
         <div><p></p><a href="projects.html">${t.reset}</a></div>
       </div>

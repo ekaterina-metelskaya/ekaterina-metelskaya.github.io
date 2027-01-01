@@ -10,7 +10,7 @@ import { about } from '../src/pages.mjs'
 import { photosPage } from '../src/photos.mjs'
 import { photoVersions, srcset } from '../src/previews.mjs'
 import { collectPhotos } from './photos.mjs'
-import { projectsByLanguage, alternateTag } from '../src/locale.mjs'
+import { projectsByLanguage, alternateTag, tagId } from '../src/locale.mjs'
 
 const root = fileURLToPath(new URL('../',import.meta.url))
 const read = file => readFileSync(resolve(root,file),'utf8')
@@ -159,7 +159,7 @@ test('В английской версии переведены подписи, 
   for (const path of pages) {
     const file = 'en/'+path
     const html = read(file)
-    assert.doesNotMatch(html.replace('aria-label="На русском"',''), /[а-яё]|\bundefined\b|\$\{/i,file)
+    assert.doesNotMatch(html.replaceAll('aria-label="На русском"',''), /[а-яё]|\bundefined\b|\$\{/i,file)
     if (path === 'index.html') assert.ok(html.includes('<title>Ekaterina Metelskaya — Product Designer</title>'))
     else assert.match(html, /<title>.+ · Ekaterina Metelskaya<\/title>/,file)
     assert.match(html, /href="(?:\.\.\/)+assets\/cv-en\.pdf"[^>]*>CV /,file)
@@ -389,6 +389,7 @@ test('На всех страницах выбор аналитики досту�
       assert.deepEqual(scripts.slice(0,2).map(src=>src.split('/').pop()), ['analytics.js','consent.js'], file)
       assert.doesNotMatch(html, /googletagmanager\.com|mc\.yandex\./, file)
       assert.match(html, /data-consent hidden aria-labelledby="consent-title"/, file)
+      assert.match(html, /<a class="skip" href="#main">[^<]+<\/a>\s*<button class="skip" type="button" data-consent-open hidden>[^<]+<\/button>\s*<header/, file)
       for (const value of ['denied','granted']) {
         assert.equal(html.split('data-consent-choice="'+value+'"').length, 2, file)
       }
@@ -536,6 +537,32 @@ test('Каждый проект представлен один раз в кат
   for (const file of pages) {
     for (const url of links(read(file)).filter(url=>url.includes('?tag='))) {
       assert.ok(tags.has('#'+decodeURIComponent(url.split('?tag=')[1])),file+' → '+url)
+    }
+  }
+})
+
+test('Без JavaScript каждый тег открывает те же кейсы и сохраняет подборку при смене языка', () => {
+  for (const [lang, data] of Object.entries(projectsByLanguage)) {
+    const prefix = lang === 'ru' ? '' : 'en/'
+    const alternate = lang === 'ru' ? 'en/' : '../'
+    const html = read(prefix+'projects.html')
+    const tags = new Set(Object.values(data).flatMap(project => project.tags))
+    const results = [...html.matchAll(/<section class="tag-results" id="([^"]+)">([\s\S]*?)<\/section>/g)]
+    const index = new Map(results.map(([,id,body]) => [id,body]))
+    assert.equal(index.size, tags.size)
+    assert.equal(results.length, tags.size)
+    for (const tag of tags) {
+      const id = tagId(tag,lang)
+      assert.match(id, /^tag-[a-z0-9-]+$/)
+      assert.ok(html.includes(`href="${alternate}projects.html#${id}"`), tag)
+      const body = index.get(id)
+      assert.ok(body.includes(`<p>${tag}</p><a href="projects.html">`), tag)
+      const expected = slugs.filter(slug => data[slug].tags.includes(tag))
+      const cases = links(body).filter(url => url.startsWith('cases/'))
+      assert.deepEqual(cases.sort(), expected.map(slug => 'cases/'+slug+'.html').sort())
+      for (const slug of expected) {
+        assert.ok(read(prefix+'cases/'+slug+'.html').includes(`<noscript><a href="../projects.html#${id}"`), tag)
+      }
     }
   }
 })
